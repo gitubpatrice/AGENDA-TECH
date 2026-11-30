@@ -8,7 +8,7 @@ Seu propósito é manter seu calendário exclusivamente no celular. Afinal, ele 
 <li>Quatro visualizações — Mês (navegação por deslize; pontos, títulos na grade ou uma linha por dia; alterne os modos com o gesto de pinça), Semana, Dia e Agenda</li>
 <li>Eventos — dia inteiro, descrição, cor individual, endereço postal e coordenadas GPS que abrem no aplicativo de mapas (sem permissão de localização); excluiu por engano? Use "Desfazer" para restaurar</li>
 <li>Compartilhamento — envie eventos como texto ou arquivo .ics pelo aplicativo de sua preferência</li>
-<li>Feriados — de nove países europeus e dos Estados Unidos, calculados no próprio dispositivo e desativados por padrão</li>
+<li>Feriados — de nove países europeus, dos Estados Unidos e do Brasil, calculados no próprio dispositivo e desativados por padrão, com as emendas de feriado para um fim de semana prolongado</li>
 <li>Eventos recorrentes (RFC 5545) — diários, semanais em dias específicos, mensais (em uma data, na segunda terça-feira, na última sexta-feira ou no último dia do mês) e anuais; término após N ocorrências ou em uma data; edite ou exclua ocorrências individualmente</li>
 <li>Lembretes — alarmes exatos, reprogramados após reinicializações, adiamento personalizado, som à sua escolha e botão de soneca na notificação, com intervalos de 5 minutos a 1 hora</li>
 <li>Backup criptografado — exporte todo o calendário para um arquivo .atbak protegido por senha (PBKDF2-HMAC-SHA256 com 600.000 iterações + AES-256-GCM). Armazene-o onde quiser, inclusive na nuvem: sem sua senha, os dados permanecem ilegíveis</li>
@@ -16,7 +16,7 @@ Seu propósito é manter seu calendário exclusivamente no celular. Afinal, ele 
 <li>Importação do calendário do dispositivo — copia, em modo somente leitura e sem acesso à internet, os dados já sincronizados pelos aplicativos de calendário do celular</li>
 <li>Importação e exportação de arquivos .ics (RFC 5545) pelo seletor de arquivos do sistema</li>
 <li>Bloqueio opcional por PIN ou biometria</li>
-<li>Widgets para a tela inicial, tema escuro e suporte a inglês, francês, alemão, italiano, espanhol e português brasileiro</li>
+<li>Widgets para a tela inicial, tema escuro e suporte a inglês, francês, alemão, italiano, espanhol, português brasileiro e holandês</li>
 </ul>
 
 <b>Privacidade</b>

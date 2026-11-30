@@ -5,7 +5,7 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
-## [1.5.0] — 2026-11-28
+## [1.5.0] — 2026-11-30
 
 Bridge days, Brazil's public holidays, and Dutch.
 
@@ -27,9 +27,9 @@ Bridge days, Brazil's public holidays, and Dutch.
   maintainer with machine assistance and not yet reviewed by a native speaker — corrections welcome
   ([TRANSLATING.md](TRANSLATING.md)). On Android 13 and later it can also be chosen for Agenda Tech
   alone (Settings → Apps → Agenda Tech → Language).
-- **Store listing in Brazilian Portuguese** (`fastlane/metadata/android/pt-BR`): the app has spoken it
-  since 1.4.0, its store page had not. Translated by the maintainer, not yet reviewed by a native
-  speaker, as the page says.
+- **Store listing in Brazilian Portuguese** (`fastlane/metadata/android/pt-BR`), contributed by
+  TraduxBR (#69): the app has spoken it since 1.4.0, its store page had not. TraduxBR also reworded
+  the privacy sentence of the About screen.
 
 ### Fixed
 
