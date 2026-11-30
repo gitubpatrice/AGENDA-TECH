@@ -1,39 +1,37 @@
-Agenda Tech é uma agenda para Android que guarda tudo no seu dispositivo. Sem nuvem, sem conta, sem anúncios, sem rastreadores. Ela não declara nenhuma permissão de internet: é tecnicamente incapaz de enviar qualquer coisa para qualquer lugar — e você mesmo pode conferir isso nas configurações de aplicativos do Android.
+O Agenda Tech é um calendário para Android que mantém todos os seus dados no próprio dispositivo. Sem nuvem, contas, anúncios ou rastreadores. O aplicativo não solicita permissão de acesso à internet e, portanto, é tecnicamente incapaz de enviar qualquer informação — algo que você pode verificar nas configurações do Android.
 
-Ela existe para que a sua agenda não precise viver em nenhum outro lugar além do seu celular. Uma agenda diz muito sobre alguém: seus médicos, seus advogados, suas entrevistas de emprego, quem encontra e quando.
+Seu propósito é manter seu calendário exclusivamente no celular. Afinal, ele revela muito sobre você: seus médicos, advogados, entrevistas de emprego, encontros e compromissos.
 
 <b>Recursos</b>
 
 <ul>
-<li>Quatro visualizações — Mês (deslize entre os meses; pontos, títulos na grade ou uma linha por dia, com gesto de pinça), Semana, Dia e Agenda em lista</li>
-<li>Eventos — dia inteiro, descrição, cor por evento, endereço e coordenadas GPS que abrem no seu aplicativo de mapas (sem nenhuma permissão de localização); apagou por engano? “Desfazer” traz de volta</li>
-<li>Compartilhar — envie um evento como texto ou como arquivo .ics para o aplicativo que quiser</li>
-<li>Feriados — os de nove países europeus, dos Estados Unidos e do Brasil, calculados no próprio dispositivo, desativados por padrão, com as emendas de feriado para um fim de semana prolongado</li>
-<li>Eventos recorrentes (RFC 5545) — diários, semanais nos dias escolhidos, mensais (numa data, na segunda terça-feira, na última sexta-feira ou no último dia), anuais; fim após N ocorrências ou numa data; editar ou apagar uma única ocorrência</li>
-<li>Lembretes — alarmes exatos, reprogramados após reiniciar, antecedência livre, o seu próprio som e um botão “Adiar” na notificação, de 5 minutos a 1 hora, à sua escolha</li>
-<li>Backup criptografado — exporte toda a sua agenda para um arquivo .atbak protegido por senha (PBKDF2-HMAC-SHA256 com 600.000 iterações + AES-256-GCM). Guarde onde quiser, nuvem incluída: sem a sua senha ele continua ilegível</li>
-<li>Busca — por título, descrição, local, endereço ou cidade; acentos e maiúsculas não importam</li>
-<li>Importação do calendário do dispositivo — copia o que os aplicativos de calendário do celular já sincronizaram nele, somente leitura, sem nenhuma rede</li>
-<li>Importação / exportação .ics (RFC 5545) pelo seletor de arquivos do sistema</li>
-<li>Bloqueio opcional por PIN e biometria</li>
-<li>Widgets da tela inicial, tema escuro, em português do Brasil, inglês, francês, alemão, italiano, espanhol e holandês</li>
+<li>Quatro visualizações — Mês (navegação por deslize; pontos, títulos na grade ou uma linha por dia; alterne os modos com o gesto de pinça), Semana, Dia e Agenda</li>
+<li>Eventos — dia inteiro, descrição, cor individual, endereço postal e coordenadas GPS que abrem no aplicativo de mapas (sem permissão de localização); excluiu por engano? Use "Desfazer" para restaurar</li>
+<li>Compartilhamento — envie eventos como texto ou arquivo .ics pelo aplicativo de sua preferência</li>
+<li>Feriados — de nove países europeus e dos Estados Unidos, calculados no próprio dispositivo e desativados por padrão</li>
+<li>Eventos recorrentes (RFC 5545) — diários, semanais em dias específicos, mensais (em uma data, na segunda terça-feira, na última sexta-feira ou no último dia do mês) e anuais; término após N ocorrências ou em uma data; edite ou exclua ocorrências individualmente</li>
+<li>Lembretes — alarmes exatos, reprogramados após reinicializações, adiamento personalizado, som à sua escolha e botão de soneca na notificação, com intervalos de 5 minutos a 1 hora</li>
+<li>Backup criptografado — exporte todo o calendário para um arquivo .atbak protegido por senha (PBKDF2-HMAC-SHA256 com 600.000 iterações + AES-256-GCM). Armazene-o onde quiser, inclusive na nuvem: sem sua senha, os dados permanecem ilegíveis</li>
+<li>Pesquisa — por título, descrição, local, endereço ou cidade; sem distinção entre maiúsculas, minúsculas ou acentos</li>
+<li>Importação do calendário do dispositivo — copia, em modo somente leitura e sem acesso à internet, os dados já sincronizados pelos aplicativos de calendário do celular</li>
+<li>Importação e exportação de arquivos .ics (RFC 5545) pelo seletor de arquivos do sistema</li>
+<li>Bloqueio opcional por PIN ou biometria</li>
+<li>Widgets para a tela inicial, tema escuro e suporte a inglês, francês, alemão, italiano, espanhol e português brasileiro</li>
 </ul>
 
 <b>Privacidade</b>
 
 <ul>
-<li>Nenhuma permissão INTERNET. Não é “prometemos não fazer” — o aplicativo não consegue</li>
-<li>Criptografada em repouso: SQLCipher (AES-256), chave mestra selada pelo Android KeyStore</li>
-<li>Capturas de tela bloqueadas (FLAG_SECURE), excluída dos backups em nuvem do Android</li>
-<li>Apache 2.0 — cada promessa desta página pode ser verificada linha por linha</li>
+<li>Sem permissão INTERNET. Não é uma questão de prometer que não usará a internet: o aplicativo simplesmente não consegue acessá-la</li>
+<li>Dados criptografados em repouso com SQLCipher (AES-256); chave mestra protegida pelo Android KeyStore</li>
+<li>Capturas de tela bloqueadas (FLAG_SECURE) e dados excluídos dos backups na nuvem do Android</li>
+<li>Licença Apache 2.0 — todas as afirmações desta página podem ser verificadas diretamente no código-fonte, linha por linha</li>
 </ul>
 
-<b>Os limites, com honestidade</b>
+<b>Limitações, sem rodeios</b>
 
 <ul>
-<li>Não é uma sincronização. A importação copia o que está no celular; um evento criado aqui não volta para o calendário de origem. É o preço de não ter rede, e é uma escolha</li>
-<li>Sem CalDAV, sem agendas compartilhadas, sem convites — tudo isso exige uma rede. Você pode enviar um evento, não compartilhar uma agenda</li>
-<li>O backup criptografado é a ponte entre os seus dispositivos, e ela é manual</li>
+<li>Não há sincronização. A importação copia os dados existentes no celular; eventos criados aqui não são enviados de volta ao calendário original. Essa é uma consequência deliberada de não usar a internet</li>
+<li>Sem CalDAV, calendários compartilhados ou convites — esses recursos exigem conexão com a internet. É possível enviar um evento, mas não compartilhar um calendário</li>
+<li>O backup criptografado é a única forma de transferir dados entre dispositivos, e o processo é manual</li>
 </ul>
-
-<i>O aplicativo foi traduzido por TraduxBR. Esta descrição foi traduzida pelo desenvolvedor com ajuda de ferramentas automáticas e ainda não foi revisada por um falante nativo. Algo soa estranho? Avise: https://github.com/gitubpatrice/AGENDA-TECH/issues</i>
