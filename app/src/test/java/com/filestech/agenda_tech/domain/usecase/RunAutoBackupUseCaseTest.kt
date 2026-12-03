@@ -10,6 +10,7 @@ import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -132,6 +133,21 @@ class RunAutoBackupUseCaseTest {
         assertThat(outcome).isEqualTo(AutoBackupOutcome.EXPORT_FAILED)
         assertThat(target.written).isEmpty()
         assertThat(settings.current().autoBackupLastOutcome).isEqualTo(AutoBackupOutcome.EXPORT_FAILED)
+    }
+
+    @Test
+    fun `a cancelled run is neither recorded nor turned into a failure`() = runTest(dispatcher) {
+        // The Worker stopped by the system in the middle of the export. A stopped run is not a failed
+        // one: recorded as WRITE_FAILED, it would show a failure line about a backup nothing went wrong
+        // with. Whether that line got written used to depend on DataStore refusing a cancelled caller.
+        coEvery { export(any(), any()) } throws CancellationException("worker stopped")
+        val before = settings.current()
+
+        val thrown = runCatching { useCase()(now, zone) }.exceptionOrNull()
+
+        assertThat(thrown).isInstanceOf(CancellationException::class.java)
+        assertThat(settings.current()).isEqualTo(before)
+        assertThat(target.written).isEmpty()
     }
 
     @Test

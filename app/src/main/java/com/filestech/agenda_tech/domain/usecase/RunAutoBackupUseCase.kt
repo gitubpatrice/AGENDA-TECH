@@ -7,6 +7,7 @@ import com.filestech.agenda_tech.domain.backup.AutoBackupOutcome
 import com.filestech.agenda_tech.domain.backup.AutoBackupSecret
 import com.filestech.agenda_tech.domain.backup.AutoBackupTarget
 import com.filestech.agenda_tech.domain.repository.SettingsRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -29,6 +30,9 @@ import javax.inject.Singleton
  * **Never throws.** It is called from a `Worker`, and an exception there is a crash in the background
  * with no user in front of it. That includes the recording step itself — writing to DataStore can
  * fail on a full disk, and losing the trace of a run is not worth crashing over.
+ *
+ * The one exception is a cancellation (the Worker stopped by the system, the screen's "Back up now"
+ * left): it is not a failure, so it is neither recorded nor turned into one — it goes back up.
  */
 @Singleton
 class RunAutoBackupUseCase @Inject constructor(
@@ -54,6 +58,7 @@ class RunAutoBackupUseCase @Inject constructor(
             running.withLock {
                 val outcome = runCatching { runOnce(nowUtcMillis, zone) }
                     .getOrElse {
+                        if (it is CancellationException) throw it
                         Timber.e(it, "AutoBackup: unexpected failure")
                         AutoBackupOutcome.WRITE_FAILED
                     }

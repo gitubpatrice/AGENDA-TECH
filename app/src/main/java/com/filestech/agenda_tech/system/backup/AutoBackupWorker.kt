@@ -9,6 +9,7 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.CancellationException
 import timber.log.Timber
 import java.time.ZoneId
 
@@ -56,6 +57,10 @@ class AutoBackupWorker(
             )
             if (outcome.isFailure) Timber.w("AutoBackup: finished as %s", outcome)
             Result.success()
+        } catch (c: CancellationException) {
+            // The system stopped this Worker: not a failure, and WorkManager ignores what a stopped
+            // Worker returns. The run is retried on the weekly schedule.
+            throw c
         } catch (t: Throwable) {
             // The use case does not throw, so reaching here means the Hilt graph itself could not be
             // built — nothing a retry fixes, and nothing worth crashing a background process over.

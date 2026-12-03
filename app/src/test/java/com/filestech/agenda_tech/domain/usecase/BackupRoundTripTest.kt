@@ -13,7 +13,9 @@ import com.filestech.agenda_tech.domain.model.MonthlyRule
 import com.filestech.agenda_tech.domain.model.RecurrenceFreq
 import com.filestech.agenda_tech.domain.model.RecurrenceRule
 import com.filestech.agenda_tech.domain.model.Weekday
+import com.filestech.agenda_tech.domain.repository.EventRepository
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -339,6 +341,25 @@ class BackupRoundTripTest {
         assertThat(result).isInstanceOf(Outcome.Success::class.java)
         val restored = backupRepo.events.single { it.recurrence != null }
         assertThat(restored.recurrence!!.exDatesUtcMillis).hasSize(ImportLimits.MAX_EXDATES_PER_SERIES)
+    }
+
+    @Test
+    fun `an export cancelled while reading the agenda is a cancellation, not a database failure`() = runTest {
+        // A cancelled caller (the auto-backup Worker stopped, the screen left) used to come back as
+        // AppError.Database, which the auto-backup then reported as EXPORT_FAILED. The password is
+        // wiped on this path too.
+        val cancelledRead = object : EventRepository by eventRepo {
+            override suspend fun getAll(): List<Event> = throw CancellationException("caller cancelled")
+        }
+        val password = password()
+
+        val thrown = runCatching {
+            ExportBackupUseCase(calendarRepo, cancelledRead, backupRepo, envelope, io)(password, 0L)
+        }.exceptionOrNull()
+
+        assertThat(thrown).isInstanceOf(CancellationException::class.java)
+        // CharArray.wipe() fills with spaces; the password had letters, so all spaces means wiped.
+        assertThat(password.all { it == ' ' }).isTrue()
     }
 
     private companion object {
