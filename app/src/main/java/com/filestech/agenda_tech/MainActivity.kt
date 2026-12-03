@@ -177,11 +177,18 @@ class MainActivity : FragmentActivity() {
      * Compose state rather than a Toast (audit DR-1): the message has to stay on screen — it tells
      * the user their agenda is intact and what to do — and a Toast on a process that has nothing else
      * to display would flash once and leave a blank app.
+     *
+     * Also what lifts the splash in that case: the splash otherwise waits for the lock to be resolved,
+     * and a failure leaves the lock as it is.
      */
     private var startupFailure by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen().setKeepOnScreenCondition { appLock.state.value == LockState.UNKNOWN }
+        // A startup failure lifts the splash by itself: the lock is not the way to do it (see the
+        // failure branch below).
+        installSplashScreen().setKeepOnScreenCondition {
+            appLock.state.value == LockState.UNKNOWN && !startupFailure
+        }
         super.onCreate(savedInstanceState)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -207,10 +214,9 @@ class MainActivity : FragmentActivity() {
             // the user is told so, and told what their options are, instead of watching the app die.
             val opened = runCatching { withContext(Dispatchers.IO) { appDatabaseProvider.get() } }
             // This Activity finishing during the opening (Back on the splash) cancels the coroutine, and
-            // then whatever came out of the opening is not this screen's to report: reported as a
-            // database that refused, it would unlock the shared AppLockManager for a dead Activity, and
-            // the next one of this process would find the lock UNLOCKED. Asked of the coroutine, not of
-            // the exception: a real failure that races the cancellation comes out as itself, not as a
+            // then whatever came out of the opening is not this screen's to act on: no message for a
+            // dead screen, no one-shot notice consumed for nobody. Asked of the coroutine, not of the
+            // exception: a real failure that races the cancellation comes out as itself, not as a
             // CancellationException.
             ensureActive()
             if (opened.isFailure) {
@@ -218,8 +224,12 @@ class MainActivity : FragmentActivity() {
                     "Database refused to open (%s) — data left untouched",
                     opened.exceptionOrNull()?.javaClass?.simpleName,
                 )
+                // Lifts the splash (see its condition) and shows the explanation. The lock is NOT
+                // touched: AppLockManager outlives this Activity, and an UNLOCKED written here — after
+                // this screen was stopped, for instance — would let the next Activity of the process
+                // compose the agenda before anything locks it. Only a PIN or a fingerprint accepted,
+                // or a lock that is not configured at all, unlocks the app.
                 startupFailure = true
-                appLock.unlock() // lifts the splash so the message can be shown at all
                 return@launch
             }
             // SEC/ROB-1 — if an unrecoverable Keystore failure forced a DB reset, tell the user (once)
