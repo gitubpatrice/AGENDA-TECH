@@ -53,6 +53,7 @@ import com.filestech.agenda_tech.ui.theme.AgendaTechTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -205,6 +206,13 @@ class MainActivity : FragmentActivity() {
             // The trade is deliberate and unchanged — the agenda is NOT touched. What changes is that
             // the user is told so, and told what their options are, instead of watching the app die.
             val opened = runCatching { withContext(Dispatchers.IO) { appDatabaseProvider.get() } }
+            // This Activity finishing during the opening (Back on the splash) cancels the coroutine, and
+            // then whatever came out of the opening is not this screen's to report: reported as a
+            // database that refused, it would unlock the shared AppLockManager for a dead Activity, and
+            // the next one of this process would find the lock UNLOCKED. Asked of the coroutine, not of
+            // the exception: a real failure that races the cancellation comes out as itself, not as a
+            // CancellationException.
+            ensureActive()
             if (opened.isFailure) {
                 Timber.e(
                     "Database refused to open (%s) — data left untouched",
