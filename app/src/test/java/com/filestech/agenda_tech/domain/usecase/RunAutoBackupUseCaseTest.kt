@@ -10,8 +10,13 @@ import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import io.mockk.slot
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import java.time.ZoneId
@@ -136,18 +141,36 @@ class RunAutoBackupUseCaseTest {
     }
 
     @Test
-    fun `a cancelled run is neither recorded nor turned into a failure`() = runTest(dispatcher) {
+    fun `a cancelled run records nothing and still wipes the password`() = runTest(dispatcher) {
         // The Worker stopped by the system in the middle of the export. A stopped run is not a failed
         // one: recorded as WRITE_FAILED, it would show a failure line about a backup nothing went wrong
         // with. Whether that line got written used to depend on DataStore refusing a cancelled caller.
-        coEvery { export(any(), any()) } throws CancellationException("worker stopped")
+        // The export below never wipes what it is given, so the wipe checked here is the run's own.
+        val given = slot<CharArray>()
+        coEvery { export(capture(given), any()) } coAnswers { awaitCancellation() }
         val before = settings.current()
 
-        val thrown = runCatching { useCase()(now, zone) }.exceptionOrNull()
+        val run = launch { useCase()(now, zone) }
+        runCurrent() // the run is now suspended inside the export
+        run.cancelAndJoin()
 
-        assertThat(thrown).isInstanceOf(CancellationException::class.java)
+        assertThat(run.isCancelled).isTrue()
         assertThat(settings.current()).isEqualTo(before)
         assertThat(target.written).isEmpty()
+        assertThat(given.captured.all { it == ' ' }).isTrue() // CharArray.wipe() fills with spaces
+    }
+
+    @Test
+    fun `a CancellationException thrown while the run is active is a recorded failure`() = runTest(dispatcher) {
+        // Not every CancellationException means this run was stopped: a timeout inside a dependency
+        // throws one with nobody cancelling the run. Judged by its type, it would end the run with no
+        // trace — the quiet failure this class exists to prevent.
+        coEvery { export(any(), any()) } throws CancellationException("a dependency's own timeout")
+
+        val outcome = useCase()(now, zone)
+
+        assertThat(outcome).isEqualTo(AutoBackupOutcome.WRITE_FAILED)
+        assertThat(settings.current().autoBackupLastOutcome).isEqualTo(AutoBackupOutcome.WRITE_FAILED)
     }
 
     @Test

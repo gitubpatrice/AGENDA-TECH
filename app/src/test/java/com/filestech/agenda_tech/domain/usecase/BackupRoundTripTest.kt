@@ -15,8 +15,11 @@ import com.filestech.agenda_tech.domain.model.RecurrenceRule
 import com.filestech.agenda_tech.domain.model.Weekday
 import com.filestech.agenda_tech.domain.repository.EventRepository
 import com.google.common.truth.Truth.assertThat
-import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
@@ -344,20 +347,28 @@ class BackupRoundTripTest {
     }
 
     @Test
-    fun `an export cancelled while reading the agenda is a cancellation, not a database failure`() = runTest {
-        // A cancelled caller (the auto-backup Worker stopped, the screen left) used to come back as
-        // AppError.Database, which the auto-backup then reported as EXPORT_FAILED. The password is
-        // wiped on this path too.
-        val cancelledRead = object : EventRepository by eventRepo {
-            override suspend fun getAll(): List<Event> = throw CancellationException("caller cancelled")
+    fun `an export whose caller is cancelled ends as a cancellation, with the password wiped`() = runTest {
+        // The catch-all around the read turns a cancellation into AppError.Database too, and that is
+        // still right: withContext hands the caller its cancellation on the way out, whatever its block
+        // returned, so the failure built there never reaches anyone. What that catch owes is the wipe.
+        val reading = CompletableDeferred<Unit>()
+        val stalledRead = object : EventRepository by eventRepo {
+            override suspend fun getAll(): List<Event> {
+                reading.complete(Unit)
+                awaitCancellation()
+            }
         }
         val password = password()
+        var returned: Outcome<ExportBackupUseCase.Export>? = null
 
-        val thrown = runCatching {
-            ExportBackupUseCase(calendarRepo, cancelledRead, backupRepo, envelope, io)(password, 0L)
-        }.exceptionOrNull()
+        val caller = launch {
+            returned = ExportBackupUseCase(calendarRepo, stalledRead, backupRepo, envelope, io)(password, 0L)
+        }
+        reading.await()
+        caller.cancelAndJoin()
 
-        assertThat(thrown).isInstanceOf(CancellationException::class.java)
+        assertThat(caller.isCancelled).isTrue()
+        assertThat(returned).isNull()
         // CharArray.wipe() fills with spaces; the password had letters, so all spaces means wiped.
         assertThat(password.all { it == ' ' }).isTrue()
     }

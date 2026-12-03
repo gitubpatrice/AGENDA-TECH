@@ -10,7 +10,6 @@ import com.filestech.agenda_tech.core.di.IoDispatcher
 import com.filestech.agenda_tech.domain.repository.BackupRepository
 import com.filestech.agenda_tech.domain.repository.CalendarRepository
 import com.filestech.agenda_tech.domain.repository.EventRepository
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -54,11 +53,6 @@ class ExportBackupUseCase @Inject constructor(
                 remindersByEventId = backupRepository.reminderMinutesByEventId(),
                 exportedAtUtcMillis = nowUtcMillis,
             )
-        } catch (c: CancellationException) {
-            // A cancelled caller (a stopped auto-backup worker, a closed screen) is not a database that
-            // failed: reported as one, the auto-backup would call an interrupted run EXPORT_FAILED.
-            password.wipe()
-            throw c
         } catch (t: Throwable) {
             password.wipe()
             return@withContext Outcome.Failure(AppError.Database(t))
