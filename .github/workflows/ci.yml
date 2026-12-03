@@ -52,6 +52,12 @@ jobs:
       - name: Gate
         run: ./gradlew --no-daemon :app:assembleDebug testDebugUnitTest :app:lintDebug detekt
 
+      # A green `testDebugUnitTest` does not prove that a single test ran: after its JUnit 6 bump,
+      # Notes Tech had a green CI with no test discovered. Agenda Tech is on JUnit 6; the XML reports
+      # are the evidence, and the number executed lands in the job summary.
+      - name: Unit tests were actually executed
+        run: python3 tools/check-test-results.py
+
       # R8 n'etait exerce par AUCUN job (audit AG-13). Le gate ne construisait que le debug, le job
       # zero-network s'arrete au manifeste fusionne, et les tests instrumentes tournent en debug :
       # `isMinifyEnabled`/`isShrinkResources` ne s'executaient nulle part. Or proguard-rules.pro dit
@@ -152,6 +158,11 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
+
+      # The instrumentation runner reports a test skipped by an `assume` as passed: only the reports'
+      # skip markers tell them apart, and an empty run looks green too.
+      - name: Instrumented tests were actually executed
+        run: python3 tools/check-test-results.py app/build/outputs/androidTest-results/connected/debug
 
       - name: Upload instrumented reports
         if: always()

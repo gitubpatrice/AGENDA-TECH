@@ -8,6 +8,7 @@ import com.filestech.agenda_tech.domain.backup.AutoBackupSecret
 import com.filestech.agenda_tech.domain.backup.AutoBackupTarget
 import com.filestech.agenda_tech.domain.repository.SettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -29,6 +30,12 @@ import javax.inject.Singleton
  * **Never throws.** It is called from a `Worker`, and an exception there is a crash in the background
  * with no user in front of it. That includes the recording step itself — writing to DataStore can
  * fail on a full disk, and losing the trace of a run is not worth crashing over.
+ *
+ * The one exception is this run being cancelled (the Worker stopped by the system, the screen's
+ * "Back up now" left): that is not a failure, so it is neither recorded nor turned into one — the
+ * cancellation goes back up. Decided on the coroutine's state, not on the exception's type: a
+ * `CancellationException` thrown while the run is still active (a timeout inside a dependency) is a
+ * failure like any other, and is recorded as one.
  */
 @Singleton
 class RunAutoBackupUseCase @Inject constructor(
@@ -54,6 +61,7 @@ class RunAutoBackupUseCase @Inject constructor(
             running.withLock {
                 val outcome = runCatching { runOnce(nowUtcMillis, zone) }
                     .getOrElse {
+                        ensureActive() // a cancelled run is not a failed one (see the class doc)
                         Timber.e(it, "AutoBackup: unexpected failure")
                         AutoBackupOutcome.WRITE_FAILED
                     }
@@ -93,8 +101,15 @@ class RunAutoBackupUseCase @Inject constructor(
 
     private suspend fun exportAndWrite(nowUtcMillis: Long, zone: ZoneId): AutoBackupOutcome? {
         val password = secret.read() ?: return AutoBackupOutcome.NO_PASSWORD
-        // `password` is wiped by the exporter, on success and on failure alike — never wiped here.
-        val export = when (val result = exportBackup(password, nowUtcMillis)) {
+        // The exporter wipes `password` on every path it reaches. Wiped again here because a run
+        // cancelled before the exporter's block starts reaches none of them, and the plaintext would
+        // stay in the heap. Same guard as its twin, `BackupViewModel.export`; wiping twice is free.
+        val result = try {
+            exportBackup(password, nowUtcMillis)
+        } finally {
+            password.wipe()
+        }
+        val export = when (result) {
             is Outcome.Success -> result.value
             is Outcome.Failure -> {
                 Timber.e("AutoBackup: export failed (%s)", result.error)
