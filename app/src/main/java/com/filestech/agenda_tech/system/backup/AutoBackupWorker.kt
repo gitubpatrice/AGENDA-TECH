@@ -9,6 +9,8 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import timber.log.Timber
 import java.time.ZoneId
 
@@ -24,7 +26,8 @@ import java.time.ZoneId
  * **Always returns success.** Not because nothing can go wrong — [RunAutoBackupUseCase] records every
  * failure for the Backup screen to show — but because a periodic Worker that returns `retry` on a
  * folder the user revoked would wake the device again and again for something only the user can fix.
- * The weekly schedule is the retry.
+ * The weekly schedule is the retry. A Worker the system stops is the one case that does not return:
+ * its cancellation goes back up to WorkManager.
  */
 class AutoBackupWorker(
     context: Context,
@@ -57,6 +60,10 @@ class AutoBackupWorker(
             if (outcome.isFailure) Timber.w("AutoBackup: finished as %s", outcome)
             Result.success()
         } catch (t: Throwable) {
+            // Stopped by the system: not a failure. The cancellation goes back up, and WorkManager runs
+            // a stopped Worker again later unless the work itself was cancelled. Asked of the coroutine,
+            // not of the exception, like the use case.
+            currentCoroutineContext().ensureActive()
             // The use case does not throw, so reaching here means the Hilt graph itself could not be
             // built — nothing a retry fixes, and nothing worth crashing a background process over.
             Timber.e(t, "AutoBackup: worker could not run")

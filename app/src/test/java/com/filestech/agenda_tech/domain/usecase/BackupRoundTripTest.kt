@@ -13,8 +13,13 @@ import com.filestech.agenda_tech.domain.model.MonthlyRule
 import com.filestech.agenda_tech.domain.model.RecurrenceFreq
 import com.filestech.agenda_tech.domain.model.RecurrenceRule
 import com.filestech.agenda_tech.domain.model.Weekday
+import com.filestech.agenda_tech.domain.repository.EventRepository
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
@@ -339,6 +344,33 @@ class BackupRoundTripTest {
         assertThat(result).isInstanceOf(Outcome.Success::class.java)
         val restored = backupRepo.events.single { it.recurrence != null }
         assertThat(restored.recurrence!!.exDatesUtcMillis).hasSize(ImportLimits.MAX_EXDATES_PER_SERIES)
+    }
+
+    @Test
+    fun `an export whose caller is cancelled ends as a cancellation, with the password wiped`() = runTest {
+        // The catch-all around the read turns a cancellation into AppError.Database too, and that is
+        // still right: withContext hands the caller its cancellation on the way out, whatever its block
+        // returned, so the failure built there never reaches anyone. What that catch owes is the wipe.
+        val reading = CompletableDeferred<Unit>()
+        val stalledRead = object : EventRepository by eventRepo {
+            override suspend fun getAll(): List<Event> {
+                reading.complete(Unit)
+                awaitCancellation()
+            }
+        }
+        val password = password()
+        var returned: Outcome<ExportBackupUseCase.Export>? = null
+
+        val caller = launch {
+            returned = ExportBackupUseCase(calendarRepo, stalledRead, backupRepo, envelope, io)(password, 0L)
+        }
+        reading.await()
+        caller.cancelAndJoin()
+
+        assertThat(caller.isCancelled).isTrue()
+        assertThat(returned).isNull()
+        // CharArray.wipe() fills with spaces; the password had letters, so all spaces means wiped.
+        assertThat(password.all { it == ' ' }).isTrue()
     }
 
     private companion object {
