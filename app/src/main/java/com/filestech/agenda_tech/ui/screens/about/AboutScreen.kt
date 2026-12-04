@@ -74,6 +74,8 @@ import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -230,7 +232,8 @@ fun AboutScreen(onBack: () -> Unit) {
  * The thank-you note, framed by a light grey border that sets it apart from "Made with care by" and the
  * legal line below, and headed by folded hands — the same note as SMS Tech's and Notes Tech's.
  *
- * The folded hands are the emoji U+1F64F (Unicode 6.0, on every Android version this app supports): the
+ * The folded hands are the emoji U+1F64F (Unicode 6.0, on every Android version this app supports), in gold
+ * since 2026-12-04: the
  * Material icon set has none. It is decorative, so a screen reader reads only the text. The border follows
  * the theme (`outlineVariant`: light grey in light mode, discreet in dark mode).
  */
@@ -244,15 +247,17 @@ private fun ThanksNote() {
             .border(width = 1.dp, color = MaterialTheme.colorScheme.outlineVariant, shape = shape)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        // An emoji keeps its own colours whatever the text colour. WHITE hands with a grey outline, and a line
-        // between the two hands, in three layers:
-        // - the silhouette in grey, drawn all around itself: the outline;
-        // - the emoji brought close to white, its inner strokes kept pale (see [towardsWhite]);
-        // - the join of the hands, wiped out with the other strokes: a grey line down the middle, clipped to the
-        //   emoji's shape (`DstIn`). Every font draws 🙏 symmetric, the hands joined at the centre.
-        // A mid grey in both themes: `outline` is the frame's light grey, too pale for an outline, and the
-        // secondary text grey at full strength made the hands look heavy.
-        val outline = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = OUTLINE_OPACITY)
+        // An emoji keeps its own colours whatever the text colour. GOLD hands with a nearly black outline, and a
+        // line between the two hands (Patrice, 2026-12-04, as Notes Tech and SMS Tech: « les mains couleur OR »,
+        // « met le contour presque noir », « éclairci »; they were white with a grey outline), in three layers:
+        // - the silhouette nearly black, drawn all around itself: the outline;
+        // - the emoji brought to gold, its relief kept as lighter and darker golds (see [towardsTint]);
+        // - the join of the hands: a nearly black line down the middle, clipped to the emoji's shape (`DstIn`).
+        //   Every font draws 🙏 symmetric, the hands joined at the centre.
+        // One gold per surface, chosen on the real surface's luminance as Notes Tech's SemanticColors does.
+        val darkSurface = MaterialTheme.colorScheme.surface.luminance() < DARK_SURFACE_THRESHOLD
+        val gold = if (darkSurface) GOLD_ON_DARK else GOLD_ON_LIGHT
+        val outline = lerp(gold, Color.Black, OUTLINE_DARKENING)
         Text(
             text = FOLDED_HANDS,
             fontSize = 22.sp,
@@ -262,7 +267,8 @@ private fun ThanksNote() {
                     val width = OUTLINE_WIDTH.toPx()
                     val area = Rect(-width, -width, size.width + width, size.height + width)
                     val outlinePaint = Paint().apply { colorFilter = ColorFilter.tint(outline, BlendMode.SrcIn) }
-                    val fillPaint = Paint().apply { colorFilter = ColorFilter.colorMatrix(towardsWhite(FLOOR)) }
+                    val fillTint = ColorFilter.colorMatrix(towardsTint(gold, FLOOR))
+                    val fillPaint = Paint().apply { colorFilter = fillTint }
                     val maskPaint = Paint().apply { blendMode = BlendMode.DstIn }
                     val middle = size.width / 2
                     val offsets = (0 until OUTLINE_DIRECTIONS).map { i ->
@@ -303,32 +309,44 @@ private fun ThanksNote() {
 /** Folded hands, U+1F64F (UTF-8 source). */
 private const val FOLDED_HANDS = "🙏"
 
-/** The grey outline: its width, its strength, and the directions it is drawn in around the emoji. */
+/** The outline: its width, and the directions it is drawn in around the emoji. */
 private val OUTLINE_WIDTH = 1.5.dp
-private const val OUTLINE_OPACITY = 0.6f
 private const val OUTLINE_DIRECTIONS = 12
 
-/** The width of the line between the two hands, in the outline's grey. */
+/** How much darker than the gold the outline and the join are: 0 the same gold, 1 black — nearly black. */
+private const val OUTLINE_DARKENING = 0.85f
+
+/** The width of the line between the two hands, in the outline's colour. */
 private val JOIN_WIDTH = 1.dp
 
-/** The darkest grey the fill keeps — its inner strokes, pale: 0 would keep black, 1 a flat white. */
-private const val FLOOR = 0.72f
+/** The darkest share of the gold the fill keeps — its inner strokes: 0 would keep black, 1 a flat gold. */
+private const val FLOOR = 0.65f
+
+/** The two golds, Notes Tech's and SMS Tech's: goldenrod on a light surface, a lighter gold on a dark one. */
+private val GOLD_ON_LIGHT = Color(0xFFDAA520)
+private val GOLD_ON_DARK = Color(0xFFE0B84A)
+
+/** The luminance under which the surface is dark — Notes Tech's threshold (0.5 would be the arithmetic middle). */
+private const val DARK_SURFACE_THRESHOLD = 0.35f
 
 /**
- * A matrix that brings an image close to WHITE while keeping its relief, pale: each pixel takes its luminance
- * (the weights of `ColorMatrix.setToSaturation(0)`), squeezed into [[floor], 1] — light turns white, dark strokes
- * a light grey. Alpha is kept, so the shape stays the emoji's.
+ * A matrix that brings an image to [tint] while keeping its relief: each pixel takes its luminance (the weights
+ * of `ColorMatrix.setToSaturation(0)`), squeezed into [[floor], 1], times the tint — light turns into the tint
+ * itself, dark strokes a darker shade of it. White as the tint gives the former white hands back. Alpha is
+ * kept, so the shape stays the emoji's.
  *
  * ⚠️ The offset column is in 0-255 units, as Android's `ColorMatrix` reads it (Compose passes the values as is).
  */
-internal fun towardsWhite(floor: Float): ColorMatrix {
+internal fun towardsTint(tint: Color, floor: Float): ColorMatrix {
     val range = 1f - floor
     val values = FloatArray(MATRIX_COLUMNS * MATRIX_ROWS)
+    val channels = floatArrayOf(tint.red, tint.green, tint.blue)
     for (row in 0 until ALPHA_ROW) {
-        values[row * MATRIX_COLUMNS] = LUMA_R * range
-        values[row * MATRIX_COLUMNS + 1] = LUMA_G * range
-        values[row * MATRIX_COLUMNS + 2] = LUMA_B * range
-        values[row * MATRIX_COLUMNS + OFFSET_COLUMN] = floor * MAX_8_BITS
+        val channel = channels[row]
+        values[row * MATRIX_COLUMNS] = LUMA_R * range * channel
+        values[row * MATRIX_COLUMNS + 1] = LUMA_G * range * channel
+        values[row * MATRIX_COLUMNS + 2] = LUMA_B * range * channel
+        values[row * MATRIX_COLUMNS + OFFSET_COLUMN] = floor * MAX_8_BITS * channel
     }
     // Row A: the input alpha, unchanged.
     values[ALPHA_ROW * MATRIX_COLUMNS + ALPHA_ROW] = 1f
