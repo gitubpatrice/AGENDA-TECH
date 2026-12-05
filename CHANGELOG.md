@@ -7,8 +7,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ### Changed
 
-- **The folded hands of the thank-you note** (About) have a wider brown outline, to stand out better;
-  the same picture as in Notes Tech and SMS Tech.
+- **The folded hands of the thank-you note** (About) stand before a golden heart, with a brown outline
+  that sets them apart; the same picture as in Notes Tech and SMS Tech.
 
 ## [1.5.1] — 2026-12-05
 
