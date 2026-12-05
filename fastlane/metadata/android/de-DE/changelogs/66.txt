@@ -1,0 +1,10 @@
+v1.5.1 — App-Sperre, Feiertage der Schweiz
+
+• Mit „App sperren“ bleibt die App
+  gesperrt, wenn Sie während des
+  Startbildschirms zurückgehen oder die
+  Agenda sich kurz nicht öffnen lässt.
+• Schweiz: Einstellungen → Feiertage
+  sagt jetzt, dass die vier angezeigten
+  Feiertage die aller Kantone sind.
+• Neue goldene gefaltete Hände in Über.

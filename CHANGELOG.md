@@ -5,8 +5,28 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.5.1] — 2026-12-05
+
+The app lock holds in two rare cases, and Switzerland's holidays explain themselves.
+
+### Fixed
+
+- **The app lock stays closed when the start is interrupted** (#76): going back while the start screen
+  was opening the database cancelled the opening, and the cancellation was taken for a failure — which
+  unlocked the process-wide lock to show its message. The next screen of the same process could then
+  show the agenda unlocked. A cancellation is now told from a failure by the state of the coroutine,
+  not by the type of the exception. The weekly backup no longer records a cancellation as a failed
+  backup either, and its password is wiped in every case.
+- **A database that fails to open for a moment no longer unlocks the app** (#77): the failure message
+  lifts the start screen without touching the lock. Only a proof — a PIN accepted, a fingerprint whose
+  cryptographic check ran — or a lock that is not configured opens it; a test reads the sources and
+  refuses any other call.
+
 ### Changed
 
+- **The folded hands of the thank-you note** (About) are a picture in gold (#80), in place of the white
+  🙏 emoji with a grey outline; the same picture as in Notes Tech and SMS Tech.
+- **Build chain**: Gradle 9.9.3, Android Gradle Plugin 9.5.3, KSP 2.3.14.
 - **Swiss public holidays say what they are**: with Switzerland chosen, Settings → Public holidays now
   reads that the four shown (New Year's Day, Ascension, the 1st of August, Christmas) are the ones every
   canton keeps, and that a canton's others — St Stephen's Day, Good Friday, Easter and Whit Monday in

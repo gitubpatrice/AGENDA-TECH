@@ -1,0 +1,12 @@
+v1.5.1 — Verrou, fériés suisses
+
+• Avec « Verrouiller l'application »,
+  l'appli reste verrouillée si vous
+  revenez en arrière pendant l'écran de
+  démarrage, ou si l'agenda ne s'ouvre
+  pas sur le moment.
+• Suisse : Réglages → Jours fériés
+  précise que les quatre fériés affichés
+  sont ceux de tous les cantons.
+• Nouvelles mains jointes dorées dans
+  À propos.

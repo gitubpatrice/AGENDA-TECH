@@ -1,0 +1,10 @@
+v1.5.1 — App lock, Swiss holidays
+
+• With "Lock the app" on, the app stays
+  locked if you go back during the start
+  screen, or if the agenda fails to open
+  for a moment.
+• Switzerland: Settings → Public
+  holidays now says the four holidays
+  shown are the ones every canton keeps.
+• New golden folded hands in About.
