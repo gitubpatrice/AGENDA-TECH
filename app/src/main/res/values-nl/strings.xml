@@ -249,11 +249,11 @@
     <string name="settings_holidays">Feestdagen</string>
     <string name="settings_holidays_none">Geen</string>
     <string name="settings_holidays_sub">Nationale feestdagen, berekend op de telefoon.</string>
-    <string name="settings_holidays_sub_ch">Alleen de vier feestdagen die alle kantons gemeen hebben: kies je kanton om de zijne toe te voegen.</string>
+    <string name="settings_holidays_sub_ch">Alleen de vier feestdagen die alle kantons gemeen hebben: kies je kanton om de eigen feestdagen ervan toe te voegen.</string>
     <string name="settings_holidays_sub_region">Nationale en regionale feestdagen, berekend op de telefoon.</string>
     <string name="settings_holidays_region">Regio</string>
-    <string name="settings_holidays_region_none">Heel het land</string>
-    <string name="settings_holidays_region_none_sub">Kies je regio om haar eigen feestdagen toe te voegen.</string>
+    <string name="settings_holidays_region_none">Het hele land</string>
+    <string name="settings_holidays_region_none_sub">Kies je regio om de eigen feestdagen ervan toe te voegen.</string>
     <string name="settings_holidays_region_sub">De feestdagen die in de hele regio gelden; die van één gemeente worden niet getoond.</string>
     <string name="settings_bridges">Brugdagen</string>
     <string name="settings_bridges_sub">De werkdagen die je vrij neemt om van een feestdag een lang weekend te maken.</string>

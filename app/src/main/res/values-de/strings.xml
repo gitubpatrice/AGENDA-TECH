@@ -243,7 +243,7 @@
     <string name="settings_holidays_none">Keine</string>
     <string name="settings_holidays_sub">Gesetzliche Feiertage, auf dem Telefon berechnet.</string>
     <string name="settings_holidays_sub_ch">Nur die vier Feiertage, die in allen Kantonen gelten: Wählen Sie Ihren Kanton, um seine eigenen hinzuzufügen.</string>
-    <string name="settings_holidays_sub_region">Bundesweite und regionale Feiertage, auf dem Telefon berechnet.</string>
+    <string name="settings_holidays_sub_region">Landesweite und regionale Feiertage, auf dem Telefon berechnet.</string>
     <string name="settings_holidays_region">Region</string>
     <string name="settings_holidays_region_none">Ganzes Land</string>
     <string name="settings_holidays_region_none_sub">Wählen Sie Ihre Region, um ihre Feiertage hinzuzufügen.</string>
