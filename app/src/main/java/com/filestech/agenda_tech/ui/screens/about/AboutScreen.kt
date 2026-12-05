@@ -217,10 +217,11 @@ fun AboutScreen(onBack: () -> Unit) {
  * The thank-you note, framed by a light grey border that sets it apart from "Made with care by" and the
  * legal line below, and headed by folded hands — the same note as SMS Tech's and Notes Tech's.
  *
- * The folded hands are a picture in gold with a brown outline, Patrice's (2026-12-05), in place of the 🙏 emoji
- * brought to gold by a colour matrix: transparent around the hands, so it sits on a light surface as on a dark
- * one; 128 px in `drawable-nodpi` as the logo, four times the 32 dp it is shown at. It is decorative, so a screen reader reads
- * only the text. The border follows the theme (`outlineVariant`: light grey in light mode, discreet in dark mode).
+ * The folded hands are a picture, Patrice's (2026-12-05): gold hands with a brown outline before a golden heart,
+ * in place of the 🙏 emoji brought to gold by a colour matrix. Transparent around it, it sits on a light surface
+ * as on a dark one; 128 px in `drawable-nodpi` as the logo, four times the 32 dp it is shown at. It is
+ * decorative, so a screen reader reads only the text. The border follows the theme (`outlineVariant`: light grey
+ * in light mode, discreet in dark mode).
  */
 @Composable
 private fun ThanksNote() {

@@ -5,6 +5,11 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The folded hands of the thank-you note** (About) stand before a golden heart, with a brown outline
+  that sets them apart; the same picture as in Notes Tech and SMS Tech.
+
 ## [1.5.1] — 2026-12-05
 
 The app lock holds in two rare cases, and Switzerland's holidays explain themselves.
