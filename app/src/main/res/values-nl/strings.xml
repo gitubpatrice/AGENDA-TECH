@@ -329,7 +329,7 @@
         <item quantity="other">%1$d vrije dagen op rij: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Geen brugdagen meer in %1$d.</string>
-    <string name="bridges_note">Berekend op basis van de nationale feestdagen van het gekozen land, met zaterdag en zondag vrij. Regionale feestdagen en je eigen werkdagen worden niet meegeteld: controleer dit voordat je verlof aanvraagt.</string>
+    <string name="bridges_note">Berekend op basis van de feestdagen van het gekozen land, en van de regio als je er een kiest, met zaterdag en zondag vrij. Feestdagen van één gemeente en je eigen werkdagen worden niet meegeteld: controleer dit voordat je verlof aanvraagt.</string>
     <string name="bridges_no_country">Kies een land bij “Feestdagen”, in de instellingen, om de brugdagen te zien.</string>
     <string name="settings_language">Taal van de app</string>
     <string name="settings_language_sub">Opent het Android-taalscherm voor deze app. Agenda Tech volgt de taal van je telefoon, tenzij je daar een andere kiest.</string>

@@ -334,7 +334,7 @@
         <item quantity="other">%1$d días libres seguidos: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">No quedan puentes en %1$d.</string>
-    <string name="bridges_note">Calculados a partir de los festivos nacionales del país elegido, con sábado y domingo libres. No tienen en cuenta los festivos autonómicos o locales ni sus propios días de trabajo: compruébelo antes de pedir vacaciones.</string>
+    <string name="bridges_note">Calculados a partir de los festivos del país elegido, y de su región si elige una, con sábado y domingo libres. No tienen en cuenta los festivos autonómicos o locales ni sus propios días de trabajo: compruébelo antes de pedir vacaciones.</string>
     <string name="bridges_no_country">Elija un país en «Días festivos», en los ajustes, para ver sus puentes.</string>
     <string name="settings_language">Idioma de la app</string>
     <string name="settings_language_sub">Abre la pantalla de Android del idioma de esta app. Agenda Tech sigue el idioma de su teléfono mientras no elija otro allí.</string>

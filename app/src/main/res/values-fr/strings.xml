@@ -337,7 +337,7 @@
         <item quantity="other">%1$d jours de repos d\'affilée : %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Plus aucun pont à venir en %1$d.</string>
-    <string name="bridges_note">Calculés d\'après les fériés nationaux du pays choisi, samedi et dimanche chômés. Ni les fériés régionaux ni vos propres jours travaillés ne sont pris en compte : vérifiez avant de poser un congé.</string>
+    <string name="bridges_note">Calculés d\'après les fériés du pays choisi, et de sa région si vous en choisissez une, samedi et dimanche chômés. Ni les fériés d\'une seule commune ni vos propres jours travaillés ne sont pris en compte : vérifiez avant de poser un congé.</string>
     <string name="bridges_no_country">Choisissez un pays sous « Jours fériés », dans les réglages, pour voir ses ponts.</string>
     <string name="settings_language">Langue de l\'application</string>
     <string name="settings_language_sub">Ouvre l\'écran Android de langue de cette application. Agenda Tech suit la langue de votre téléphone tant que vous n\'en choisissez pas une.</string>

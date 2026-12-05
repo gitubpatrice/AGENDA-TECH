@@ -333,7 +333,7 @@
         <item quantity="other">%1$d days off in a row: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">No bridge days ahead in %1$d.</string>
-    <string name="bridges_note">Worked out from the national holidays of the country chosen, with Saturday and Sunday off. Neither regional holidays nor your own working days are counted: check before you ask for leave.</string>
+    <string name="bridges_note">Worked out from the holidays of the country chosen, and of its region if you choose one, with Saturday and Sunday off. Neither a single town's holidays nor your own working days are counted: check before you ask for leave.</string>
     <string name="bridges_no_country">Choose a country under Public holidays, in the settings, to see its bridge days.</string>
     <string name="settings_language">App language</string>
     <string name="settings_language_sub">Opens the Android language screen for this app. Agenda Tech follows your phone\'s language unless you pick one there.</string>

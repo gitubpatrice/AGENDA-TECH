@@ -1,6 +1,6 @@
 # Condizioni d'uso — Agenda Tech
 
-_Traduzione della versione del 28 novembre 2026._ · 🇬🇧 [English](TERMS.md) · 🇫🇷 [Français](TERMS.fr.md) · 🇩🇪 [Deutsch](TERMS.de.md) · 🇪🇸 [Español](TERMS.es.md)
+_Traduzione della versione del 5 dicembre 2026._ · 🇬🇧 [English](TERMS.md) · 🇫🇷 [Français](TERMS.fr.md) · 🇩🇪 [Deutsch](TERMS.de.md) · 🇪🇸 [Español](TERMS.es.md)
 
 > Questa traduzione è stata prodotta dallo sviluppatore con l'aiuto di strumenti automatici e non è
 > ancora stata rivista da un madrelingua. **In caso di discordanza prevale la
@@ -34,13 +34,16 @@ responsabile degli eventi che vi inserisce e delle decisioni che prende sulla lo
   critico** (un farmaco, un'udienza, una scadenza).
 - L'app non ha accesso alla rete: non sincronizza nulla. Un evento creato qui non compare in nessun
   altro calendario, e l'importazione dal calendario del dispositivo è una copia a senso unico.
-- **I giorni festivi mostrati sono indicativi.** Sono calcolati in base alle regole nazionali note
-  al momento della pubblicazione della versione installata: non comprendono né le festività
-  regionali o locali (Alsazia-Mosella, Länder tedeschi, cantoni svizzeri, comunità autonome
-  spagnole, nazioni del Regno Unito, stati e comuni del Brasile…), né i giorni di riposo facoltativi
-  (il Carnevale in Brasile), né un giorno festivo deciso dopo tale pubblicazione. I ponti elencati
-  dall'app sono calcolati in base a queste stesse festività, con sabato e domenica liberi: l'app non
-  conosce né i suoi giorni lavorativi né le regole del suo datore di lavoro. Per ciò che conta — un
+- **I giorni festivi mostrati sono indicativi.** Sono calcolati in base alle regole note al momento
+  della pubblicazione della versione installata: quelle del paese scelto e, se ne sceglie una,
+  quelle della sua regione (Land tedesco, cantone svizzero, Alsazia-Mosella, Francia d'oltremare,
+  nazione del Regno Unito). Non comprendono né le festività di un singolo comune o di una sola parte
+  della regione, né quelle delle regioni che l'app non propone (comunità autonome spagnole, stati e
+  comuni del Brasile…), né i giorni di riposo facoltativi (il Carnevale in Brasile), né un giorno
+  festivo deciso dopo tale pubblicazione. Il Venerdì santo è mostrato per tutta l'Alsazia-Mosella,
+  benché la legge lo renda festivo solo nei comuni con un tempio protestante o una chiesa mista. I
+  ponti elencati dall'app sono calcolati in base a queste stesse festività, con sabato e domenica
+  liberi: l'app non conosce né i suoi giorni lavorativi né le regole del suo datore di lavoro. Per ciò che conta — un
   giorno lavorativo, una scadenza, una richiesta di ferie — verifichi presso le fonti ufficiali o il
   suo datore di lavoro.
 

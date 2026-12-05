@@ -335,7 +335,7 @@
         <item quantity="other">%1$d giorni di riposo di fila: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Nessun altro ponte nel %1$d.</string>
-    <string name="bridges_note">Calcolati dalle festività nazionali del paese scelto, con sabato e domenica liberi. Non tengono conto né delle festività regionali né dei giorni in cui lavora: verifichi prima di chiedere le ferie.</string>
+    <string name="bridges_note">Calcolati dalle festività del paese scelto, e della sua regione se ne sceglie una, con sabato e domenica liberi. Non tengono conto né delle festività di un singolo comune né dei giorni in cui lavora: verifichi prima di chiedere le ferie.</string>
     <string name="bridges_no_country">Scelga un paese in «Giorni festivi», nelle impostazioni, per vederne i ponti.</string>
     <string name="settings_language">Lingua dell\'app</string>
     <string name="settings_language_sub">Apre la schermata Android della lingua di questa app. Agenda Tech segue la lingua del telefono finché non ne sceglie una.</string>

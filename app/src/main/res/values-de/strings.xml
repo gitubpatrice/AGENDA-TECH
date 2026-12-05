@@ -322,7 +322,7 @@
         <item quantity="other">%1$d freie Tage am Stück: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Im Jahr %1$d kommen keine Brückentage mehr.</string>
-    <string name="bridges_note">Berechnet aus den gesetzlichen Feiertagen des gewählten Landes, Samstag und Sonntag frei. Regionale Feiertage und Ihre eigenen Arbeitstage sind nicht berücksichtigt: Prüfen Sie das, bevor Sie Urlaub beantragen.</string>
+    <string name="bridges_note">Berechnet aus den Feiertagen des gewählten Landes und, wenn Sie eine wählen, seiner Region, Samstag und Sonntag frei. Feiertage einer einzelnen Gemeinde und Ihre eigenen Arbeitstage sind nicht berücksichtigt: Prüfen Sie das, bevor Sie Urlaub beantragen.</string>
     <string name="bridges_no_country">Wählen Sie in den Einstellungen unter „Feiertage“ ein Land, um seine Brückentage zu sehen.</string>
     <string name="settings_language">App-Sprache</string>
     <string name="settings_language_sub">Öffnet den Android-Bildschirm für die Sprache dieser App. Agenda Tech folgt der Sprache Ihres Telefons, solange Sie dort keine wählen.</string>

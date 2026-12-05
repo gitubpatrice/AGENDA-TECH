@@ -339,7 +339,7 @@
         <item quantity="other">%1$d dias de folga seguidos: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Nenhuma emenda de feriado pela frente em %1$d.</string>
-    <string name="bridges_note">Calculadas a partir dos feriados nacionais do país escolhido, com sábado e domingo de folga. Não levam em conta feriados estaduais e municipais nem seus próprios dias de trabalho: verifique antes de pedir folga.</string>
+    <string name="bridges_note">Calculadas a partir dos feriados do país escolhido, e da sua região se você escolher uma, com sábado e domingo de folga. Não levam em conta os feriados estaduais e municipais do Brasil nem seus próprios dias de trabalho: verifique antes de pedir folga.</string>
     <string name="bridges_no_country">Escolha um país em “Feriados”, nas configurações, para ver as emendas de feriado.</string>
     <string name="settings_language">Idioma do aplicativo</string>
     <string name="settings_language_sub">Abre a tela de idiomas do Android para este aplicativo. O Agenda Tech segue o idioma do dispositivo, a menos que outro seja selecionado nessa tela.</string>

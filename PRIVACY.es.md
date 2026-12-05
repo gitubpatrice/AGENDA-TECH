@@ -1,6 +1,6 @@
 # Política de privacidad — Agenda Tech
 
-_Traducción de la versión del 26 de octubre de 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md)
+_Traducción de la versión del 5 de diciembre de 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md)
 
 > Esta traducción la ha realizado el desarrollador con ayuda de herramientas automáticas y todavía
 > no la ha revisado un hablante nativo. **En caso de discrepancia, prevalece la
@@ -31,8 +31,9 @@ Hay una única excepción, **temporal y a petición suya**: cuando comparte un e
 `.ics`, ese archivo se escribe **sin cifrar** en el espacio privado de la app, el tiempo que tarde
 la app que usted ha elegido en leerlo — consulte «Compartir un evento» más abajo.
 
-**Días festivos**: si elige un país en los ajustes, los días festivos de ese país se **calculan en
-el teléfono**. No se descarga nada, y el país elegido sigue siendo un ajuste local.
+**Días festivos**: si elige un país en los ajustes, y si lo desea una región, sus días festivos se
+**calculan en el teléfono**. No se descarga nada, y el país y la región elegidos siguen siendo
+ajustes locales.
 
 El desarrollador **no tiene acceso** a estos datos y **no recibe ninguna copia** de ellos.
 
