@@ -89,6 +89,14 @@ quoi qu'il arrive) : c'est un **gate UI**, il ne modifie pas la posture crypto d
   que personne ne continue à faire confiance à une protection qui n'est plus là.
 - **Ré-authentification (LOCK-6).** Désactiver le verrou ou changer le PIN exige d'abord la saisie
   du PIN actuel.
+- **Seule une preuve déverrouille (v1.5.1).** `AppLockManager` est un singleton du processus : un
+  déverrouillage écrit pour une autre raison survit à l'écran qui l'a fait. Jusqu'à la 1.5.0, l'échec
+  de l'ouverture de la base déverrouillait pour lever l'écran de démarrage et afficher son message — et
+  un retour arrière pendant ce démarrage passait pour un tel échec. L'écran suivant du même processus
+  pouvait alors composer l'agenda sans verrou. Désormais l'échec lève l'écran de démarrage sans toucher
+  au verrou, une annulation n'est plus prise pour un échec, et seuls un PIN accepté, une empreinte dont
+  l'opération cryptographique a réussi ou un verrou non configuré ouvrent l'application.
+  `OnlyAProofUnlocksTheAppTest` lit les sources et refuse tout autre appel à `unlock()`.
 - **Biométrie : Classe 3 uniquement (audit F3, v0.5.3).** `BiometricPrompt` n'accepte plus que
   `BIOMETRIC_STRONG`. `BIOMETRIC_WEAK` (Classe 2) est précisément le palier que la plateforme
   interdit d'adosser à une clé Keystore, parce qu'il est usurpable par une photo sur beaucoup de

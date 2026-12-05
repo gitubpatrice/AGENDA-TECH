@@ -1,0 +1,10 @@
+v1.5.1 — Bloqueio, feriados suíços
+
+• Com "Bloquear o aplicativo" ativado, o
+  app continua bloqueado se você voltar
+  durante a tela de abertura, ou se a
+  agenda não abrir naquele momento.
+• Suíça: Configurações → Feriados agora
+  diz que os quatro feriados mostrados
+  são os de todos os cantões.
+• Novas mãos postas douradas em Sobre.

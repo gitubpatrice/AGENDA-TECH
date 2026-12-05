@@ -1,0 +1,12 @@
+v1.5.1 — Bloqueo, festivos suizos
+
+• Con «Bloquear la app» activado, la app
+  sigue bloqueada si vuelve atrás durante
+  la pantalla de inicio, o si la agenda
+  no se abre en ese momento.
+• Suiza: Ajustes → Días festivos ahora
+  indica que los cuatro festivos
+  mostrados son los de todos los
+  cantones.
+• Nuevas manos juntas doradas en
+  Acerca de.

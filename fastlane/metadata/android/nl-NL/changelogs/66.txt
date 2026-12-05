@@ -1,0 +1,10 @@
+v1.5.1 — App-vergrendeling, Zwitserse feestdagen
+
+• Met "De app vergrendelen" aan blijft de
+  app vergrendeld als je teruggaat tijdens
+  het startscherm, of als de agenda even
+  niet opent.
+• Zwitserland: Instellingen → Feestdagen
+  zegt nu dat de vier getoonde feestdagen
+  die van alle kantons zijn.
+• Nieuwe gouden gevouwen handen in Over.

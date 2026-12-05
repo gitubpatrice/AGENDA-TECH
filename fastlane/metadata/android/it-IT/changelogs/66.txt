@@ -1,0 +1,12 @@
+v1.5.1 — Blocco, festività svizzere
+
+• Con «Blocca l'app» attivo, l'app resta
+  bloccata se si torna indietro durante
+  la schermata di avvio, o se l'agenda
+  per un attimo non si apre.
+• Svizzera: Impostazioni → Giorni
+  festivi ora dice che le quattro
+  festività mostrate sono quelle di
+  tutti i cantoni.
+• Nuove mani giunte dorate in
+  Informazioni.

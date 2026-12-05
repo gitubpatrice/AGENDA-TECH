@@ -81,6 +81,14 @@ happens): it is a **UI gate**, and does not change the cryptographic posture of 
   start**, so that nobody keeps trusting a protection that is no longer there.
 - **Re-authentication (LOCK-6).** Turning the lock off or changing the PIN first requires the current
   PIN.
+- **Only a proof unlocks (v1.5.1).** `AppLockManager` is a process-wide singleton: an unlock written for
+  any other reason outlives the screen that wrote it. Up to 1.5.0, a failure to open the database
+  unlocked to lift the start screen and show its message — and going back during that start was taken
+  for such a failure. The next screen of the same process could then compose the agenda unlocked. Now
+  the failure lifts the start screen without touching the lock, a cancellation is no longer taken for a
+  failure, and only an accepted PIN, a fingerprint whose cryptographic operation succeeded, or a lock
+  that is not configured opens the app. `OnlyAProofUnlocksTheAppTest` reads the sources and refuses any
+  other call to `unlock()`.
 - **Biometrics: Class 3 only (audit F3, v0.5.3).** `BiometricPrompt` only accepts `BIOMETRIC_STRONG`.
   `BIOMETRIC_WEAK` (Class 2) is precisely the tier the platform forbids binding to a Keystore key,
   because many OEM face unlocks can be fooled by a photo; the earlier UX compromise (LOCK-9) is
