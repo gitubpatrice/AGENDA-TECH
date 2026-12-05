@@ -5,6 +5,24 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added
+
+- **Regional public holidays** (Settings → Public holidays → Region): under the country, a region whose
+  own holidays are added to the national ones — the 16 German Länder, the 26 Swiss cantons,
+  Alsace-Moselle and France's overseas departments and Saint-Barthélemy and Saint-Martin, England and
+  Wales, Scotland, Northern Ireland. Only the holidays kept across the whole region: one a single town
+  keeps is left out, as the screen says (the Assumption in Bavaria's Catholic communes, Corpus Christi
+  in Le Landeron). For Switzerland, the days the federal list treats as holidays count too — Easter
+  Monday in Fribourg, say. The bridge days follow the region. Asked for by a user in Switzerland.
+- **Checked like the national ones**: every holiday of every region, day by day from 1990 (1991 for
+  Germany) to 2060, against python-holidays 0.106 (`tools/make-holiday-references.py` writes the
+  reference and checks the national one still comes out the same). Three cases follow the law rather
+  than the reference, each written in the test with its source: overseas, Good Friday, Mid-Lent and
+  Victor Schœlcher's day are days off by custom, not holidays; Saint-Martin commemorates the abolition
+  of slavery on the 27th of May; Neuchâtel's Corpus Christi is Le Landeron's alone. Alsace-Moselle
+  shows Good Friday, which the law gives to the communes with a Protestant or shared church but which
+  is a day off nearly everywhere there.
+
 ### Changed
 
 - **The folded hands of the thank-you note** (About) stand before a golden heart, with a brown outline
