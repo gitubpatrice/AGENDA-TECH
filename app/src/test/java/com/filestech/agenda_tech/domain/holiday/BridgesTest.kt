@@ -65,24 +65,42 @@ class BridgesTest {
     }
 
     @Test
+    fun `Bavaria 2026 - the Friday after Corpus Christi, which Germany as a whole does not have`() {
+        val bavaria = Bridges.inYear(HolidayCountry.DE, 2026, HolidayRegion.DE_BY)
+        val germany = Bridges.inYear(HolidayCountry.DE, 2026)
+
+        val corpusChristi = bavaria.single { bridge -> bridge.holidays.any { it.name == HolidayName.CORPUS_CHRISTI } }
+        assertThat(corpusChristi.daysToTake).containsExactly(day(2026, 6, 5))
+        assertThat(corpusChristi.restStart to corpusChristi.restEnd).isEqualTo(day(2026, 6, 4) to day(2026, 6, 7))
+        assertThat(germany.map { it.daysToTake }).doesNotContain(listOf(day(2026, 6, 5)))
+    }
+
+    @Test
     fun `no holidays, no bridges - before the first year a country's rules are checked for`() {
         assertThat(Bridges.inYear(HolidayCountry.ES, 2006)).isEmpty()
     }
 
     @ParameterizedTest
     @EnumSource(HolidayCountry::class)
-    fun `every bridge is one or two working days that join days off into one stretch`(country: HolidayCountry) {
+    fun `every bridge is one or two working days that join days off into one stretch`(country: HolidayCountry) =
+        checkEveryBridge(country, region = null)
+
+    @ParameterizedTest
+    @EnumSource(HolidayRegion::class)
+    fun `so is every bridge of a region`(region: HolidayRegion) = checkEveryBridge(region.country, region)
+
+    private fun checkEveryBridge(country: HolidayCountry, region: HolidayRegion?) {
         for (year in country.firstYear..LAST_YEAR) {
-            val holidays = Holidays.between(country, LocalDate.of(year - 1, 1, 1), LocalDate.of(year + 2, 1, 1))
+            val holidays = Holidays.between(country, LocalDate.of(year - 1, 1, 1), LocalDate.of(year + 2, 1, 1), region)
                 .mapTo(HashSet()) { it.date }
             val isOff = { d: LocalDate -> d.dayOfWeek in WEEKEND || d in holidays }
-            val bridges = Bridges.inYear(country, year)
+            val bridges = Bridges.inYear(country, year, region)
 
-            assertWithMessage("$country $year in order, none twice")
+            assertWithMessage("$country $region $year in order, none twice")
                 .that(bridges.map { it.daysToTake.first() }).isInStrictOrder()
             for (bridge in bridges) {
                 val days = bridge.daysToTake
-                val where = "$country $year $days"
+                val where = "$country $region $year $days"
                 assertWithMessage(where).that(days.size).isIn(1..Bridges.MAX_DAYS_TO_TAKE)
                 assertWithMessage(where).that(days.first().year).isEqualTo(year)
                 assertWithMessage(where).that(days.zipWithNext { a, b -> a.plusDays(1) == b }).doesNotContain(false)

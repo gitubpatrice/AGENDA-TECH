@@ -258,7 +258,12 @@
     <string name="settings_holidays">Feriados</string>
     <string name="settings_holidays_none">Nenhum</string>
     <string name="settings_holidays_sub">Feriados nacionais, calculados no próprio dispositivo.</string>
-    <string name="settings_holidays_sub_ch">Os quatro feriados comuns a todos os cantões, calculados no próprio dispositivo; os demais feriados do seu cantão não aparecem.</string>
+    <string name="settings_holidays_sub_ch">Apenas os quatro feriados comuns a todos os cantões: escolha o seu cantão para adicionar os dele.</string>
+    <string name="settings_holidays_sub_region">Feriados nacionais e regionais, calculados no próprio dispositivo.</string>
+    <string name="settings_holidays_region">Região</string>
+    <string name="settings_holidays_region_none">País inteiro</string>
+    <string name="settings_holidays_region_none_sub">Escolha a sua para adicionar os feriados dela.</string>
+    <string name="settings_holidays_region_sub">Os feriados válidos em toda a região; os de um único município não aparecem.</string>
     <string name="settings_bridges">Emendas de feriado</string>
     <string name="settings_bridges_sub">Os dias úteis a tirar de folga para emendar um feriado num fim de semana prolongado.</string>
     <string name="holiday_observed">%1$s (feriado transferido)</string>
@@ -309,6 +314,23 @@
     <string name="holiday_all_souls">Finados</string>
     <string name="holiday_republic_proclamation">Proclamação da República</string>
     <string name="holiday_black_consciousness_day">Dia Nacional de Zumbi e da Consciência Negra</string>
+    <string name="holiday_womens_day">Dia Internacional da Mulher</string>
+    <string name="holiday_world_childrens_day">Dia Mundial da Criança</string>
+    <string name="holiday_east_german_uprising">Aniversário do levante de 1953</string>
+    <string name="holiday_st_berchtold">Dia de São Bertoldo</string>
+    <string name="holiday_st_joseph">Dia de São José</string>
+    <string name="holiday_nafels_pilgrimage">Peregrinação de Näfels</string>
+    <string name="holiday_geneva_fast">Jejum de Genebra</string>
+    <string name="holiday_restoration_of_the_republic">Restauração da República</string>
+    <string name="holiday_st_nicholas_of_flue">São Nicolau de Flüe</string>
+    <string name="holiday_federal_fast_monday">Segunda-feira do Jejum Federal</string>
+    <string name="holiday_sts_peter_and_paul">São Pedro e São Paulo</string>
+    <string name="holiday_abolition_of_slavery">Abolição da Escravatura</string>
+    <string name="holiday_summer_bank_holiday">Feriado bancário de verão</string>
+    <string name="holiday_january_second">2 de janeiro</string>
+    <string name="holiday_st_andrew">Dia de Santo André</string>
+    <string name="holiday_st_patrick">Dia de São Patrício</string>
+    <string name="holiday_battle_of_the_boyne">Batalha do Boyne</string>
     <string name="bridges_title">Emendas de feriado</string>
     <string name="bridges_take">Tirar de folga: %1$s</string>
     <plurals name="bridges_rest">
@@ -317,7 +339,7 @@
         <item quantity="other">%1$d dias de folga seguidos: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Nenhuma emenda de feriado pela frente em %1$d.</string>
-    <string name="bridges_note">Calculadas a partir dos feriados nacionais do país escolhido, com sábado e domingo de folga. Não levam em conta feriados estaduais e municipais nem seus próprios dias de trabalho: verifique antes de pedir folga.</string>
+    <string name="bridges_note">Calculadas a partir dos feriados do país escolhido, e da sua região se você escolher uma, com sábado e domingo de folga. Não levam em conta os feriados estaduais e municipais do Brasil nem seus próprios dias de trabalho: verifique antes de pedir folga.</string>
     <string name="bridges_no_country">Escolha um país em “Feriados”, nas configurações, para ver as emendas de feriado.</string>
     <string name="settings_language">Idioma do aplicativo</string>
     <string name="settings_language_sub">Abre a tela de idiomas do Android para este aplicativo. O Agenda Tech segue o idioma do dispositivo, a menos que outro seja selecionado nessa tela.</string>

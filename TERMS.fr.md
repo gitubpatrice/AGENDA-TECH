@@ -1,6 +1,6 @@
 # Conditions d'utilisation — Agenda Tech
 
-_Dernière mise à jour : 28 novembre 2026_ · 🇬🇧 [English](TERMS.md) · 🇩🇪 [Deutsch](TERMS.de.md) · 🇮🇹 [Italiano](TERMS.it.md) · 🇪🇸 [Español](TERMS.es.md)
+_Dernière mise à jour : 5 décembre 2026_ · 🇬🇧 [English](TERMS.md) · 🇩🇪 [Deutsch](TERMS.de.md) · 🇮🇹 [Italiano](TERMS.it.md) · 🇪🇸 [Español](TERMS.es.md)
 
 > **Version de référence.** En cas de divergence entre ces conditions et l'une de leurs traductions,
 > c'est cette version française qui fait foi.
@@ -35,13 +35,16 @@ leur base.
 - L'application n'a aucun accès réseau : elle ne synchronise rien. Un événement créé ici n'apparaît
   dans aucun autre agenda, et l'import depuis le calendrier de l'appareil est une copie à sens
   unique.
-- **Les jours fériés affichés sont indicatifs.** Ils sont calculés d'après les règles nationales
-  connues à la publication de la version installée : ils ne comprennent ni les fériés régionaux ou
-  locaux (Alsace-Moselle, Länder, cantons, communautés autonomes, nations du Royaume-Uni, États et
-  communes du Brésil…), ni les jours chômés facultatifs (le carnaval au Brésil), ni un jour férié
-  décidé après cette publication. Les ponts que liste l'application sont calculés d'après ces mêmes
-  fériés, samedi et dimanche chômés : elle ne connaît ni vos jours travaillés ni les règles de votre
-  employeur. Pour ce qui engage — un jour travaillé, une échéance, une demande de congé —, vérifiez
+- **Les jours fériés affichés sont indicatifs.** Ils sont calculés d'après les règles connues à la
+  publication de la version installée : celles du pays choisi et, si vous en choisissez une, celles
+  de sa région (Land allemand, canton suisse, Alsace-Moselle, outre-mer, nation du Royaume-Uni). Ils
+  ne comprennent ni les fériés d'une seule commune ou d'une partie seulement de la région, ni ceux
+  des régions que l'application ne propose pas (communautés autonomes d'Espagne, États et communes
+  du Brésil…), ni les jours chômés facultatifs (le carnaval au Brésil), ni un jour férié décidé
+  après cette publication. Le Vendredi saint est affiché pour toute l'Alsace-Moselle, bien que la loi
+  ne le rende férié que dans les communes ayant un temple protestant ou une église mixte. Les ponts
+  que liste l'application sont calculés d'après ces mêmes fériés, samedi et dimanche chômés : elle ne
+  connaît ni vos jours travaillés ni les règles de votre employeur. Pour ce qui engage — un jour travaillé, une échéance, une demande de congé —, vérifiez
   auprès des sources officielles ou de votre employeur.
 
 ## Perte de données

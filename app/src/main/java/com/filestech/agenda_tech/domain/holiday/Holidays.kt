@@ -11,11 +11,10 @@ import java.time.temporal.TemporalAdjusters
  * to 2060 (HolidaysTest). Before it, history the rules do not cover — Germany before its reunification,
  * Spain's yearly lists before 2008 — so nothing is shown rather than something unchecked.
  *
- * National only: a region's own holidays (a German Land, a Swiss canton, Alsace-Moselle, Scotland, a
- * Spanish community, a Brazilian state or city) are not shown. For the United Kingdom that leaves the
- * holidays all four nations share; for Spain, a national holiday falling on a Sunday is not one that
- * year — each community decides whether to move it; for Brazil, Carnival and Corpus Christi are left out,
- * being optional days off (pontos facultativos), not holidays.
+ * The national holidays; a region's own are added only once it is chosen ([HolidayRegion]). For the United
+ * Kingdom the national ones are those all four nations share; for Spain, a national holiday falling on a
+ * Sunday is not one that year — each community decides whether to move it; for Brazil, Carnival and Corpus
+ * Christi are left out, being optional days off (pontos facultativos), not holidays.
  *
  * The enum's name is the ISO 3166 code: `Locale("", code)` gives the country's name in any language.
  */
@@ -82,6 +81,23 @@ enum class HolidayName {
     ALL_SOULS,
     REPUBLIC_PROCLAMATION,
     BLACK_CONSCIOUSNESS_DAY,
+    WOMENS_DAY,
+    WORLD_CHILDRENS_DAY,
+    EAST_GERMAN_UPRISING,
+    ST_BERCHTOLD,
+    ST_JOSEPH,
+    NAFELS_PILGRIMAGE,
+    GENEVA_FAST,
+    RESTORATION_OF_THE_REPUBLIC,
+    ST_NICHOLAS_OF_FLUE,
+    FEDERAL_FAST_MONDAY,
+    STS_PETER_AND_PAUL,
+    ABOLITION_OF_SLAVERY,
+    SUMMER_BANK_HOLIDAY,
+    JANUARY_SECOND,
+    ST_ANDREW,
+    ST_PATRICK,
+    BATTLE_OF_THE_BOYNE,
 }
 
 /**
@@ -92,24 +108,28 @@ enum class HolidayName {
 data class Holiday(val date: LocalDate, val name: HolidayName, val observed: Boolean = false)
 
 /**
- * National public holidays, computed on the phone: no list to download, nothing to keep up to date
- * except these rules. Pure — no Android — hence unit-testable.
+ * Public holidays, national and regional, computed on the phone: no list to download, nothing to keep up
+ * to date except these rules. Pure — no Android — hence unit-testable.
  */
 object Holidays {
 
-    /** The holidays of [country] from [from] included to [until] excluded, by date. */
-    fun between(country: HolidayCountry, from: LocalDate, until: LocalDate): List<Holiday> {
+    /**
+     * The holidays of [country] from [from] included to [until] excluded, by date: its national ones, and
+     * [region]'s own when one is given. A region of another country is ignored rather than mixed in.
+     */
+    fun between(country: HolidayCountry, from: LocalDate, until: LocalDate, region: HolidayRegion? = null): List<Holiday> {
         if (!from.isBefore(until)) return emptyList()
+        val own = region?.takeIf { it.country == country }
         // One year either side: a day off standing in for a holiday can fall in the year next to it — an
         // American New Year's Day on a Saturday is taken on the 31st of December before.
         return ((from.year - 1)..(until.year + 1))
-            .flatMap { year -> inYear(country, year) }
+            .flatMap { year -> inYear(country, own, year) }
             .filter { !it.date.isBefore(from) && it.date.isBefore(until) }
             .sortedWith(compareBy({ it.date }, { it.name.ordinal }))
     }
 
-    /** The holidays of [country]'s year [year], with the days off standing in for them. */
-    internal fun inYear(country: HolidayCountry, year: Int): List<Holiday> {
+    /** The holidays of [country]'s year [year], [region]'s added, with the days off standing in for them. */
+    internal fun inYear(country: HolidayCountry, region: HolidayRegion?, year: Int): List<Holiday> {
         if (year < country.firstYear) return emptyList()
         val days = Year(year)
         when (country) {
@@ -125,6 +145,9 @@ object Holidays {
             HolidayCountry.US -> days.unitedStates()
             HolidayCountry.BR -> days.brazil()
         }
+        // After the national ones, their substitute days included: a region's day falls on them, never
+        // they on it (RegionalHolidays.kt).
+        if (region != null) days.regional(region)
         return days.holidays
     }
 
@@ -210,10 +233,8 @@ object Holidays {
         on(10, 3, HolidayName.GERMAN_UNITY_DAY)
         // Nationwide once, for the 500th anniversary of the Reformation.
         if (year == 2017) on(10, 31, HolidayName.REFORMATION_DAY)
-        // Nationwide until 1994: the Wednesday before the 23rd of November.
-        if (year <= 1994) {
-            add(LocalDate.of(year, 11, 22).with(TemporalAdjusters.previousOrSame(DayOfWeek.WEDNESDAY)), HolidayName.REPENTANCE_DAY)
-        }
+        // Nationwide until 1994; Saxony's alone since.
+        if (year <= 1994) repentanceDay()
         on(12, 25, HolidayName.CHRISTMAS)
         on(12, 26, HolidayName.SECOND_CHRISTMAS_DAY)
     }
@@ -301,13 +322,7 @@ object Holidays {
         // on the Tuesday, Boxing Day being already the Monday.
         listOf(HolidayName.NEW_YEAR, HolidayName.CHRISTMAS, HolidayName.BOXING_DAY).forEach { name ->
             val actual = holidays.first { it.name == name && !it.observed }.date
-            if (actual.dayOfWeek == DayOfWeek.SATURDAY || actual.dayOfWeek == DayOfWeek.SUNDAY) {
-                var substitute = actual.plusDays(1)
-                while (substitute.isWeekend() || holidays.any { it.date == substitute }) {
-                    substitute = substitute.plusDays(1)
-                }
-                add(substitute, name, observed = true)
-            }
+            if (actual.isWeekend()) add(nextFreeWorkingDay(actual), name, observed = true)
         }
     }
 
@@ -354,8 +369,6 @@ object Holidays {
         }
     }
 
-    private fun LocalDate.isWeekend(): Boolean = dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY
-
     /** Coronations, jubilees, a royal wedding and funeral, the millennium: each a bank holiday once. */
     private val UK_SPECIAL_DAYS = listOf(
         LocalDate.of(1999, 12, 31),
@@ -367,13 +380,20 @@ object Holidays {
         LocalDate.of(2023, 5, 8),
     )
 
-    /** The holidays of one year, as the country's rules add them. */
-    private class Year(val year: Int) {
-        private val easter: LocalDate = easterSunday(year)
+    /** The holidays of one year, as the country's rules add them, then its region's (RegionalHolidays.kt). */
+    internal class Year(val year: Int) {
+        val easter: LocalDate = easterSunday(year)
         val holidays = mutableListOf<Holiday>()
 
         fun add(date: LocalDate, name: HolidayName, observed: Boolean = false) {
             holidays += Holiday(date, name, observed)
+        }
+
+        /** The first day after [date] that is neither a weekend nor already a holiday: a substitute's. */
+        fun nextFreeWorkingDay(date: LocalDate): LocalDate {
+            var day = date.plusDays(1)
+            while (day.isWeekend() || holidays.any { it.date == day }) day = day.plusDays(1)
+            return day
         }
 
         fun on(month: Int, day: Int, name: HolidayName) = add(LocalDate.of(year, month, day), name)
@@ -385,6 +405,10 @@ object Holidays {
 
         fun fromEaster(days: Long, name: HolidayName) = add(easter.plusDays(days), name)
 
+        /** Repentance and Prayer Day, in Germany: the Wednesday before the 23rd of November. */
+        fun repentanceDay() =
+            add(LocalDate.of(year, 11, 22).with(TemporalAdjusters.previousOrSame(DayOfWeek.WEDNESDAY)), HolidayName.REPENTANCE_DAY)
+
         fun firstOf(month: Month, day: DayOfWeek): LocalDate =
             LocalDate.of(year, month, 1).with(TemporalAdjusters.firstInMonth(day))
 
@@ -395,3 +419,5 @@ object Holidays {
             LocalDate.of(year, month, 1).with(TemporalAdjusters.lastInMonth(day))
     }
 }
+
+internal fun LocalDate.isWeekend(): Boolean = dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY
