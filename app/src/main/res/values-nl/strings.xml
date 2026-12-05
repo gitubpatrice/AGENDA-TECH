@@ -249,6 +249,7 @@
     <string name="settings_holidays">Feestdagen</string>
     <string name="settings_holidays_none">Geen</string>
     <string name="settings_holidays_sub">Nationale feestdagen, berekend op de telefoon.</string>
+    <string name="settings_holidays_sub_ch">De vier feestdagen die alle kantons gemeen hebben, berekend op de telefoon; de overige feestdagen van je kanton worden niet getoond.</string>
     <string name="settings_bridges">Brugdagen</string>
     <string name="settings_bridges_sub">De werkdagen die je vrij neemt om van een feestdag een lang weekend te maken.</string>
     <string name="holiday_observed">%1$s (vervangende dag)</string>

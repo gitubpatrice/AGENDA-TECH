@@ -242,6 +242,7 @@
     <string name="settings_holidays">Feiertage</string>
     <string name="settings_holidays_none">Keine</string>
     <string name="settings_holidays_sub">Gesetzliche Feiertage, auf dem Telefon berechnet.</string>
+    <string name="settings_holidays_sub_ch">Die vier Feiertage, die in allen Kantonen gelten, auf dem Telefon berechnet; die übrigen Feiertage Ihres Kantons werden nicht angezeigt.</string>
     <string name="settings_bridges">Brückentage</string>
     <string name="settings_bridges_sub">Die Arbeitstage, die Sie freinehmen, um aus einem Feiertag ein langes Wochenende zu machen.</string>
     <string name="holiday_observed">%1$s (Ersatzfeiertag)</string>

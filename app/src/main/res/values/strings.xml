@@ -250,6 +250,9 @@
     <string name="settings_holidays">Public holidays</string>
     <string name="settings_holidays_none">None</string>
     <string name="settings_holidays_sub">National holidays, worked out on the phone.</string>
+    <!-- In place of settings_holidays_sub once Switzerland is chosen: only the 1st of August is federal,
+         and New Year's Day, Ascension and Christmas are the only holidays every canton keeps. -->
+    <string name="settings_holidays_sub_ch">The four holidays every canton keeps, worked out on the phone; your canton\'s others are not shown.</string>
     <string name="settings_bridges">Bridge days</string>
     <string name="settings_bridges_sub">The working days to take off to make a long weekend of a holiday.</string>
     <string name="holiday_observed">%1$s (substitute day)</string>

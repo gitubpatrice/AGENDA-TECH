@@ -517,6 +517,8 @@ private fun ClickRow(title: String, onClick: () -> Unit, subtitle: String? = nul
 /**
  * Whose public holidays the calendar shows: none, or one country. The countries are named by the system
  * in the app's language and listed in that language's order, so each user finds theirs where they expect.
+ * Switzerland's subtitle says what is shown: four holidays, every other one being cantonal — without it,
+ * a year that sparse reads as a wrong calendar.
  */
 @Composable
 private fun HolidayCountryRow(current: HolidayCountry?, onSelect: (HolidayCountry?) -> Unit) {
@@ -530,7 +532,9 @@ private fun HolidayCountryRow(current: HolidayCountry?, onSelect: (HolidayCountr
     }
     ChoiceRow(
         title = stringResource(R.string.settings_holidays),
-        subtitle = stringResource(R.string.settings_holidays_sub),
+        subtitle = stringResource(
+            if (current == HolidayCountry.CH) R.string.settings_holidays_sub_ch else R.string.settings_holidays_sub,
+        ),
         currentLabel = current?.displayName(locale) ?: none,
         options = listOf<Pair<HolidayCountry?, String>>(null to none) + countries,
         onSelect = onSelect,

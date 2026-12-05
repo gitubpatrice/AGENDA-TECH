@@ -256,6 +256,7 @@
     <string name="settings_holidays">Jours fériés</string>
     <string name="settings_holidays_none">Aucun</string>
     <string name="settings_holidays_sub">Fériés nationaux, calculés sur le téléphone.</string>
+    <string name="settings_holidays_sub_ch">Les quatre fériés communs à tous les cantons, calculés sur le téléphone ; les autres fériés de votre canton ne sont pas affichés.</string>
     <string name="settings_bridges">Ponts</string>
     <string name="settings_bridges_sub">Les jours à poser pour faire d\'un férié un long week-end.</string>
     <string name="holiday_observed">%1$s (jour de report)</string>
