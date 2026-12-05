@@ -5,6 +5,14 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Swiss public holidays say what they are**: with Switzerland chosen, Settings → Public holidays now
+  reads that the four shown (New Year's Day, Ascension, the 1st of August, Christmas) are the ones every
+  canton keeps, and that a canton's others — St Stephen's Day, Good Friday, Easter and Whit Monday in
+  most — are not shown. A user had taken the missing 26th of December for an error; it is no holiday in
+  Geneva, Vaud or the Jura (Federal Office of Justice, list of cantonal public holidays).
+
 ## [1.5.0] — 2026-11-30
 
 Bridge days, Brazil's public holidays, and Dutch.

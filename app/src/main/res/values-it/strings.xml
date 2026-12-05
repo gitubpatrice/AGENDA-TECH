@@ -254,6 +254,7 @@
     <string name="settings_holidays">Giorni festivi</string>
     <string name="settings_holidays_none">Nessuno</string>
     <string name="settings_holidays_sub">Festività nazionali, calcolate sul telefono.</string>
+    <string name="settings_holidays_sub_ch">Le quattro festività comuni a tutti i cantoni, calcolate sul telefono; le altre festività del suo cantone non sono mostrate.</string>
     <string name="settings_bridges">Ponti</string>
     <string name="settings_bridges_sub">I giorni lavorativi da prendere per fare di una festività un weekend lungo.</string>
     <string name="holiday_observed">%1$s (giorno sostitutivo)</string>

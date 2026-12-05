@@ -258,6 +258,7 @@
     <string name="settings_holidays">Feriados</string>
     <string name="settings_holidays_none">Nenhum</string>
     <string name="settings_holidays_sub">Feriados nacionais, calculados no próprio dispositivo.</string>
+    <string name="settings_holidays_sub_ch">Os quatro feriados comuns a todos os cantões, calculados no próprio dispositivo; os demais feriados do seu cantão não aparecem.</string>
     <string name="settings_bridges">Emendas de feriado</string>
     <string name="settings_bridges_sub">Os dias úteis a tirar de folga para emendar um feriado num fim de semana prolongado.</string>
     <string name="holiday_observed">%1$s (feriado transferido)</string>

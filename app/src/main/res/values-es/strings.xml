@@ -253,6 +253,7 @@
     <string name="settings_holidays">Días festivos</string>
     <string name="settings_holidays_none">Ninguno</string>
     <string name="settings_holidays_sub">Festivos nacionales, calculados en el teléfono.</string>
+    <string name="settings_holidays_sub_ch">Los cuatro festivos comunes a todos los cantones, calculados en el teléfono; los demás festivos de su cantón no se muestran.</string>
     <string name="settings_bridges">Puentes</string>
     <string name="settings_bridges_sub">Los días laborables que pedir para hacer de un festivo un fin de semana largo.</string>
     <string name="holiday_observed">%1$s (día trasladado)</string>
