@@ -217,8 +217,9 @@ fun AboutScreen(onBack: () -> Unit) {
  * The thank-you note, framed by a light grey border that sets it apart from "Made with care by" and the
  * legal line below, and headed by folded hands — the same note as SMS Tech's and Notes Tech's.
  *
- * The folded hands are a picture, Patrice's: gold hands on a blue lotus (2026-12-06), the same in SMS Tech and
- * Notes Tech, after gold hands before a golden heart (2026-12-05), themselves in place of the 🙏 emoji brought to
+ * The folded hands are a picture, Patrice's: natural hands with blue checked cuffs on a blue lotus (2026-12-07),
+ * the same in SMS Tech, Notes Tech and on files-tech.com, after gold hands on that lotus (2026-12-06) and gold
+ * hands before a golden heart (2026-12-05), themselves in place of the 🙏 emoji brought to
  * gold by a colour matrix. Transparent around it, it sits on a light surface as on a dark one. 200 × 174 px in
  * `drawable-nodpi`, five times the 40 dp width it is shown at: sharp up to xxxhdpi (4×). Wider than tall, it is
  * fitted into a 40 dp square (`ContentScale.Fit`, `Image`'s default), which leaves 2.6 dp above and below. It is
