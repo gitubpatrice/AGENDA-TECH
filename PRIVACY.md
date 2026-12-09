@@ -1,6 +1,6 @@
 # Privacy Policy — Agenda Tech
 
-_Last updated: 26 October 2026_ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Last updated: 5 December 2026_ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > This is a translation. **In case of discrepancy, the [French version](PRIVACY.fr.md) prevails**:
 > the publisher is based in France and the French text is the one he writes and answers for.
@@ -30,8 +30,9 @@ There is a single exception, **temporary and at your request**: when you share a
 `.ics` file, that file is written **unencrypted** in the app's private storage, while the app you
 chose reads it — see "Sharing an event" below.
 
-**Public holidays**: if you choose a country in the settings, its public holidays are **calculated
-on the phone**. Nothing is downloaded, and the chosen country stays a local setting.
+**Public holidays**: if you choose a country in the settings, and a region if you like, their public
+holidays are **calculated on the phone**. Nothing is downloaded, and the chosen country and region
+stay local settings.
 
 The developer has **no access** to this data and receives **no copy** of it.
 

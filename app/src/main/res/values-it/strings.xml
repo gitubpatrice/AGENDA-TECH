@@ -254,7 +254,12 @@
     <string name="settings_holidays">Giorni festivi</string>
     <string name="settings_holidays_none">Nessuno</string>
     <string name="settings_holidays_sub">Festività nazionali, calcolate sul telefono.</string>
-    <string name="settings_holidays_sub_ch">Le quattro festività comuni a tutti i cantoni, calcolate sul telefono; le altre festività del suo cantone non sono mostrate.</string>
+    <string name="settings_holidays_sub_ch">Solo le quattro festività comuni a tutti i cantoni: scelga il suo cantone per aggiungere le sue.</string>
+    <string name="settings_holidays_sub_region">Festività nazionali e regionali, calcolate sul telefono.</string>
+    <string name="settings_holidays_region">Regione</string>
+    <string name="settings_holidays_region_none">Tutto il paese</string>
+    <string name="settings_holidays_region_none_sub">Scelga la sua regione per aggiungerne le festività.</string>
+    <string name="settings_holidays_region_sub">Le festività valide in tutta la regione; quelle di un singolo comune non sono mostrate.</string>
     <string name="settings_bridges">Ponti</string>
     <string name="settings_bridges_sub">I giorni lavorativi da prendere per fare di una festività un weekend lungo.</string>
     <string name="holiday_observed">%1$s (giorno sostitutivo)</string>
@@ -305,6 +310,23 @@
     <string name="holiday_all_souls">Commemorazione dei defunti</string>
     <string name="holiday_republic_proclamation">Proclamazione della Repubblica</string>
     <string name="holiday_black_consciousness_day">Giornata della coscienza nera</string>
+    <string name="holiday_womens_day">Giornata internazionale della donna</string>
+    <string name="holiday_world_childrens_day">Giornata mondiale dell\'infanzia</string>
+    <string name="holiday_east_german_uprising">Anniversario della rivolta del 1953</string>
+    <string name="holiday_st_berchtold">San Bertoldo</string>
+    <string name="holiday_st_joseph">San Giuseppe</string>
+    <string name="holiday_nafels_pilgrimage">Pellegrinaggio di Näfels</string>
+    <string name="holiday_geneva_fast">Digiuno ginevrino</string>
+    <string name="holiday_restoration_of_the_republic">Restaurazione della Repubblica</string>
+    <string name="holiday_st_nicholas_of_flue">San Nicolao della Flüe</string>
+    <string name="holiday_federal_fast_monday">Lunedì del Digiuno federale</string>
+    <string name="holiday_sts_peter_and_paul">Santi Pietro e Paolo</string>
+    <string name="holiday_abolition_of_slavery">Abolizione della schiavitù</string>
+    <string name="holiday_summer_bank_holiday">Festività estiva</string>
+    <string name="holiday_january_second">2 gennaio</string>
+    <string name="holiday_st_andrew">Sant\'Andrea</string>
+    <string name="holiday_st_patrick">San Patrizio</string>
+    <string name="holiday_battle_of_the_boyne">Battaglia del Boyne</string>
     <string name="bridges_title">Ponti</string>
     <string name="bridges_take">Da prendere: %1$s</string>
     <plurals name="bridges_rest">
@@ -313,7 +335,7 @@
         <item quantity="other">%1$d giorni di riposo di fila: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Nessun altro ponte nel %1$d.</string>
-    <string name="bridges_note">Calcolati dalle festività nazionali del paese scelto, con sabato e domenica liberi. Non tengono conto né delle festività regionali né dei giorni in cui lavora: verifichi prima di chiedere le ferie.</string>
+    <string name="bridges_note">Calcolati dalle festività del paese scelto, e della sua regione se ne sceglie una, con sabato e domenica liberi. Non tengono conto né delle festività di un singolo comune né dei giorni in cui lavora: verifichi prima di chiedere le ferie.</string>
     <string name="bridges_no_country">Scelga un paese in «Giorni festivi», nelle impostazioni, per vederne i ponti.</string>
     <string name="settings_language">Lingua dell\'app</string>
     <string name="settings_language_sub">Apre la schermata Android della lingua di questa app. Agenda Tech segue la lingua del telefono finché non ne sceglie una.</string>

@@ -2,6 +2,7 @@ package com.filestech.agenda_tech.domain.settings
 
 import com.filestech.agenda_tech.domain.backup.AutoBackupOutcome
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
+import com.filestech.agenda_tech.domain.holiday.HolidayRegion
 import com.filestech.agenda_tech.domain.model.CalendarColor
 import timber.log.Timber
 
@@ -74,6 +75,11 @@ data class AppSettings(
      * the update until the user picks a country (see [com.filestech.agenda_tech.domain.holiday.Holidays]).
      */
     val holidayCountry: HolidayCountry? = null,
+    /**
+     * The region of [holidayCountry] whose own holidays are added, none for the national ones alone. Only
+     * ever one of that country's: the repository reads one of another country as none.
+     */
+    val holidayRegion: HolidayRegion? = null,
     val defaultEventColor: CalendarColor = CalendarColor.DEFAULT,
     val defaultDurationMinutes: Int = DEFAULT_DURATION_MINUTES,
     /** Minutes-before for a new event's reminder; -1 means no default reminder. */

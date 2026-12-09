@@ -11,15 +11,17 @@ import javax.inject.Inject
 
 /**
  * The public holidays a view shows, beside the occurrences ObserveOccurrencesInRangeUseCase gives it: those
- * of the country picked in the settings, from [from] to [until] excluded, by date — none when no country
- * is picked. Every view asks here, so a holiday is the same everywhere it appears.
+ * of the country picked in the settings, and of its region if one is, from [from] to [until] excluded, by
+ * date — none when no country is picked. Every view asks here, so a holiday is the same everywhere it appears.
  */
 class ObserveHolidaysUseCase @Inject constructor(
     private val settingsRepository: SettingsRepository,
 ) {
     operator fun invoke(from: LocalDate, until: LocalDate): Flow<Map<LocalDate, List<Holiday>>> =
         settingsRepository.settings
-            .map { it.holidayCountry }
+            .map { it.holidayCountry to it.holidayRegion }
             .distinctUntilChanged()
-            .map { country -> country?.let { Holidays.between(it, from, until).groupBy(Holiday::date) }.orEmpty() }
+            .map { (country, region) ->
+                country?.let { Holidays.between(it, from, until, region).groupBy(Holiday::date) }.orEmpty()
+            }
 }

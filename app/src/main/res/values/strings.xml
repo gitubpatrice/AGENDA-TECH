@@ -250,9 +250,14 @@
     <string name="settings_holidays">Public holidays</string>
     <string name="settings_holidays_none">None</string>
     <string name="settings_holidays_sub">National holidays, worked out on the phone.</string>
-    <!-- In place of settings_holidays_sub once Switzerland is chosen: only the 1st of August is federal,
-         and New Year's Day, Ascension and Christmas are the only holidays every canton keeps. -->
-    <string name="settings_holidays_sub_ch">The four holidays every canton keeps, worked out on the phone; your canton\'s others are not shown.</string>
+    <!-- In place of settings_holidays_region_none_sub for Switzerland with no canton chosen: only the 1st of
+         August is federal, and New Year's Day, Ascension and Christmas are the only holidays every canton keeps. -->
+    <string name="settings_holidays_sub_ch">Only the four holidays every canton keeps: choose your canton to add its own.</string>
+    <string name="settings_holidays_sub_region">National and regional holidays, worked out on the phone.</string>
+    <string name="settings_holidays_region">Region</string>
+    <string name="settings_holidays_region_none">Whole country</string>
+    <string name="settings_holidays_region_none_sub">Choose yours to add its own holidays.</string>
+    <string name="settings_holidays_region_sub">The holidays kept across the whole region; a single town\'s are not shown.</string>
     <string name="settings_bridges">Bridge days</string>
     <string name="settings_bridges_sub">The working days to take off to make a long weekend of a holiday.</string>
     <string name="holiday_observed">%1$s (substitute day)</string>
@@ -303,6 +308,23 @@
     <string name="holiday_all_souls">All Souls\' Day</string>
     <string name="holiday_republic_proclamation">Proclamation of the Republic</string>
     <string name="holiday_black_consciousness_day">Black Awareness Day</string>
+    <string name="holiday_womens_day">International Women\'s Day</string>
+    <string name="holiday_world_childrens_day">World Children\'s Day</string>
+    <string name="holiday_east_german_uprising">Anniversary of the 1953 uprising</string>
+    <string name="holiday_st_berchtold">St Berchtold\'s Day</string>
+    <string name="holiday_st_joseph">St Joseph\'s Day</string>
+    <string name="holiday_nafels_pilgrimage">Näfels Pilgrimage</string>
+    <string name="holiday_geneva_fast">Geneva Fast</string>
+    <string name="holiday_restoration_of_the_republic">Restoration of the Republic</string>
+    <string name="holiday_st_nicholas_of_flue">St Nicholas of Flüe</string>
+    <string name="holiday_federal_fast_monday">Federal Fast Monday</string>
+    <string name="holiday_sts_peter_and_paul">Saints Peter and Paul</string>
+    <string name="holiday_abolition_of_slavery">Abolition of slavery</string>
+    <string name="holiday_summer_bank_holiday">Summer bank holiday</string>
+    <string name="holiday_january_second">2nd January</string>
+    <string name="holiday_st_andrew">St Andrew\'s Day</string>
+    <string name="holiday_st_patrick">St Patrick\'s Day</string>
+    <string name="holiday_battle_of_the_boyne">Battle of the Boyne</string>
     <!-- Bridge days (domain/holiday/Bridges.kt): the working days between a holiday and a weekend. -->
     <string name="bridges_title">Bridge days</string>
     <string name="bridges_take">Take off: %1$s</string>
@@ -311,7 +333,7 @@
         <item quantity="other">%1$d days off in a row: %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">No bridge days ahead in %1$d.</string>
-    <string name="bridges_note">Worked out from the national holidays of the country chosen, with Saturday and Sunday off. Neither regional holidays nor your own working days are counted: check before you ask for leave.</string>
+    <string name="bridges_note">Worked out from the holidays of the country chosen, and of its region if you choose one, with Saturday and Sunday off. Neither a single town\'s holidays nor your own working days are counted: check before you ask for leave.</string>
     <string name="bridges_no_country">Choose a country under Public holidays, in the settings, to see its bridge days.</string>
     <string name="settings_language">App language</string>
     <string name="settings_language_sub">Opens the Android language screen for this app. Agenda Tech follows your phone\'s language unless you pick one there.</string>

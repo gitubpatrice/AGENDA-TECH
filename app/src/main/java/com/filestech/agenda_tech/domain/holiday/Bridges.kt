@@ -1,6 +1,5 @@
 package com.filestech.agenda_tech.domain.holiday
 
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -24,8 +23,8 @@ data class Bridge(
 
 /**
  * The bridges of a year, worked out from [Holidays] alone: Saturday and Sunday off, every other day worked
- * unless it is a national holiday. That is all the app knows — neither a region's holidays nor anyone's own
- * working week — so a bridge here is a suggestion, as the holidays are. Pure, hence unit-testable.
+ * unless it is a holiday of the country or of the region chosen. That is all the app knows — not anyone's
+ * own working week — so a bridge here is a suggestion, as the holidays are. Pure, hence unit-testable.
  */
 object Bridges {
 
@@ -33,14 +32,15 @@ object Bridges {
     const val MAX_DAYS_TO_TAKE = 2
 
     /**
-     * The bridges of [country] whose first day to take falls in [year], by date. One beginning on the 31st
-     * of December belongs to that year, even when the rest it gives ends in January.
+     * The bridges of [country], with [region]'s holidays when one is given, whose first day to take falls in
+     * [year], by date. One beginning on the 31st of December belongs to that year, even when the rest it
+     * gives ends in January.
      */
-    fun inYear(country: HolidayCountry, year: Int): List<Bridge> {
+    fun inYear(country: HolidayCountry, year: Int, region: HolidayRegion? = null): List<Bridge> {
         val first = LocalDate.of(year, 1, 1)
         val next = first.plusYears(1)
         // A margin either side: the rest a bridge gives can run from one year into the next.
-        val holidays = Holidays.between(country, first.minusDays(MARGIN_DAYS), next.plusDays(MARGIN_DAYS))
+        val holidays = Holidays.between(country, first.minusDays(MARGIN_DAYS), next.plusDays(MARGIN_DAYS), region)
         val holidayDates = holidays.mapTo(HashSet()) { it.date }
         val isOff = { day: LocalDate -> day.isWeekend() || day in holidayDates }
 
@@ -71,8 +71,6 @@ object Bridges {
         }
         return bridges
     }
-
-    private fun LocalDate.isWeekend(): Boolean = dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY
 
     /** Wider than any stretch of days off, so the holidays at its far end are always known. */
     private const val MARGIN_DAYS = 31L

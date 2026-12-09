@@ -1,6 +1,6 @@
 # Informativa sulla privacy — Agenda Tech
 
-_Traduzione della versione del 26 ottobre 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Traduzione della versione del 5 dicembre 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > Questa traduzione è stata prodotta dallo sviluppatore con l'aiuto di strumenti automatici e non è
 > ancora stata rivista da un madrelingua. **In caso di discordanza prevale la
@@ -31,9 +31,9 @@ C'è un'unica eccezione, **temporanea e su sua richiesta**: quando condivide un 
 `.ics`, questo file viene scritto **in chiaro** nello spazio privato dell'app, il tempo necessario
 perché l'app che ha scelto lo legga — veda «Condividere un evento» più sotto.
 
-**Giorni festivi**: se sceglie un paese nelle impostazioni, i giorni festivi di quel paese sono
-**calcolati sul telefono**. Non viene scaricato nulla, e il paese scelto resta un'impostazione
-locale.
+**Giorni festivi**: se sceglie un paese nelle impostazioni, e se vuole una regione, i loro giorni
+festivi sono **calcolati sul telefono**. Non viene scaricato nulla, e il paese e la regione scelti
+restano impostazioni locali.
 
 Lo sviluppatore **non ha accesso** a questi dati e **non ne riceve alcuna copia**.
 
