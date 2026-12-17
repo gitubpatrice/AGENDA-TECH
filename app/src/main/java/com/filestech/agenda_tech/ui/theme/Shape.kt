@@ -13,9 +13,8 @@ internal val AppShapes = Shapes(
 )
 
 /**
- * The corners of the logo wherever the app draws it — top bar, lock screen, About. The artwork's own
- * corners are barely rounded (about 3 % of its side; the launcher mask rounds it on the home screen),
- * so the app clips it at 13 %: the rounding of the splash logo (`tools/make-splash-logo.py`) and of
- * the SMS Tech logo, so the mark looks the same from the splash to the last screen.
+ * The corners of the logo wherever the app draws it — top bar, lock screen, About. `app_logo` is
+ * already rounded at 23 % of its side, the rounding of every icon of the Files Tech set; the clip
+ * follows the same curve, so a touch target or a ripple drawn with this shape matches the picture.
  */
-internal val LogoShape = RoundedCornerShape(percent = 13)
+internal val LogoShape = RoundedCornerShape(percent = 23)

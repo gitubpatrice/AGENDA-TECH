@@ -169,7 +169,7 @@ class ReminderNotifier @Inject constructor(
 
         // Audit SEC-2 — keep user-entered title/location off a locked screen (PRIVATE + generic public).
         val publicVersion = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.reminder_channel_name))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .build()
@@ -194,7 +194,7 @@ class ReminderNotifier @Inject constructor(
         )
 
         val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_notification)
             // Audit AG-18 — septieme surface, et la derniere a ne pas afficher l'age. Un rappel
             // d'anniversaire disait « Paul » la ou tout le reste de l'application dit
             // « Paul · 42 ans » — or c'est precisement le moment ou l'information sert.

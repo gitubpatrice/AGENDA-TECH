@@ -3,7 +3,7 @@
     <!-- Files Tech brand blue. -->
     <color name="brand_blue">#FF2460AB</color>
     <!-- White behind the logo (a dark-toned mark) for the adaptive icon and splash. -->
-    <color name="ic_launcher_background">#FF14142B</color>
+    <color name="ic_launcher_background">#FF7C3AED</color>
     <color name="splash_background">#FFFFFFFF</color>
     <!-- Fond des deux widgets : le BLEU DU DAMIER du logo, preleve au pixel sur
          drawable-nodpi/app_logo.png (les carres bleus valent #0B60C5, les rouges #CA331F).
