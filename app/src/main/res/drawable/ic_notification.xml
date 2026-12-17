@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Status-bar icon of the reminders: the calendar of the launcher icon, alone and full size.
+
+  The system draws a notification's small icon from its alpha only, in the status bar's colour, so it
+  must be a plain silhouette. The launcher foreground is not one any more: it carries the calendar at
+  62 % of a 108 dp canvas, which would leave a calendar of about 10 dp in a 24 dp slot.
+
+  Same drawing as `icone.svg` of the Files Tech icon set (0-100 frame), with the band under the rings
+  left as a gap between two shapes: header and grid. The grid's six days are holes (even-odd).
+  Viewport 84 = the 69.5-unit-high calendar in the 20 dp live area of a 24 dp icon.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <group
+        android:translateX="-8"
+        android:translateY="-6.25">
+        <!-- Rings. -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M28.5,17A3.5,3.5 0,0 1,35.5 17L35.5,30A3.5,3.5 0,0 1,28.5 30Z M64.5,17A3.5,3.5 0,0 1,71.5 17L71.5,30A3.5,3.5 0,0 1,64.5 30Z" />
+        <!-- Header. -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M17,38L17,31A8,8 0,0 1,25 23L75,23A8,8 0,0 1,83 31L83,38Z" />
+        <!-- Grid, with its six days cut out. -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M17,42L83,42L83,75A8,8 0,0 1,75 83L25,83A8,8 0,0 1,17 75Z M32,49L37,49A2,2 0,0 1,39 51L39,56A2,2 0,0 1,37 58L32,58A2,2 0,0 1,30 56L30,51A2,2 0,0 1,32 49Z M48,49L53,49A2,2 0,0 1,55 51L55,56A2,2 0,0 1,53 58L48,58A2,2 0,0 1,46 56L46,51A2,2 0,0 1,48 49Z M64,49L69,49A2,2 0,0 1,71 51L71,56A2,2 0,0 1,69 58L64,58A2,2 0,0 1,62 56L62,51A2,2 0,0 1,64 49Z M32,64L37,64A2,2 0,0 1,39 66L39,71A2,2 0,0 1,37 73L32,73A2,2 0,0 1,30 71L30,66A2,2 0,0 1,32 64Z M48,64L53,64A2,2 0,0 1,55 66L55,71A2,2 0,0 1,53 73L48,73A2,2 0,0 1,46 71L46,66A2,2 0,0 1,48 64Z M64,64L69,64A2,2 0,0 1,71 66L71,71A2,2 0,0 1,69 73L64,73A2,2 0,0 1,62 71L62,66A2,2 0,0 1,64 64Z" />
+    </group>
+</vector>
