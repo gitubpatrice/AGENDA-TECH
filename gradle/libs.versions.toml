@@ -34,7 +34,7 @@ splashscreen = "1.2.0"
 
 # Hilt — 2.60 exige AGP 9.0+ (mesuré). L'ancien commentaire « 2.58+ exige AGP 9 » était faux :
 # SMS Tech publie en Hilt 2.58 sous AGP 8.13.2.
-hilt = "2.60.1"
+hilt = "2.61"
 hilt-navigation-compose = "1.4.0"
 
 # Coroutines
