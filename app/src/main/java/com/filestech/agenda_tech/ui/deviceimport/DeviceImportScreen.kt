@@ -3,6 +3,11 @@ package com.filestech.agenda_tech.ui.deviceimport
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.core.app.ActivityCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.filestech.agenda_tech.ui.util.openAppDetails
 import com.filestech.agenda_tech.ui.util.rememberAppResultLauncher
 import com.filestech.agenda_tech.ui.util.withFirstDateOnly
 import androidx.activity.result.contract.ActivityResultContracts
@@ -79,18 +84,35 @@ fun DeviceImportScreen(
     // calendar that reports neither display name nor account is handed to it.
     val fallbackCalendarName = stringResource(R.string.device_import_fallback_name)
 
+    // Refused twice, the permission is no longer asked for: Android answers "no" without showing anything,
+    // and the button looked dead. The system settings are the only way left. Same rule, and same limit, as
+    // in `rememberReminderNotifications`.
+    val activity = LocalActivity.current
+    var dialogExhausted by rememberSaveable { mutableStateOf(false) }
     val permissionLauncher = rememberAppResultLauncher(
         ActivityResultContracts.RequestPermission(),
-    ) { granted -> if (granted) viewModel.onPermissionGranted() else viewModel.onPermissionDenied() }
+    ) { granted ->
+        if (granted) {
+            viewModel.onPermissionGranted()
+        } else {
+            dialogExhausted = activity == null ||
+                !ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.READ_CALENDAR)
+            viewModel.onPermissionDenied()
+        }
+    }
 
     // Same guard as the disabled back arrow, for the system back gesture (audit U2).
     BackHandler(enabled = importing) { /* swallow: an import is in flight */ }
 
-    // On entry, if the permission is already granted, load straight away.
-    LaunchedEffect(Unit) {
+    // Already granted, on entry or on the way back from the system settings: load straight away. Only then:
+    // the calendars already listed keep what the user ticked.
+    LifecycleResumeEffect(Unit) {
         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) ==
             PackageManager.PERMISSION_GRANTED
-        if (granted) viewModel.onPermissionGranted()
+        if (granted && viewModel.state.value == DeviceImportViewModel.UiState.NeedPermission) {
+            viewModel.onPermissionGranted()
+        }
+        onPauseOrDispose { /* nothing to release */ }
     }
 
     // Import finished → report the outcome and return to Settings. A calendar that could not be read
@@ -170,7 +192,13 @@ fun DeviceImportScreen(
         ) {
             when (val s = state) {
                 DeviceImportViewModel.UiState.NeedPermission -> PermissionPrompt(
-                    onGrant = { permissionLauncher.launch(Manifest.permission.READ_CALENDAR) },
+                    onGrant = {
+                        if (dialogExhausted) {
+                            openAppDetails(context)
+                        } else {
+                            permissionLauncher.launch(Manifest.permission.READ_CALENDAR)
+                        }
+                    },
                 )
 
                 DeviceImportViewModel.UiState.Loading -> CircularProgressIndicator()

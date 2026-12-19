@@ -65,7 +65,7 @@ consecuencias que nadie puede deshacer por usted:
   inaccesible.
 
 Una copia de seguridad cifrada, guardada fuera del teléfono, es la única protección contra todo
-ello. La app le propone hacer una, y puede hacer una cada semana por sí sola.
+ello. La app le propone hacer una, y puede hacer una cada día o cada semana por sí sola.
 
 ## Datos
 

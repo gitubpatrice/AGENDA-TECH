@@ -54,6 +54,22 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   for the next week: the phone may simply have been offline.
 - **Unlocking with a fingerprint is offered again on Android 8.** A library the app relies on had stopped
   looking for the sensor there, so the setting said that the device had none.
+- **Two quick taps on "Back" no longer leave a white screen.** The second one reached the screen that was
+  still leaving, and removed the month view underneath too. For the same reason, a double tap on an event
+  opened the editor twice.
+- **A phone with no app to pick a file** — its "Files" app disabled, for one — is told so. Importing or
+  exporting an `.ics` file, backing up, restoring and choosing the reminder sound closed the app there.
+- **"Allow calendar access" works again after two refusals** (Settings → Import from the device calendar):
+  Android no longer asks then, and the button did nothing. It opens the app's settings page instead, and
+  the calendars show up on the way back.
+- **The lock screen scrolls and stays above the keyboard**: with the phone held sideways "Unlock" was
+  behind it. The keyboard's "Done" key unlocks too. The other windows with fields scroll as well, for
+  large text.
+- **Choosing a date or a time with the phone held sideways**: the dial covered the minutes and left the
+  window, and the last weeks of the month ran over "Cancel" and "OK". The time is typed when there is no
+  room for the dial, and can be typed everywhere else too.
+- **Large text (200%)**: "Starts" and "Ends" in the editor were written one letter a line, and the hours of
+  the week and day views lost their last digit to a second line.
 - **The buttons of the automatic backup stay readable at a large font size**: they wrap to the next line;
   at 200%, "Change folder" was squeezed into two letters a line in French.
 

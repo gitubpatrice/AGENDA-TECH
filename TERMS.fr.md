@@ -65,7 +65,7 @@ et cela a des conséquences que personne ne peut défaire à votre place :
   la clé de chiffrement inaccessible.
 
 Une sauvegarde chiffrée, conservée hors du téléphone, est la seule protection contre tout cela.
-L'application propose d'en faire une, et peut en faire une chaque semaine toute seule.
+L'application propose d'en faire une, et peut en faire une chaque jour ou chaque semaine toute seule.
 
 ## Données
 

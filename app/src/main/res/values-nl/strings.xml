@@ -109,6 +109,7 @@
     <string name="editor_gps_help">Breedtegraad, lengtegraad — tik op de markering om je kaartenapp te openen</string>
     <string name="editor_gps_open">Openen op de kaart</string>
     <string name="map_no_app">Geen kaartenapp op deze telefoon</string>
+    <string name="no_app_for_this">Geen app op deze telefoon kan dit</string>
     <string name="editor_error_blank_title">Titel is verplicht</string>
     <string name="editor_error_end_before_start">Het einde moet na het begin liggen</string>
     <string name="editor_error_delete_failed">De afspraak kon niet worden verwijderd. Er is niets weggehaald — probeer het opnieuw.</string>

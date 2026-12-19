@@ -4,6 +4,7 @@ import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,7 +46,11 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDialog
+import androidx.compose.material3.TimePickerDialogDefaults
+import androidx.compose.material3.TimePickerDisplayMode
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberTimePickerState
@@ -54,11 +59,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -679,15 +686,19 @@ private fun DateTimeRow(
     onDateClick: () -> Unit,
     onTimeClick: () -> Unit,
 ) {
-    Row(
+    // Wraps: at a 200% font size the two buttons left the label one letter a line.
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, modifier = Modifier.weight(1f))
-        OutlinedButton(onClick = onDateClick) { Text(dateText) }
-        if (showTime) {
-            OutlinedButton(onClick = onTimeClick) { Text(timeText) }
+        // Together, so the time goes under the label with its date rather than alone.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onDateClick) { Text(dateText) }
+            if (showTime) {
+                OutlinedButton(onClick = onTimeClick) { Text(timeText) }
+            }
         }
     }
 }
@@ -775,8 +786,25 @@ private fun TimePickerModal(
         initialMinute = initialTime.minute,
         is24Hour = is24Hour,
     )
-    androidx.compose.material3.AlertDialog(
+    // The library's own dialog: in a plain one, too narrow for a phone held sideways, the dial covered the
+    // minutes and ran out of the window. Where there is no height for it the time is typed, as it can be
+    // anywhere: large text makes the dial cramped.
+    val hasRoomForDial = LocalWindowInfo.current.containerDpSize.height >= TimePickerDialogDefaults.MinHeightForTimePicker
+    var typed by rememberSaveable { mutableStateOf(false) }
+    val mode = if (hasRoomForDial && !typed) TimePickerDisplayMode.Picker else TimePickerDisplayMode.Input
+    TimePickerDialog(
         onDismissRequest = onDismiss,
+        title = { TimePickerDialogDefaults.Title(displayMode = mode) },
+        modeToggleButton = if (hasRoomForDial) {
+            {
+                TimePickerDialogDefaults.DisplayModeToggle(
+                    onDisplayModeChange = { typed = !typed },
+                    displayMode = mode,
+                )
+            }
+        } else {
+            null
+        },
         confirmButton = {
             TextButton(onClick = { onConfirm(pickerState.hour, pickerState.minute) }) {
                 Text(stringResource(R.string.editor_ok))
@@ -785,8 +813,9 @@ private fun TimePickerModal(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.editor_cancel)) }
         },
-        text = { TimePicker(state = pickerState) },
-    )
+    ) {
+        if (mode == TimePickerDisplayMode.Picker) TimePicker(state = pickerState) else TimeInput(state = pickerState)
+    }
 }
 
 @Composable
@@ -1074,7 +1103,7 @@ private fun CustomReminderDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.reminder_custom)) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = amount,
                     onValueChange = { input ->
@@ -1093,7 +1122,8 @@ private fun CustomReminderDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Row(
+                // Chips that wrap: at a 200% font size the third one was cut by the edge of the dialog.
+                FlowRow(
                     modifier = Modifier.padding(top = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
