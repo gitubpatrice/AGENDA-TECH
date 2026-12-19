@@ -8,6 +8,7 @@ import com.filestech.agenda_tech.core.crypto.BackupEnvelope
 import com.filestech.agenda_tech.core.crypto.wipe
 import com.filestech.agenda_tech.core.result.AppError
 import com.filestech.agenda_tech.core.io.BoundedRead
+import com.filestech.agenda_tech.core.io.ReadBack
 import com.filestech.agenda_tech.core.result.Outcome
 import com.filestech.agenda_tech.core.di.IoDispatcher
 import com.filestech.agenda_tech.domain.repository.ReminderRepository
@@ -469,6 +470,12 @@ class BackupViewModel @Inject constructor(
      * réécrire si l'écriture échoue. Ça couvre les pannes de fournisseur, les révocations et les
      * erreurs de flux — pas un disque plein, où la réécriture échouera aussi. C'est une amélioration
      * franche, pas une garantie, et la différence est dite plutôt que sous-entendue.
+     *
+     * ## What "written" means (2026-12-19)
+     *
+     * Asked of the file, never of the stream: a folder that lives on a server takes every byte and then
+     * loses them when the upload is refused, and the screen used to say "Backup created" about a 0-byte
+     * file. Same proof as the automatic twin, [ReadBack].
      */
     private suspend fun writeFile(uri: Uri, bytes: ByteArray, events: Int): BackupMessage = withContext(io) {
         // Lu AVANT la troncature, et borné par le même plafond que la restauration : un fournisseur
@@ -488,20 +495,30 @@ class BackupViewModel @Inject constructor(
                 it.flush()
                 bytesFullyWritten = true
             } ?: return@withContext BackupMessage.Failed
-            BackupMessage.Exported(events = events)
         } catch (t: Throwable) {
             Timber.w(t, "Backup export: cannot write to %s", uri)
-            if (previous != null && !bytesFullyWritten) {
-                // Best-effort, et journalisé des deux côtés : savoir qu'une remise en place a échoué
-                // vaut mieux que de croire l'ancienne sauvegarde intacte.
-                runCatching {
-                    context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(previous) }
-                }
-                    .onSuccess { Timber.i("Backup export: previous file restored after a failed write") }
-                    .onFailure { Timber.w(it, "Backup export: could NOT restore the previous file") }
-            }
-            BackupMessage.Failed
         }
+
+        // Bytes that never all left cannot have arrived: no point in waiting for them.
+        val held = if (bytesFullyWritten) {
+            ReadBack.ask(bytes) { context.contentResolver.openInputStream(uri) }
+        } else {
+            ReadBack.Answer.DIFFERENT
+        }
+        if (held == ReadBack.Answer.SAME) return@withContext BackupMessage.Exported(events = events)
+
+        // The previous content goes back only over a file seen to hold something else. One that cannot be
+        // read may well hold the new backup: writing over it would destroy what this protects.
+        if (held == ReadBack.Answer.DIFFERENT && previous != null && previous.isNotEmpty()) {
+            // Best-effort, et journalisé des deux côtés : savoir qu'une remise en place a échoué
+            // vaut mieux que de croire l'ancienne sauvegarde intacte.
+            runCatching {
+                context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(previous) }
+            }
+                .onSuccess { Timber.i("Backup export: previous file restored after a failed write") }
+                .onFailure { Timber.w(it, "Backup export: could NOT restore the previous file") }
+        }
+        BackupMessage.Failed
     }
 
     // Reads the picked file, refusing anything implausibly large. The bounded read itself lives in

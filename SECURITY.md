@@ -397,6 +397,13 @@ explicit, and the user chooses it by turning the option on.
 - **A failure cannot pass for a success.** The result of every run is recorded and shown; only a run
   that actually produced a file moves the "last backup" date, so the "your agenda has changed since
   your last backup" warning stays armed as long as nothing was written.
+- **"Produced a file" is read back, not assumed.** The new file is compared byte for byte with what was
+  written before the previous one is touched and before rotation deletes anything; the export made by
+  hand is checked the same way. From 1.1.0 to 1.5.1 a stream closed without an error counted as a
+  success. That holds for a folder on the phone, not for one that lives on a server (WebDAV through
+  DAVx5, for instance): the upload ends later, and a slow or refused one left an empty file announced
+  as a backup, in the place of a good one. What the phone cannot check is whether the server keeps the
+  file afterwards.
 
 ## Supported versions
 

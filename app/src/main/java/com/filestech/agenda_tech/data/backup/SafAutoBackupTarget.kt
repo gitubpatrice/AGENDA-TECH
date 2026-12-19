@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import com.filestech.agenda_tech.core.di.IoDispatcher
+import com.filestech.agenda_tech.core.io.ReadBack
 import com.filestech.agenda_tech.domain.backup.AutoBackupTarget
 import com.filestech.agenda_tech.domain.repository.SettingsRepository
 import com.filestech.agenda_tech.domain.usecase.ExportBackupUseCase
@@ -37,13 +38,18 @@ class SafAutoBackupTarget @Inject constructor(
     override suspend fun folderName(): String? = withContext(io) { folder()?.name }
 
     /**
-     * Writes the file **beside** the previous one, then swaps.
+     * Writes the file **beside** the previous one, reads it back, then swaps.
      *
      * The obvious version — delete the old file, create the new — loses a perfectly good backup any
      * time the second half fails: the card comes out, the grant is withdrawn, the provider errors.
      * The user is then left with neither the old file nor a new one, on the one day that matters.
      * That is what a review of 2026-08-31 caught, and it is why the existing file is not touched until
      * the replacement is fully on disk.
+     *
+     * "Fully on disk" is asked of the file itself ([ReadBack]), never deduced from a stream that closed
+     * without complaint. In a folder that lives on a server, the upload only starts about then: until
+     * 2026-12-19 the swap could overtake it, and a 0-byte file took the place of a good backup, reported
+     * as a success. The rotation that follows a success was then free to delete the good ones.
      *
      * A half-written temp is deleted rather than left behind, and its name is outside
      * [RunAutoBackupUseCase.isAutomaticBackupFile] anyway, so a crash mid-write can never leave
@@ -73,18 +79,22 @@ class SafAutoBackupTarget @Inject constructor(
             false
         }
 
-        if (!streamed) {
+        val arrived = streamed &&
+            ReadBack.ask(bytes) { context.contentResolver.openInputStream(temp.uri) } == ReadBack.Answer.SAME
+        if (!arrived) {
+            if (streamed) Timber.e("AutoBackup: %s did not read back as written", fileName)
             runCatching { temp.delete() }
             return@withContext false
         }
 
-        // Only now is the previous backup touched.
+        // Only now is the previous backup touched. From here on the temp is a proven backup, and perhaps
+        // the only one left of today: a swap that fails leaves it where it is, for the next successful
+        // run to sweep.
         runCatching {
             folder.findFile(fileName)?.takeIf { it.isFile }?.delete()
             temp.renameTo(fileName)
         }.getOrElse {
             Timber.e(it, "AutoBackup: could not put %s in place", fileName)
-            runCatching { temp.delete() }
             false
         }
     }

@@ -3,6 +3,7 @@ package com.filestech.agenda_tech.system.backup
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.filestech.agenda_tech.domain.backup.AutoBackupOutcome
 import com.filestech.agenda_tech.domain.repository.SettingsRepository
 import com.filestech.agenda_tech.domain.usecase.RunAutoBackupUseCase
 import dagger.hilt.EntryPoint
@@ -23,11 +24,13 @@ import java.time.ZoneId
  * the manifest's WorkManager initializer. `androidx.work` is declared explicitly at the version Glance
  * already resolves, so the dependency graph is unchanged.
  *
- * **Always returns success.** Not because nothing can go wrong — [RunAutoBackupUseCase] records every
- * failure for the Backup screen to show — but because a periodic Worker that returns `retry` on a
- * folder the user revoked would wake the device again and again for something only the user can fix.
- * The weekly schedule is the retry. A Worker the system stops is the one case that does not return:
- * its cancellation goes back up to WorkManager.
+ * **Returns success even when the backup failed**, except for the one failure that may pass by itself.
+ * [RunAutoBackupUseCase] records every failure for the Backup screen to show, and a Worker that
+ * returned `retry` on a folder the user revoked would wake the device again and again for something
+ * only the user can fix: there, the weekly schedule is the retry. A file that could not be written is
+ * different — the folder may be on a server, and the phone simply offline at that minute — so that one
+ * is tried again over about a day ([resultOf]). A Worker the system stops is the one case that does not
+ * return: its cancellation goes back up to WorkManager.
  */
 class AutoBackupWorker(
     context: Context,
@@ -58,7 +61,7 @@ class AutoBackupWorker(
                 zone = ZoneId.systemDefault(),
             )
             if (outcome.isFailure) Timber.w("AutoBackup: finished as %s", outcome)
-            Result.success()
+            resultOf(outcome, runAttemptCount)
         } catch (t: Throwable) {
             // Stopped by the system: not a failure. The cancellation goes back up, and WorkManager runs
             // a stopped Worker again later unless the work itself was cancelled. Asked of the coroutine,
@@ -73,5 +76,21 @@ class AutoBackupWorker(
 
     companion object {
         const val UNIQUE_NAME = "agenda-tech-auto-backup"
+
+        /**
+         * How many times a failed write is tried again before waiting for the next week.
+         *
+         * WorkManager's default spacing doubles from 30 seconds up to 5 hours, so thirteen attempts
+         * cover about 23 hours: a night in flight mode, a server down for the evening.
+         */
+        const val MAX_RETRIES = 13
+
+        /** What WorkManager is told after a run that ended as [outcome]. */
+        internal fun resultOf(outcome: AutoBackupOutcome, runAttemptCount: Int): Result =
+            if (outcome == AutoBackupOutcome.WRITE_FAILED && runAttemptCount < MAX_RETRIES) {
+                Result.retry()
+            } else {
+                Result.success()
+            }
     }
 }

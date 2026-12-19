@@ -23,14 +23,29 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   shows Good Friday, which the law gives to the communes with a Protestant or shared church but which
   is a day off nearly everywhere there.
 
+### Fixed
+
+- **A backup written into a cloud folder could be empty, and announced as done.** When the folder picked
+  for the automatic backup lives on a server (WebDAV through DAVx5, for instance), the file is uploaded
+  after the app has finished writing it. The app did not wait: from 0.3 s of latency on, it renamed the
+  file before its content had arrived, which left 0 bytes under the backup's name; a server out of space
+  gave the same result. The previous backup of the same day was already deleted, and the rotation of the
+  four files went on deleting good ones. The file is now read back and compared before anything older is
+  touched; otherwise the previous backup stays and the failure is shown. Present since 1.1.0; a folder
+  on the phone was never affected.
+- **The backup exported by hand is checked the same way**: "Backup created" used to appear even when the
+  server had refused the file.
+- **An automatic backup that could not be written is tried again** over about a day, instead of waiting
+  for the next week: the phone may simply have been offline.
+
 ### Changed
 
 - **A new icon**: a white calendar on the blue and red checkerboard of the Files Tech logo, from the new
   Files Tech icon set — on the home screen, in themed icons (Android 13+, now the calendar itself), on the
-  splash screen, the lock screen and in About. Reminders show the calendar in the status bar, at full size; they showed a plain square.
-
-- **The folded hands of the thank-you note** (About) stand before a golden heart, with a brown outline
-  that sets them apart; the same picture as in Notes Tech and SMS Tech.
+  splash screen, the lock screen and in About. Reminders show the calendar in the status bar, at full size;
+  they showed a plain square.
+- **The folded hands of the thank-you note** (About) rest on a blue lotus, in natural colours, with cuffs
+  in the checkerboard of the Files Tech logo; the same picture as in Notes Tech and SMS Tech.
 
 ## [1.5.1] — 2026-12-05
 
