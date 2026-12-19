@@ -225,6 +225,7 @@ dependencies {
 
     // Biometric (app lock)
     implementation(libs.androidx.biometric)
+    implementation(libs.androidx.appcompat)
 
     // Hilt
     implementation(libs.hilt.android)
