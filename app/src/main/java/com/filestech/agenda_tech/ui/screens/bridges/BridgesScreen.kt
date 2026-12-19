@@ -39,7 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.filestech.agenda_tech.R
 import com.filestech.agenda_tech.domain.holiday.Bridge
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
-import com.filestech.agenda_tech.ui.util.displayName
+import com.filestech.agenda_tech.ui.util.holidayPlaceName
 import com.filestech.agenda_tech.ui.util.holidayColor
 import com.filestech.agenda_tech.ui.util.holidayName
 import com.filestech.agenda_tech.ui.util.lightLineColor
@@ -48,8 +48,8 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 /**
- * The bridge days of the country whose holidays the calendar shows, this year's still ahead or the next
- * year's: for each, the days to take off and the rest they give. Read only — nothing here is an event.
+ * The bridge days of the country — and region — whose holidays the calendar shows, this year's still ahead or
+ * the next year's: for each, the days to take off and the rest they give. Read only — nothing here is an event.
  */
 @Composable
 fun BridgesScreen(
@@ -117,7 +117,7 @@ private fun BridgesList(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(text = country.displayName(locale), style = MaterialTheme.typography.titleMedium)
+                Text(text = holidayPlaceName(country, state.region, locale), style = MaterialTheme.typography.titleMedium)
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     state.years.forEachIndexed { index, year ->
                         SegmentedButton(

@@ -1,6 +1,6 @@
 # Datenschutzerklärung — Agenda Tech
 
-_Übersetzung der Fassung vom 26. Oktober 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Übersetzung der Fassung vom 5. Dezember 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > Diese Übersetzung wurde vom Entwickler maschinengestützt erstellt und noch nicht von einer
 > Muttersprachlerin oder einem Muttersprachler geprüft. **Bei Abweichungen gilt die
@@ -32,9 +32,9 @@ Es gibt eine einzige Ausnahme, **vorübergehend und auf Ihren Wunsch**: Wenn Sie
 geschrieben, solange die von Ihnen gewählte App sie liest — siehe „Einen Termin teilen“ weiter
 unten.
 
-**Feiertage**: Wenn Sie in den Einstellungen ein Land wählen, werden dessen Feiertage **auf dem
-Telefon berechnet**. Es wird nichts heruntergeladen, und das gewählte Land bleibt eine lokale
-Einstellung.
+**Feiertage**: Wenn Sie in den Einstellungen ein Land und auf Wunsch eine Region wählen, werden
+deren Feiertage **auf dem Telefon berechnet**. Es wird nichts heruntergeladen, und das gewählte Land
+und die gewählte Region bleiben lokale Einstellungen.
 
 Der Entwickler hat **keinen Zugriff** auf diese Daten und erhält **keine Kopie** davon.
 

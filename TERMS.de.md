@@ -1,6 +1,6 @@
 # Nutzungsbedingungen — Agenda Tech
 
-_Übersetzung der Fassung vom 28. November 2026._ · 🇬🇧 [English](TERMS.md) · 🇫🇷 [Français](TERMS.fr.md) · 🇮🇹 [Italiano](TERMS.it.md) · 🇪🇸 [Español](TERMS.es.md)
+_Übersetzung der Fassung vom 5. Dezember 2026._ · 🇬🇧 [English](TERMS.md) · 🇫🇷 [Français](TERMS.fr.md) · 🇮🇹 [Italiano](TERMS.it.md) · 🇪🇸 [Español](TERMS.es.md)
 
 > Diese Übersetzung wurde vom Entwickler maschinengestützt erstellt und noch nicht von einer
 > Muttersprachlerin oder einem Muttersprachler geprüft. **Bei Abweichungen gilt die
@@ -37,14 +37,17 @@ darauf stützen.
 - Die App hat keinen Netzwerkzugriff: Sie synchronisiert nichts. Ein hier angelegter Termin
   erscheint in keinem anderen Kalender, und der Import aus dem Gerätekalender ist eine Kopie in nur
   eine Richtung.
-- **Die angezeigten Feiertage sind unverbindlich.** Sie werden nach den nationalen Regeln
-  berechnet, die bei der Veröffentlichung der installierten Version bekannt waren: Weder regionale
-  oder örtliche Feiertage (Elsass-Mosel, Bundesländer, Schweizer Kantone, spanische autonome
-  Gemeinschaften, die Landesteile des Vereinigten Königreichs, brasilianische Bundesstaaten und
-  Gemeinden…) noch freiwillige freie Tage (der Karneval in Brasilien) noch ein nach dieser
-  Veröffentlichung beschlossener Feiertag sind darin enthalten. Die Brückentage, die die App
-  auflistet, werden aus denselben Feiertagen berechnet, Samstag und Sonntag frei: Ihre Arbeitstage
-  und die Regeln Ihres Arbeitgebers kennt sie nicht. Wo es darauf ankommt — ein Arbeitstag, eine
+- **Die angezeigten Feiertage sind unverbindlich.** Sie werden nach den Regeln berechnet, die bei
+  der Veröffentlichung der installierten Version bekannt waren: denen des gewählten Landes und, wenn
+  Sie eine wählen, denen seiner Region (Bundesland, Schweizer Kanton, Elsass-Mosel, französisches
+  Überseegebiet, Landesteil des Vereinigten Königreichs). Weder Feiertage einer einzelnen Gemeinde
+  oder nur eines Teils der Region noch die von Regionen, die die App nicht anbietet (spanische
+  autonome Gemeinschaften, brasilianische Bundesstaaten und Gemeinden…), noch freiwillige freie Tage
+  (der Karneval in Brasilien) noch ein nach dieser Veröffentlichung beschlossener Feiertag sind darin
+  enthalten. Der Karfreitag wird für ganz Elsass-Mosel angezeigt, obwohl er dort gesetzlich nur in
+  den Gemeinden mit einer protestantischen Kirche oder einer Simultankirche ein Feiertag ist. Die
+  Brückentage, die die App auflistet, werden aus denselben Feiertagen berechnet, Samstag und Sonntag
+  frei: Ihre Arbeitstage und die Regeln Ihres Arbeitgebers kennt sie nicht. Wo es darauf ankommt — ein Arbeitstag, eine
   Frist, ein Urlaubsantrag —, prüfen Sie die amtlichen Quellen oder fragen Sie Ihren Arbeitgeber.
 
 ## Datenverlust

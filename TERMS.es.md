@@ -1,6 +1,6 @@
 # Condiciones de uso — Agenda Tech
 
-_Traducción de la versión del 28 de noviembre de 2026._ · 🇬🇧 [English](TERMS.md) · 🇫🇷 [Français](TERMS.fr.md) · 🇩🇪 [Deutsch](TERMS.de.md) · 🇮🇹 [Italiano](TERMS.it.md)
+_Traducción de la versión del 5 de diciembre de 2026._ · 🇬🇧 [English](TERMS.md) · 🇫🇷 [Français](TERMS.fr.md) · 🇩🇪 [Deutsch](TERMS.de.md) · 🇮🇹 [Italiano](TERMS.it.md)
 
 > Esta traducción la ha realizado el desarrollador con ayuda de herramientas automáticas y todavía
 > no la ha revisado un hablante nativo. **En caso de discrepancia, prevalece la
@@ -35,12 +35,15 @@ el único responsable de los eventos que introduce y de las decisiones que tome 
 - La app no tiene acceso a la red: no sincroniza nada. Un evento creado aquí no aparece en ningún
   otro calendario, y la importación desde el calendario del dispositivo es una copia en un solo
   sentido.
-- **Los días festivos mostrados son orientativos.** Se calculan según las normas nacionales
-  conocidas en el momento de publicarse la versión instalada: no incluyen ni los festivos
-  regionales o locales (Alsacia-Mosela, Länder alemanes, cantones suizos, comunidades autónomas,
-  naciones del Reino Unido, estados y municipios de Brasil…), ni los días libres facultativos (el
-  Carnaval en Brasil), ni un festivo decidido después de esa publicación. Los puentes que muestra la
-  app se calculan a partir de esos mismos festivos, con sábado y domingo libres: no conoce ni sus
+- **Los días festivos mostrados son orientativos.** Se calculan según las normas conocidas en el
+  momento de publicarse la versión instalada: las del país elegido y, si elige una, las de su región
+  (Land alemán, cantón suizo, Alsacia-Mosela, Francia de ultramar, nación del Reino Unido). No
+  incluyen ni los festivos de un solo municipio o de solo una parte de la región, ni los de las
+  regiones que la app no ofrece (comunidades autónomas, estados y municipios de Brasil…), ni los
+  días libres facultativos (el Carnaval en Brasil), ni un festivo decidido después de esa
+  publicación. El Viernes Santo se muestra en toda Alsacia-Mosela, aunque la ley solo lo hace
+  festivo en los municipios con un templo protestante o una iglesia mixta. Los puentes que muestra
+  la app se calculan a partir de esos mismos festivos, con sábado y domingo libres: no conoce ni sus
   días de trabajo ni las normas de su empleador. Para lo que tenga consecuencias — un día laborable,
   un plazo, una solicitud de vacaciones —, consulte las fuentes oficiales o a su empleador.
 
