@@ -6,6 +6,10 @@
         <item name="android:windowBackground">@color/splash_background</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
+        <!-- Below Android 9 the system has no fingerprint dialog: androidx.biometric shows its own, an
+             AppCompat one, which crashes under a theme that is not AppCompat. The app locked by a
+             fingerprint then died at every start (seen on Android 8, 2026-12-19, before any release). -->
+        <item name="alertDialogTheme">@style/Theme.AppCompat.DayNight.Dialog.Alert</item>
     </style>
 
     <!-- Splash screen (androidx.core:core-splashscreen). Shows the app's logo on the splash

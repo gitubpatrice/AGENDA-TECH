@@ -49,6 +49,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   server had refused the file.
 - **An automatic backup that could not be written is tried again** over about a day, instead of waiting
   for the next week: the phone may simply have been offline.
+- **Unlocking with a fingerprint is offered again on Android 8.** A library the app relies on had stopped
+  looking for the sensor there, so the setting said that the device had none.
 - **The buttons of the automatic backup stay readable at a large font size**: they wrap to the next line;
   at 200%, "Change folder" was squeezed into two letters a line in French.
 
@@ -60,6 +62,7 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   they showed a plain square.
 - **The folded hands of the thank-you note** (About) rest on a blue lotus, in natural colours, with cuffs
   in the checkerboard of the Files Tech logo; the same picture as in Notes Tech and SMS Tech.
+- **Libraries**: androidx.biometric 1.4.0, SQLCipher 4.21.0, Hilt 2.61.
 
 ## [1.5.1] — 2026-12-05
 
