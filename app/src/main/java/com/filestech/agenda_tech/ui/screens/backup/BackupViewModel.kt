@@ -22,6 +22,7 @@ import com.filestech.agenda_tech.system.alarm.ReminderScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -219,12 +220,17 @@ class BackupViewModel @Inject constructor(
     /**
      * The schedule follows the setting as it reads once written, not the argument: two quick taps then
      * end on the same frequency in both places, and a switch turned off meanwhile is not armed again.
+     *
+     * Not cancellable: a screen closed between the two would leave "every day" on display over a weekly
+     * schedule, for good — the start of the app keeps a schedule that exists ([AutoBackupScheduler.enable]).
      */
     fun onAutoBackupFrequencyPicked(frequency: AutoBackupFrequency) = viewModelScope.launch {
         if (settingsRepository.current().autoBackupFrequency == frequency) return@launch
-        settingsRepository.update { it.copy(autoBackupFrequency = frequency) }
-        val settings = settingsRepository.current()
-        if (settings.autoBackupEnabled) autoBackupScheduler.changeTo(settings.autoBackupFrequency)
+        withContext(NonCancellable) {
+            settingsRepository.update { it.copy(autoBackupFrequency = frequency) }
+            val settings = settingsRepository.current()
+            if (settings.autoBackupEnabled) autoBackupScheduler.changeTo(settings.autoBackupFrequency)
+        }
     }
 
     fun dismissAutoBackupStep() = _state.update { it.copy(autoBackupStep = null) }
