@@ -143,7 +143,8 @@ happens): it is a **UI gate**, and does not change the cryptographic posture of 
   the user stays in the app, the PIN is not asked again. A file picker or the ringtone picker opened
   **by the app** therefore no longer triggers the `onStop` re-lock (`PickerRelockPolicy`, through the
   mandatory `rememberAppResultLauncher`, enforced by a test on the source). Three bounds: the exemption
-  only applies if the stop follows the launch within **3 s**; **turning the screen off** locks at once,
+  only applies if the launch pauses the app within **3 s** (the stop itself may come later, when the
+  picker is slow to appear); **turning the screen off** locks at once,
   whether it goes off during the picker or is already off at the stop; coming back **more than
   3 minutes** later locks anyway. `FLAG_SECURE` is raised as before.
 

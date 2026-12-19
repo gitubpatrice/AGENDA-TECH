@@ -4,10 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.filestech.agenda_tech.ui.navigation.CalendarView
 import com.filestech.agenda_tech.ui.navigation.Routes
+import com.filestech.agenda_tech.ui.navigation.ScreenNavigation
+import com.filestech.agenda_tech.ui.navigation.screen
 import com.filestech.agenda_tech.ui.screens.about.AboutScreen
 import com.filestech.agenda_tech.ui.screens.agenda.AgendaScreen
 import com.filestech.agenda_tech.ui.screens.backup.BackupScreen
@@ -20,6 +21,7 @@ import com.filestech.agenda_tech.ui.screens.search.SearchScreen
 import com.filestech.agenda_tech.ui.screens.settings.SettingsScreen
 import com.filestech.agenda_tech.ui.screens.timeline.DayScreen
 import com.filestech.agenda_tech.ui.screens.timeline.WeekScreen
+import java.time.LocalDate
 
 /**
  * Root of the app's screens: owns the [NavHost]. The three calendar views (Month/Week/Day) are
@@ -31,36 +33,32 @@ import com.filestech.agenda_tech.ui.screens.timeline.WeekScreen
  */
 @Composable
 fun AppRoot(navController: NavHostController) {
-    val onAddEvent: (java.time.LocalDate) -> Unit = { date ->
-        navController.navigate(Routes.editorForNew(date.toEpochDay()))
-    }
-    val onOccurrenceClick: (Long, Long) -> Unit = { eventId, occurrenceStart ->
-        navController.navigate(Routes.editorForEdit(eventId, occurrenceStart))
-    }
+    // Not a move of one screen: the views replace one another, and choosing one twice changes nothing.
     val onSelectView: (CalendarView) -> Unit = { view -> navController.switchCalendarView(view) }
 
     NavHost(navController = navController, startDestination = Routes.MONTH) {
-        composable(Routes.MONTH) {
+        screen(navController, Routes.MONTH) {
             MonthScreen(
                 onSelectView = onSelectView,
-                onAddEvent = onAddEvent,
-                onOccurrenceClick = onOccurrenceClick,
-                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
-                onOpenAbout = { navController.navigate(Routes.ABOUT) },
-                onOpenSearch = { navController.navigate(Routes.SEARCH) },
-                onOpenBackup = { navController.navigate(Routes.BACKUP) },
+                onAddEvent = ::addEvent,
+                onOccurrenceClick = ::editEvent,
+                onOpenSettings = { open(Routes.SETTINGS) },
+                onOpenAbout = { open(Routes.ABOUT) },
+                onOpenSearch = { open(Routes.SEARCH) },
+                onOpenBackup = { open(Routes.BACKUP) },
             )
         }
-        composable(Routes.WEEK) {
-            WeekScreen(onSelectView = onSelectView, onAddEvent = onAddEvent, onOccurrenceClick = onOccurrenceClick)
+        screen(navController, Routes.WEEK) {
+            WeekScreen(onSelectView = onSelectView, onAddEvent = ::addEvent, onOccurrenceClick = ::editEvent)
         }
-        composable(Routes.DAY) {
-            DayScreen(onSelectView = onSelectView, onAddEvent = onAddEvent, onOccurrenceClick = onOccurrenceClick)
+        screen(navController, Routes.DAY) {
+            DayScreen(onSelectView = onSelectView, onAddEvent = ::addEvent, onOccurrenceClick = ::editEvent)
         }
-        composable(Routes.AGENDA) {
-            AgendaScreen(onSelectView = onSelectView, onAddEvent = onAddEvent, onOccurrenceClick = onOccurrenceClick)
+        screen(navController, Routes.AGENDA) {
+            AgendaScreen(onSelectView = onSelectView, onAddEvent = ::addEvent, onOccurrenceClick = ::editEvent)
         }
-        composable(
+        screen(
+            controller = navController,
             route = Routes.EDITOR_PATTERN,
             arguments = listOf(
                 navArgument(Routes.ARG_EVENT_ID) {
@@ -77,41 +75,46 @@ fun AppRoot(navController: NavHostController) {
                 },
             ),
         ) {
-            EventEditorScreen(onDone = { navController.popBackStack() })
+            EventEditorScreen(onDone = ::back)
         }
-        composable(Routes.SETTINGS) {
+        screen(navController, Routes.SETTINGS) {
             SettingsScreen(
-                onBack = { navController.popBackStack() },
-                onOpenAbout = { navController.navigate(Routes.ABOUT) },
-                onOpenCalendars = { navController.navigate(Routes.CALENDARS) },
-                onOpenDeviceImport = { navController.navigate(Routes.DEVICE_IMPORT) },
-                onOpenBackup = { navController.navigate(Routes.BACKUP) },
-                onOpenBridges = { navController.navigate(Routes.BRIDGES) },
+                onBack = ::back,
+                onOpenAbout = { open(Routes.ABOUT) },
+                onOpenCalendars = { open(Routes.CALENDARS) },
+                onOpenDeviceImport = { open(Routes.DEVICE_IMPORT) },
+                onOpenBackup = { open(Routes.BACKUP) },
+                onOpenBridges = { open(Routes.BRIDGES) },
             )
         }
-        composable(Routes.BRIDGES) {
-            BridgesScreen(onBack = { navController.popBackStack() })
+        screen(navController, Routes.BRIDGES) {
+            BridgesScreen(onBack = ::back)
         }
-        composable(Routes.ABOUT) {
-            AboutScreen(onBack = { navController.popBackStack() })
+        screen(navController, Routes.ABOUT) {
+            AboutScreen(onBack = ::back)
         }
-        composable(Routes.CALENDARS) {
-            CalendarsScreen(onBack = { navController.popBackStack() })
+        screen(navController, Routes.CALENDARS) {
+            CalendarsScreen(onBack = ::back)
         }
-        composable(Routes.DEVICE_IMPORT) {
-            DeviceImportScreen(onBack = { navController.popBackStack() })
+        screen(navController, Routes.DEVICE_IMPORT) {
+            DeviceImportScreen(onBack = ::back)
         }
-        composable(Routes.BACKUP) {
-            BackupScreen(onBack = { navController.popBackStack() })
+        screen(navController, Routes.BACKUP) {
+            BackupScreen(onBack = ::back)
         }
-        composable(Routes.SEARCH) {
+        screen(navController, Routes.SEARCH) {
             SearchScreen(
-                onBack = { navController.popBackStack() },
-                onOccurrenceClick = onOccurrenceClick,
+                onBack = ::back,
+                onOccurrenceClick = ::editEvent,
             )
         }
     }
 }
+
+private fun ScreenNavigation.addEvent(day: LocalDate) = open(Routes.editorForNew(day.toEpochDay()))
+
+private fun ScreenNavigation.editEvent(eventId: Long, occurrenceStartUtcMillis: Long) =
+    open(Routes.editorForEdit(eventId, occurrenceStartUtcMillis))
 
 /** Switch between the sibling calendar views, keeping Month as the single back-stack base. */
 private fun NavHostController.switchCalendarView(view: CalendarView) {

@@ -6,8 +6,8 @@ import android.content.Intent
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
-import androidx.annotation.RequiresApi
-import android.provider.Settings
+import com.filestech.agenda_tech.ui.util.openAppLanguageSettings
+import com.filestech.agenda_tech.ui.util.openAppNotificationSettings
 import com.filestech.agenda_tech.ui.util.rememberAppResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.IntentCompat
@@ -352,7 +352,7 @@ private fun SetPinDialog(onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_lock_set_pin)) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 PinField(
                     value = pin,
                     onValueChange = { pin = it },
@@ -397,7 +397,7 @@ private fun VerifyPinDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_lock_confirm_current)) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 PinField(
                     value = pin,
                     onValueChange = {
@@ -700,25 +700,4 @@ private fun ringtoneTitle(uri: String?): String {
             }
         } ?: default
     }.value
-}
-
-/**
- * Opens Android's per-app language page. Not every manufacturer exposes it: without a fallback the tap
- * would do nothing, and the user would conclude the feature is broken. The app's details page is one
- * tap away from the language instead.
- */
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun openAppLanguageSettings(context: Context) {
-    val app = Uri.fromParts("package", context.packageName, null)
-    val language = Intent(Settings.ACTION_APP_LOCALE_SETTINGS, app).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    runCatching { context.startActivity(language) }
-        .onFailure { runCatching { context.startActivity(details) } }
-}
-
-private fun openAppNotificationSettings(context: Context) {
-    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    runCatching { context.startActivity(intent) }
 }

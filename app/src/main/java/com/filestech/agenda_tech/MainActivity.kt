@@ -151,8 +151,8 @@ class MainActivity : FragmentActivity() {
 
     /**
      * Spares the re-lock when the app leaves the foreground for a picker it opened itself — "no PIN
-     * again while the user is inside the app". Read at [onStart], [onResume] and [onStop]; every
-     * screen reports its launches through [externalActivityGuard]. Main thread only.
+     * again while the user is inside the app". Told of [onPause] and [onResume], read at [onStart] and
+     * [onStop]; every screen reports its launches through [externalActivityGuard]. Main thread only.
      */
     private val pickerRelock = PickerRelockPolicy()
 
@@ -336,6 +336,7 @@ class MainActivity : FragmentActivity() {
      */
     override fun onPause() {
         super.onPause()
+        pickerRelock.onPaused()
         if (lockConfigured != false) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
 

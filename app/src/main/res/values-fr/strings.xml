@@ -108,6 +108,7 @@
     <string name="editor_gps_help">Latitude, longitude — touchez le repère pour ouvrir votre app de cartes</string>
     <string name="editor_gps_open">Ouvrir sur la carte</string>
     <string name="map_no_app">Aucune application de cartes sur ce téléphone</string>
+    <string name="no_app_for_this">Aucune application de ce téléphone ne permet de le faire</string>
     <string name="editor_error_blank_title">Le titre est obligatoire</string>
     <string name="editor_error_end_before_start">La fin doit être après le début</string>
     <string name="editor_error_delete_failed">L’événement n’a pas pu être supprimé. Rien n’a été retiré — réessayez.</string>

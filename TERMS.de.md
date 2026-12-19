@@ -68,7 +68,7 @@ Folgen, die niemand für Sie rückgängig machen kann:
   Schlüssel unerreichbar macht.
 
 Eine verschlüsselte Sicherung außerhalb des Telefons ist der einzige Schutz gegen all das. Die App
-bietet an, eine zu erstellen, und kann jede Woche selbst eine erstellen.
+bietet an, eine zu erstellen, und kann jeden Tag oder jede Woche selbst eine erstellen.
 
 ## Daten
 

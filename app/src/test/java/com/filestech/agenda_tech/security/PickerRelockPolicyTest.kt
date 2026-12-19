@@ -54,6 +54,45 @@ class PickerRelockPolicyTest {
     }
 
     @Test
+    fun `a picker slow to appear spares the lock, the app was paused at once`() {
+        // Measured: paused 130 ms after the launch, stopped 3.95 s after it.
+        policy.onExternalActivityLaunched()
+        clock += 130
+        policy.onPaused()
+        clock += 3_820
+        assertThat(policy.sparesLockOnStop()).isTrue()
+        clock += 60_000
+        assertThat(policy.locksOnReturn()).isFalse()
+    }
+
+    @Test
+    fun `a pause long after the launch is not the picker's, and its stop is not spared`() {
+        policy.onExternalActivityLaunched()
+        clock += PickerRelockPolicy.LAUNCH_WINDOW_MS + 1
+        policy.onPaused()
+        clock += 100
+        assertThat(policy.sparesLockOnStop()).isFalse()
+    }
+
+    @Test
+    fun `a pause with no launch spares nothing`() {
+        policy.onPaused()
+        assertThat(policy.sparesLockOnStop()).isFalse()
+    }
+
+    @Test
+    fun `a picker that paused the app then gave it back leaves no pass for Home`() {
+        policy.onExternalActivityLaunched()
+        clock += 130
+        policy.onPaused()
+        clock += 500
+        policy.onResumed()
+        clock += 200
+        policy.onPaused()
+        assertThat(policy.sparesLockOnStop()).isFalse()
+    }
+
+    @Test
     fun `one launch spares one stop, not the next one`() {
         policy.onExternalActivityLaunched()
         clock += 400

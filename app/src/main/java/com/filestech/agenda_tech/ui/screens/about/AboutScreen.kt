@@ -2,6 +2,7 @@ package com.filestech.agenda_tech.ui.screens.about
 
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -539,10 +540,13 @@ private fun openUrl(context: Context, url: String) {
     safeStartActivity(context, Intent(Intent.ACTION_VIEW, url.toUri()))
 }
 
-/** Never crash when no app can handle the intent (e.g. no browser / no mail client installed). */
+/** Never crash when no app can handle the intent (e.g. no browser / no mail client installed): say so. */
 private fun safeStartActivity(context: Context, intent: Intent) {
     runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        .onFailure { Timber.w(it, "AboutScreen: no handler for %s", intent.action) }
+        .onFailure {
+            Timber.w(it, "AboutScreen: no handler for %s", intent.action)
+            Toast.makeText(context, R.string.no_app_for_this, Toast.LENGTH_LONG).show()
+        }
 }
 
 // --- Static data ------------------------------------------------------------

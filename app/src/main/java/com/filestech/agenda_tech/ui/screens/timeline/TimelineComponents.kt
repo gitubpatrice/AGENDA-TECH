@@ -22,6 +22,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -32,13 +34,24 @@ import com.filestech.agenda_tech.ui.util.HolidayChip
 /** Height of one hour row on the timeline; the whole day is 24× this. */
 val HOUR_HEIGHT: Dp = 60.dp
 
-/** Width of the hour labels' column — what everything above the timeline lines its days up with. */
-val HOUR_GUTTER_WIDTH: Dp = 52.dp
+/**
+ * Width of the hour labels' column — what everything above the timeline lines its days up with. Wider only
+ * when large text needs it: at a 200% font size the last digit of every hour went to a second line.
+ */
+@Composable
+fun hourGutterWidth(): Dp {
+    val widest = rememberTextMeasurer().measure("00:00", MaterialTheme.typography.labelSmall, maxLines = 1)
+    val needed = with(LocalDensity.current) { widest.size.width.toDp() } + HOUR_LABEL_MARGIN * 2
+    return maxOf(MIN_HOUR_GUTTER_WIDTH, needed)
+}
+
+private val MIN_HOUR_GUTTER_WIDTH: Dp = 52.dp
+private val HOUR_LABEL_MARGIN: Dp = 6.dp
 
 /** Left column of hour labels, aligned with the [EventsColumn] grid. */
 @Composable
 fun HourGutter(modifier: Modifier = Modifier) {
-    Column(modifier.width(HOUR_GUTTER_WIDTH)) {
+    Column(modifier.width(hourGutterWidth())) {
         for (hour in 0..23) {
             Box(
                 modifier = Modifier
@@ -51,7 +64,7 @@ fun HourGutter(modifier: Modifier = Modifier) {
                     text = label,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 6.dp),
+                    modifier = Modifier.padding(end = HOUR_LABEL_MARGIN),
                 )
             }
         }

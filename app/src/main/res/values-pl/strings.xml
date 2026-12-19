@@ -118,6 +118,7 @@
     <string name="editor_gps_help">Szerokość, długość geograficzna – dotknij pinezki, aby otworzyć aplikację z mapami</string>
     <string name="editor_gps_open">Otwórz na mapie</string>
     <string name="map_no_app">Brak aplikacji z mapami na tym telefonie</string>
+    <string name="no_app_for_this">Żadna aplikacja na tym telefonie nie może tego zrobić</string>
     <string name="editor_error_blank_title">Tytuł jest wymagany</string>
     <string name="editor_error_end_before_start">Koniec musi być późniejszy niż początek</string>
     <string name="editor_error_delete_failed">Nie udało się usunąć wydarzenia. Nic nie zostało usunięte – spróbuj ponownie.</string>

@@ -108,6 +108,7 @@
     <string name="editor_gps_help">Latitude, longitude — toque no marcador para abrir o aplicativo de mapas</string>
     <string name="editor_gps_open">Abrir no mapa</string>
     <string name="map_no_app">Nenhum aplicativo de mapas instalado neste dispositivo</string>
+    <string name="no_app_for_this">Nenhum aplicativo neste dispositivo pode fazer isso</string>
     <string name="editor_error_blank_title">O título é obrigatório</string>
     <string name="editor_error_end_before_start">O horário de término deve ser posterior ao horário de início</string>
     <string name="editor_error_delete_failed">Não foi possível excluir o evento. Nada foi removido — tente novamente.</string>

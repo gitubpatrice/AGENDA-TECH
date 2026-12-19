@@ -65,7 +65,7 @@ conseguenze che nessuno può annullare al posto suo:
   irraggiungibile.
 
 Un backup cifrato, conservato fuori dal telefono, è l'unica protezione contro tutto questo. L'app
-propone di crearne uno, e può crearne uno ogni settimana da sola.
+propone di crearne uno, e può crearne uno ogni giorno o ogni settimana da sola.
 
 ## Dati
 

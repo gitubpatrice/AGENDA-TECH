@@ -153,8 +153,9 @@ quoi qu'il arrive) : c'est un **gate UI**, il ne modifie pas la posture crypto d
   tant que l'utilisateur reste dans l'application, le PIN n'est pas redemandé. Un sélecteur de
   fichier ou le sélecteur de sonnerie ouverts **par l'application** ne déclenchent donc plus le
   re-verrouillage de `onStop` (`PickerRelockPolicy`, passage obligé `rememberAppResultLauncher`,
-  garanti par un test sur le source). Trois bornes : l'exemption ne vaut que si l'arrêt suit
-  l'ouverture de **3 s** au plus ; **l'écran éteint** verrouille aussitôt, qu'il s'éteigne pendant le
+  garanti par un test sur le source). Trois bornes : l'exemption ne vaut que si l'ouverture met
+  l'application en pause en **3 s** au plus (l'arrêt lui-même peut venir plus tard, quand le sélecteur
+  tarde à s'afficher) ; **l'écran éteint** verrouille aussitôt, qu'il s'éteigne pendant le
   sélecteur ou qu'il le soit déjà au moment de l'arrêt ; un retour **plus de 3 min** après verrouille
   quand même. `FLAG_SECURE` est levé comme avant.
 
