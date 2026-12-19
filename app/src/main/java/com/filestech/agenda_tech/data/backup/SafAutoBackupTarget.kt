@@ -89,8 +89,8 @@ class SafAutoBackupTarget @Inject constructor(
         }
 
         // Only now is the previous backup touched. From here on the temp is a proven backup, and perhaps
-        // the only one left of today: a swap that fails leaves it where it is, for the next successful
-        // run to sweep.
+        // the only one left of today: a swap that fails leaves it where it is, until the next run writes
+        // today's file again or sweeps it.
         runCatching {
             folder.findFile(fileName)?.takeIf { it.isFile }?.delete()
             temp.renameTo(fileName)
