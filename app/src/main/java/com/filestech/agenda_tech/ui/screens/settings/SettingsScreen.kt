@@ -58,6 +58,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.filestech.agenda_tech.R
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
+import com.filestech.agenda_tech.domain.holiday.HolidayRegion
 import com.filestech.agenda_tech.domain.model.CalendarColor
 import com.filestech.agenda_tech.security.StrongBiometrics
 import com.filestech.agenda_tech.ui.lock.MIN_PIN_LENGTH
@@ -156,7 +157,10 @@ fun SettingsScreen(
                 checked = settings.showWeekNumbers,
                 onCheckedChange = viewModel::setShowWeekNumbers,
             )
-            HolidayCountryRow(settings.holidayCountry, viewModel::setHolidayCountry)
+            HolidayCountryRow(settings.holidayCountry, settings.holidayRegion, viewModel::setHolidayCountry)
+            settings.holidayCountry?.let { country ->
+                HolidayRegionRow(country, settings.holidayRegion, viewModel::setHolidayRegion)
+            }
             // Worked out from the holidays: with no country chosen there is nothing to show.
             if (settings.holidayCountry != null) {
                 ClickRow(
@@ -517,11 +521,10 @@ private fun ClickRow(title: String, onClick: () -> Unit, subtitle: String? = nul
 /**
  * Whose public holidays the calendar shows: none, or one country. The countries are named by the system
  * in the app's language and listed in that language's order, so each user finds theirs where they expect.
- * Switzerland's subtitle says what is shown: four holidays, every other one being cantonal — without it,
- * a year that sparse reads as a wrong calendar.
+ * The subtitle says whether a region's holidays are added to the national ones ([region]).
  */
 @Composable
-private fun HolidayCountryRow(current: HolidayCountry?, onSelect: (HolidayCountry?) -> Unit) {
+private fun HolidayCountryRow(current: HolidayCountry?, region: HolidayRegion?, onSelect: (HolidayCountry?) -> Unit) {
     val locale = rememberAppLocale()
     val none = stringResource(R.string.settings_holidays_none)
     val collator = remember(locale) { Collator.getInstance(locale) }
@@ -532,11 +535,41 @@ private fun HolidayCountryRow(current: HolidayCountry?, onSelect: (HolidayCountr
     }
     ChoiceRow(
         title = stringResource(R.string.settings_holidays),
-        subtitle = stringResource(
-            if (current == HolidayCountry.CH) R.string.settings_holidays_sub_ch else R.string.settings_holidays_sub,
-        ),
+        subtitle = stringResource(if (region != null) R.string.settings_holidays_sub_region else R.string.settings_holidays_sub),
         currentLabel = current?.displayName(locale) ?: none,
         options = listOf<Pair<HolidayCountry?, String>>(null to none) + countries,
+        onSelect = onSelect,
+    )
+}
+
+/**
+ * The region of [country] whose own holidays are added, for a country that has some; the whole country, its
+ * national holidays alone, by default. The regions keep their own names, untranslated, listed in the app's
+ * language's order. Switzerland's subtitle, with no canton chosen, says what is shown: four holidays, every
+ * other one being cantonal — without it, a year that sparse reads as a wrong calendar.
+ */
+@Composable
+private fun HolidayRegionRow(country: HolidayCountry, current: HolidayRegion?, onSelect: (HolidayRegion?) -> Unit) {
+    val locale = rememberAppLocale()
+    val regions = remember(country, locale) {
+        val collator = Collator.getInstance(locale)
+        HolidayRegion.of(country)
+            .map { it to it.officialName }
+            .sortedWith(compareBy(collator) { it.second })
+    }
+    if (regions.isEmpty()) return
+    val whole = stringResource(R.string.settings_holidays_region_none)
+    ChoiceRow(
+        title = stringResource(R.string.settings_holidays_region),
+        subtitle = stringResource(
+            when {
+                current != null -> R.string.settings_holidays_region_sub
+                country == HolidayCountry.CH -> R.string.settings_holidays_sub_ch
+                else -> R.string.settings_holidays_region_none_sub
+            },
+        ),
+        currentLabel = current?.officialName ?: whole,
+        options = listOf<Pair<HolidayRegion?, String>>(null to whole) + regions,
         onSelect = onSelect,
     )
 }

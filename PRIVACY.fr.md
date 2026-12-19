@@ -1,6 +1,6 @@
 # Politique de confidentialité — Agenda Tech
 
-_Dernière mise à jour : 26 octobre 2026_ · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Dernière mise à jour : 5 décembre 2026_ · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > **Version de référence.** En cas de divergence entre cette politique et l'une de ses traductions,
 > c'est cette version française qui fait foi.
@@ -30,8 +30,9 @@ Une seule exception, **temporaire et à votre demande** : quand vous partagez un
 `.ics`, ce fichier est écrit **en clair** dans l'espace privé de l'application, le temps que
 l'application que vous avez choisie le lise — voir « Partager un événement » plus bas.
 
-**Jours fériés** : si vous choisissez un pays dans les réglages, ses jours fériés sont **calculés sur
-le téléphone**. Rien n'est téléchargé, et le pays choisi reste un réglage local.
+**Jours fériés** : si vous choisissez un pays dans les réglages, et une région si vous le souhaitez,
+leurs jours fériés sont **calculés sur le téléphone**. Rien n'est téléchargé, et le pays et la
+région choisis restent des réglages locaux.
 
 Le développeur n'a **aucun accès** à ces données et n'en reçoit **aucune copie**.
 

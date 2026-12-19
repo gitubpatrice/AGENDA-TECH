@@ -34,8 +34,10 @@ The APK is **universal** (works on every device, no variant to pick) and **signe
 - **Undo a deletion**: "Undo" in the bar brings back the event, its reminders, or the date taken out
   of a series.
 - **Public holidays** of eleven countries (Austria, Belgium, Brazil, France, Germany, Italy,
-  Luxembourg, Spain, Switzerland, the United Kingdom, the United States), national ones, worked out on
-  the phone, off by default — checked day by day from 1990 (1991 for Germany, 2008 for Spain) to 2060
+  Luxembourg, Spain, Switzerland, the United Kingdom, the United States), worked out on the phone, off
+  by default — and, if you choose one, a **region**'s own: a German Land, a Swiss canton, Alsace-Moselle
+  or an overseas department of France, England and Wales, Scotland or Northern Ireland (only those kept
+  across the whole region). Checked day by day from 1990 (1991 for Germany, 2008 for Spain) to 2060
   against an independent reference. With them, the **bridge days**: the one or two working days to
   take off to join a holiday to a weekend, this year and the next.
 - **Recurrence** (RFC 5545): daily / weekly (chosen days) / monthly — on a day number, by position

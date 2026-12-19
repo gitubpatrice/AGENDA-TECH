@@ -256,7 +256,12 @@
     <string name="settings_holidays">Jours fériés</string>
     <string name="settings_holidays_none">Aucun</string>
     <string name="settings_holidays_sub">Fériés nationaux, calculés sur le téléphone.</string>
-    <string name="settings_holidays_sub_ch">Les quatre fériés communs à tous les cantons, calculés sur le téléphone ; les autres fériés de votre canton ne sont pas affichés.</string>
+    <string name="settings_holidays_sub_ch">Seulement les quatre fériés communs à tous les cantons : choisissez votre canton pour ajouter les siens.</string>
+    <string name="settings_holidays_sub_region">Fériés nationaux et régionaux, calculés sur le téléphone.</string>
+    <string name="settings_holidays_region">Région</string>
+    <string name="settings_holidays_region_none">Tout le pays</string>
+    <string name="settings_holidays_region_none_sub">Choisissez la vôtre pour ajouter ses propres fériés.</string>
+    <string name="settings_holidays_region_sub">Les fériés valables dans toute la région ; ceux d\'une seule commune ne sont pas affichés.</string>
     <string name="settings_bridges">Ponts</string>
     <string name="settings_bridges_sub">Les jours à poser pour faire d\'un férié un long week-end.</string>
     <string name="holiday_observed">%1$s (jour de report)</string>
@@ -307,6 +312,23 @@
     <string name="holiday_all_souls">Jour des morts</string>
     <string name="holiday_republic_proclamation">Proclamation de la République</string>
     <string name="holiday_black_consciousness_day">Jour de la conscience noire</string>
+    <string name="holiday_womens_day">Journée internationale des droits des femmes</string>
+    <string name="holiday_world_childrens_day">Journée mondiale de l\'enfance</string>
+    <string name="holiday_east_german_uprising">Anniversaire du soulèvement de 1953</string>
+    <string name="holiday_st_berchtold">Saint-Berchtold</string>
+    <string name="holiday_st_joseph">Saint-Joseph</string>
+    <string name="holiday_nafels_pilgrimage">Pèlerinage de Näfels</string>
+    <string name="holiday_geneva_fast">Jeûne genevois</string>
+    <string name="holiday_restoration_of_the_republic">Restauration de la République</string>
+    <string name="holiday_st_nicholas_of_flue">Saint-Nicolas de Flue</string>
+    <string name="holiday_federal_fast_monday">Lundi du Jeûne fédéral</string>
+    <string name="holiday_sts_peter_and_paul">Saints Pierre et Paul</string>
+    <string name="holiday_abolition_of_slavery">Abolition de l\'esclavage</string>
+    <string name="holiday_summer_bank_holiday">Jour férié d\'été</string>
+    <string name="holiday_january_second">2 janvier</string>
+    <string name="holiday_st_andrew">Saint-André</string>
+    <string name="holiday_st_patrick">Saint-Patrick</string>
+    <string name="holiday_battle_of_the_boyne">Bataille de la Boyne</string>
     <string name="bridges_title">Ponts</string>
     <string name="bridges_take">À poser : %1$s</string>
     <plurals name="bridges_rest">
@@ -315,7 +337,7 @@
         <item quantity="other">%1$d jours de repos d\'affilée : %2$s – %3$s</item>
     </plurals>
     <string name="bridges_none">Plus aucun pont à venir en %1$d.</string>
-    <string name="bridges_note">Calculés d\'après les fériés nationaux du pays choisi, samedi et dimanche chômés. Ni les fériés régionaux ni vos propres jours travaillés ne sont pris en compte : vérifiez avant de poser un congé.</string>
+    <string name="bridges_note">Calculés d\'après les fériés du pays choisi, et de sa région si vous en choisissez une, samedi et dimanche chômés. Ni les fériés d\'une seule commune ni vos propres jours travaillés ne sont pris en compte : vérifiez avant de poser un congé.</string>
     <string name="bridges_no_country">Choisissez un pays sous « Jours fériés », dans les réglages, pour voir ses ponts.</string>
     <string name="settings_language">Langue de l\'application</string>
     <string name="settings_language_sub">Ouvre l\'écran Android de langue de cette application. Agenda Tech suit la langue de votre téléphone tant que vous n\'en choisissez pas une.</string>

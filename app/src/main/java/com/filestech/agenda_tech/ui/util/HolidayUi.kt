@@ -28,6 +28,7 @@ import com.filestech.agenda_tech.R
 import com.filestech.agenda_tech.domain.holiday.Holiday
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
 import com.filestech.agenda_tech.domain.holiday.HolidayName
+import com.filestech.agenda_tech.domain.holiday.HolidayRegion
 import com.filestech.agenda_tech.ui.theme.HolidayRedLight
 import com.filestech.agenda_tech.ui.theme.OnHolidayRedLight
 import java.util.Locale
@@ -65,6 +66,10 @@ val HolidayDayShape = RoundedCornerShape(4.dp)
 /** The country's name in [locale], from the system: its enum name is the ISO 3166 code. */
 fun HolidayCountry.displayName(locale: Locale): String =
     Locale.Builder().setRegion(name).build().getDisplayCountry(locale)
+
+/** Whose holidays they are: the country in [locale], and the region chosen in it under its own name. */
+fun holidayPlaceName(country: HolidayCountry, region: HolidayRegion?, locale: Locale): String =
+    listOfNotNull(country.displayName(locale), region?.officialName).joinToString(" — ")
 
 /** The holiday's name in the app's language; a day standing in for one says so. */
 fun holidayName(resources: Resources, holiday: Holiday): String {
@@ -172,4 +177,21 @@ private val HolidayName.label: Int
         HolidayName.ALL_SOULS -> R.string.holiday_all_souls
         HolidayName.REPUBLIC_PROCLAMATION -> R.string.holiday_republic_proclamation
         HolidayName.BLACK_CONSCIOUSNESS_DAY -> R.string.holiday_black_consciousness_day
+        HolidayName.WOMENS_DAY -> R.string.holiday_womens_day
+        HolidayName.WORLD_CHILDRENS_DAY -> R.string.holiday_world_childrens_day
+        HolidayName.EAST_GERMAN_UPRISING -> R.string.holiday_east_german_uprising
+        HolidayName.ST_BERCHTOLD -> R.string.holiday_st_berchtold
+        HolidayName.ST_JOSEPH -> R.string.holiday_st_joseph
+        HolidayName.NAFELS_PILGRIMAGE -> R.string.holiday_nafels_pilgrimage
+        HolidayName.GENEVA_FAST -> R.string.holiday_geneva_fast
+        HolidayName.RESTORATION_OF_THE_REPUBLIC -> R.string.holiday_restoration_of_the_republic
+        HolidayName.ST_NICHOLAS_OF_FLUE -> R.string.holiday_st_nicholas_of_flue
+        HolidayName.FEDERAL_FAST_MONDAY -> R.string.holiday_federal_fast_monday
+        HolidayName.STS_PETER_AND_PAUL -> R.string.holiday_sts_peter_and_paul
+        HolidayName.ABOLITION_OF_SLAVERY -> R.string.holiday_abolition_of_slavery
+        HolidayName.SUMMER_BANK_HOLIDAY -> R.string.holiday_summer_bank_holiday
+        HolidayName.JANUARY_SECOND -> R.string.holiday_january_second
+        HolidayName.ST_ANDREW -> R.string.holiday_st_andrew
+        HolidayName.ST_PATRICK -> R.string.holiday_st_patrick
+        HolidayName.BATTLE_OF_THE_BOYNE -> R.string.holiday_battle_of_the_boyne
     }

@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
+import com.filestech.agenda_tech.domain.holiday.HolidayRegion
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -16,7 +17,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
-/** The holiday country through a real DataStore file — see SettingsRepositoryImplMonthDisplayTest for why. */
+/** The holiday country and region through a real DataStore file — see SettingsRepositoryImplMonthDisplayTest for why. */
 class SettingsRepositoryImplHolidayCountryTest {
 
     @TempDir
@@ -61,5 +62,41 @@ class SettingsRepositoryImplHolidayCountryTest {
         store.edit { it[stringPreferencesKey("holiday_country")] = "XX" }
 
         assertThat(repository().current().holidayCountry).isNull()
+    }
+
+    @Test
+    fun `a region reads back, stored by its name, and choosing the whole country clears it`() = runBlocking {
+        val repository = repository()
+
+        repository.update { it.copy(holidayCountry = HolidayCountry.CH, holidayRegion = HolidayRegion.CH_GE) }
+        assertThat(repository.current().holidayRegion).isEqualTo(HolidayRegion.CH_GE)
+        assertThat(store.data.first()[stringPreferencesKey("holiday_region")]).isEqualTo("CH_GE")
+
+        repository.update { it.copy(holidayRegion = null) }
+        assertThat(repository.current().holidayRegion).isNull()
+        assertThat(store.data.first()[stringPreferencesKey("holiday_region")]).isNull()
+    }
+
+    @Test
+    fun `a region of another country is neither written nor read`() = runBlocking {
+        val repository = repository()
+
+        repository.update { it.copy(holidayCountry = HolidayCountry.DE, holidayRegion = HolidayRegion.CH_GE) }
+        assertThat(store.data.first()[stringPreferencesKey("holiday_region")]).isNull()
+
+        // Written by hand, as a version of the app gone wrong could have: still read as none.
+        store.edit { it[stringPreferencesKey("holiday_region")] = "CH_GE" }
+        assertThat(repository.current().holidayRegion).isNull()
+        assertThat(repository.current().holidayCountry).isEqualTo(HolidayCountry.DE)
+    }
+
+    @Test
+    fun `a region no longer known reads as none`() = runBlocking {
+        store.edit {
+            it[stringPreferencesKey("holiday_country")] = "DE"
+            it[stringPreferencesKey("holiday_region")] = "DE_XX"
+        }
+
+        assertThat(repository().current().holidayRegion).isNull()
     }
 }
