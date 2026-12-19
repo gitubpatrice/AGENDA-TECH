@@ -19,7 +19,12 @@ interface AutoBackupTarget {
      */
     suspend fun folderName(): String?
 
-    /** Writes one backup file. Returns false rather than throwing: this runs unattended. */
+    /**
+     * Writes one backup file. Returns false rather than throwing: this runs unattended.
+     *
+     * True means the folder was **read back** and holds these bytes, not that they were sent: rotation
+     * deletes an older backup on the strength of this answer.
+     */
     suspend fun write(fileName: String, bytes: ByteArray): Boolean
 
     /**

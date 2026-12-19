@@ -425,6 +425,13 @@ La contrepartie est explicite, et c'est l'utilisateur qui la choisit en activant
   enregistré et affiché ; seule une exécution qui a réellement produit un fichier déplace la date de
   « dernière sauvegarde », donc l'alerte « votre agenda a changé depuis votre dernière sauvegarde »
   reste armée tant que rien n'a été écrit.
+- **« A produit un fichier » se vérifie par relecture, cela ne se suppose pas.** Le nouveau fichier est
+  comparé octet par octet à ce qui a été écrit, avant de toucher au précédent et avant que la rotation
+  ne supprime quoi que ce soit ; l'export fait à la main est vérifié de la même façon. De la 1.1.0 à la
+  1.5.1, un flux refermé sans erreur valait succès. C'est vrai d'un dossier du téléphone, pas d'un
+  dossier qui vit sur un serveur (WebDAV par DAVx5, par exemple) : l'envoi s'y termine plus tard, et un
+  envoi lent ou refusé laissait un fichier vide annoncé comme une sauvegarde, à la place d'une bonne. Ce
+  que le téléphone ne peut pas vérifier, c'est que le serveur garde ensuite le fichier.
 
 ## Versions prises en charge
 
