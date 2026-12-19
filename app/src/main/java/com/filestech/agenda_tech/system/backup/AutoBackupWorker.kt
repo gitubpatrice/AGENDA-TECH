@@ -27,7 +27,7 @@ import java.time.ZoneId
  * **Returns success even when the backup failed**, except for the one failure that may pass by itself.
  * [RunAutoBackupUseCase] records every failure for the Backup screen to show, and a Worker that
  * returned `retry` on a folder the user revoked would wake the device again and again for something
- * only the user can fix: there, the weekly schedule is the retry. A file that could not be written is
+ * only the user can fix: there, the next scheduled run is the retry. A file that could not be written is
  * different — the folder may be on a server, and the phone simply offline at that minute — so that one
  * is tried again over about a day ([resultOf]). A Worker the system stops is the one case that does not
  * return: its cancellation goes back up to WorkManager.
@@ -78,7 +78,7 @@ class AutoBackupWorker(
         const val UNIQUE_NAME = "agenda-tech-auto-backup"
 
         /**
-         * How many times a failed write is tried again before waiting for the next week.
+         * How many times a failed write is tried again before waiting for the next scheduled run.
          *
          * WorkManager's default spacing doubles from 30 seconds up to 5 hours, so thirteen attempts
          * cover about 23 hours: a night in flight mode, a server down for the evening.

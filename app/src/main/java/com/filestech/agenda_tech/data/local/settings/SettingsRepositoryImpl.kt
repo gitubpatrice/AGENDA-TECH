@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.filestech.agenda_tech.domain.backup.AutoBackupFrequency
 import com.filestech.agenda_tech.domain.backup.AutoBackupOutcome
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
 import com.filestech.agenda_tech.domain.holiday.HolidayRegion
@@ -58,6 +59,9 @@ class SettingsRepositoryImpl @Inject constructor(
         lastBackupAtUtcMillis = this[Keys.LAST_BACKUP_AT] ?: 0L,
         backupPromptSnoozedUntilUtcMillis = this[Keys.BACKUP_PROMPT_SNOOZED_UNTIL] ?: 0L,
         autoBackupEnabled = this[Keys.AUTO_BACKUP_ENABLED] ?: false,
+        autoBackupFrequency = AutoBackupFrequency.fromRaw(
+            this[Keys.AUTO_BACKUP_FREQUENCY] ?: AutoBackupFrequency.WEEKLY.rawValue,
+        ),
         autoBackupFolderUri = this[Keys.AUTO_BACKUP_FOLDER],
         autoBackupLastRunAtUtcMillis = this[Keys.AUTO_BACKUP_LAST_RUN] ?: 0L,
         autoBackupLastOutcome = AutoBackupOutcome.fromRaw(
@@ -99,6 +103,7 @@ class SettingsRepositoryImpl @Inject constructor(
         this[Keys.LAST_BACKUP_AT] = settings.lastBackupAtUtcMillis
         this[Keys.BACKUP_PROMPT_SNOOZED_UNTIL] = settings.backupPromptSnoozedUntilUtcMillis
         this[Keys.AUTO_BACKUP_ENABLED] = settings.autoBackupEnabled
+        this[Keys.AUTO_BACKUP_FREQUENCY] = settings.autoBackupFrequency.rawValue
         // Absent key = no folder chosen, so clear it rather than storing an empty string that
         // would later read back as a URI the SAF cannot resolve.
         settings.autoBackupFolderUri
@@ -132,6 +137,7 @@ class SettingsRepositoryImpl @Inject constructor(
         val LAST_BACKUP_AT = longPreferencesKey("last_backup_at")
         val BACKUP_PROMPT_SNOOZED_UNTIL = longPreferencesKey("backup_prompt_snoozed_until")
         val AUTO_BACKUP_ENABLED = booleanPreferencesKey("auto_backup_enabled")
+        val AUTO_BACKUP_FREQUENCY = intPreferencesKey("auto_backup_frequency")
         val AUTO_BACKUP_FOLDER = stringPreferencesKey("auto_backup_folder")
         val AUTO_BACKUP_LAST_RUN = longPreferencesKey("auto_backup_last_run")
         val AUTO_BACKUP_LAST_OUTCOME = intPreferencesKey("auto_backup_last_outcome")

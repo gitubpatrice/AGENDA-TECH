@@ -56,9 +56,10 @@ L'APK est **universel** (fonctionne sur tous les appareils, pas de variante à c
 - **Sauvegarde chiffrée `.atbak`** : export/restauration de **tout** l'agenda (calendriers,
   événements, récurrences, lieux, rappels) dans un fichier protégé par mot de passe
   (PBKDF2 600 000 itérations + AES-256-GCM) — à ranger où vous voulez, y compris un cloud.
-- **Sauvegarde automatique** (facultative) : le même `.atbak` chiffré, écrit tout seul une fois par
-  semaine dans un dossier que vous choisissez, les quatre plus récents conservés. C'est le seul
-  endroit où l'app conserve un mot de passe — enveloppé par l'AndroidKeyStore, effacé si vous
+- **Sauvegarde automatique** (facultative) : le même `.atbak` chiffré, écrit tout seul tous les jours
+  ou toutes les semaines dans un dossier que vous choisissez, les quatre dernières semaines
+  conservées (un dossier par téléphone : les fichiers portent la date, pas le téléphone). C'est le
+  seul endroit où l'app conserve un mot de passe — enveloppé par l'AndroidKeyStore, effacé si vous
   désactivez l'option ; l'arbitrage est expliqué dans [SECURITY.fr.md](SECURITY.fr.md).
 - **Import / export `.ics`** (RFC 5545) via le sélecteur de fichiers système — format d'échange,
   qui ne remplace pas la sauvegarde (il perd rappels, couleurs et structure des calendriers).

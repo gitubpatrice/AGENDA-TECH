@@ -581,7 +581,7 @@
     </plurals>
     <!-- Automatic backup -->
     <string name="backup_auto_title">Copia de seguridad automática</string>
-    <string name="backup_auto_sub">Escribe un archivo .atbak cifrado en la carpeta que usted elija, una vez por semana. Se conservan los cuatro más recientes; los más antiguos se eliminan.</string>
+    <string name="backup_auto_sub">Escribe un archivo .atbak cifrado en la carpeta que usted elija, cada día o cada semana. Se conservan las copias de las últimas cuatro semanas, y al menos las cuatro más recientes; las más antiguas se eliminan.</string>
     <string name="backup_auto_password_title">Contraseña de las copias automáticas</string>
     <string name="backup_auto_password_note">Anótela en un lugar seguro. Se guarda en este teléfono, protegida por su hardware seguro, pero una copia que no se puede abrir no es una copia.</string>
     <string name="backup_auto_folder">Carpeta: %1$s</string>

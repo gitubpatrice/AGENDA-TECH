@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.time.LocalDate
 
 /**
  * The automatic backup written into a folder that lives on a server.
@@ -105,6 +106,25 @@ class SafAutoBackupTargetTest {
 
         assertThat(folder.contentOf("tmp-$today")).isEqualTo(new)
     }
+
+    @Test
+    fun `rotation deletes the outdated backups and what a killed run left, nothing else`() = runTest(dispatcher) {
+        val kept = listOf(
+            today,
+            "agenda-tech-auto-2026-12-12.atbak",
+            "agenda-tech-auto-2026-12-05.atbak",
+            "agenda-tech-auto-2026-11-28.atbak",
+            "agenda-tech-auto-2026-11-22.atbak",
+            "agenda-tech-2020-01-01.atbak",
+            "holidays.jpg",
+        )
+        val outdated = listOf("agenda-tech-auto-2026-11-21.atbak", "tmp-agenda-tech-auto-2026-12-12.atbak")
+        (kept + outdated).forEach { folder.put(it, old) }
+
+        assertThat(target.prune(LocalDate.of(2026, 12, 19))).isEqualTo(2)
+
+        assertThat(folder.names()).containsExactlyElementsIn(kept)
+    }
 }
 
 /** A folder whose files fill up some time after the stream that wrote them was closed. */
@@ -124,6 +144,7 @@ private class CloudFolder(private val resolver: ContentResolver) {
     val document: DocumentFile = mockk {
         every { isDirectory } returns true
         every { canWrite() } returns true
+        every { listFiles() } answers { entries.map(::documentOf).toTypedArray() }
         every { findFile(any()) } answers { entries.firstOrNull { it.name == firstArg<String>() }?.let(::documentOf) }
         every { createFile(any(), any()) } answers {
             documentOf(Entry(secondArg(), ByteArray(0)).also { entries += it })
@@ -158,6 +179,7 @@ private class CloudFolder(private val resolver: ContentResolver) {
         return mockk {
             every { uri } returns address
             every { isFile } returns true
+            every { name } answers { entry.name }
             every { delete() } answers { entries.remove(entry) }
             every { renameTo(any()) } answers {
                 if (renameThrows) throw IOException("the server went away")

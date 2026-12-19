@@ -579,7 +579,7 @@
     </plurals>
     <!-- Automatic backup -->
     <string name="backup_auto_title">Automatische back-up</string>
-    <string name="backup_auto_sub">Schrijft eens per week een versleuteld .atbak-bestand naar een map naar keuze. De vier meest recente worden bewaard; oudere worden verwijderd.</string>
+    <string name="backup_auto_sub">Schrijft elke dag of elke week een versleuteld .atbak-bestand naar een map naar keuze. De back-ups van de laatste vier weken worden bewaard, en minstens de vier meest recente; oudere worden verwijderd.</string>
     <string name="backup_auto_password_title">Wachtwoord voor automatische back-ups</string>
     <string name="backup_auto_password_note">Schrijf het ergens veilig op. Het wordt op deze telefoon bewaard, beschermd door de beveiligde hardware, maar een back-up die je niet kunt openen, is geen back-up.</string>
     <!-- %1$s is the folder name returned by the system picker. -->

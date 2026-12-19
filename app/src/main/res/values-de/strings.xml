@@ -564,7 +564,7 @@
     </plurals>
     <!-- Automatic backup -->
     <string name="backup_auto_title">Automatische Sicherung</string>
-    <string name="backup_auto_sub">Schreibt einmal pro Woche eine verschlüsselte .atbak-Datei in einen Ordner Ihrer Wahl. Die vier neuesten werden behalten, ältere gelöscht.</string>
+    <string name="backup_auto_sub">Schreibt täglich oder wöchentlich eine verschlüsselte .atbak-Datei in einen Ordner Ihrer Wahl. Die Sicherungen der letzten vier Wochen werden behalten, mindestens die vier neuesten; ältere werden gelöscht.</string>
     <string name="backup_auto_password_title">Passwort für automatische Sicherungen</string>
     <string name="backup_auto_password_note">Notieren Sie es an einem sicheren Ort. Es wird auf diesem Telefon gespeichert, geschützt durch dessen sichere Hardware — aber eine Sicherung, die Sie nicht öffnen können, ist keine Sicherung.</string>
     <string name="backup_auto_folder">Ordner: %1$s</string>

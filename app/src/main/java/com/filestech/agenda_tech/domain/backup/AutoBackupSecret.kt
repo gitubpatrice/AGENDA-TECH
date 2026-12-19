@@ -4,7 +4,7 @@ package com.filestech.agenda_tech.domain.backup
  * The password automatic backups are sealed with.
  *
  * A `.atbak` is encrypted by a password the user chooses, and a backup that runs by itself cannot ask
- * for it every week. So it is stored — wrapped by an AndroidKeyStore key, hardware-backed where a TEE
+ * for it at every run. So it is stored — wrapped by an AndroidKeyStore key, hardware-backed where a TEE
  * exists — and that is a deliberate trade the user makes when they turn the feature on:
  *
  *  - **What it costs.** The password now exists on the device, where before it existed only in the

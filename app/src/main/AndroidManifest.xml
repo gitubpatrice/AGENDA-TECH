@@ -32,7 +32,7 @@
       2026-09-11 : la version corrigée disait encore « aucune référence à WorkManager/Constraints/
       NetworkType dans app/src/main ». C'est faux depuis la sauvegarde automatique (2026-08-31) :
       system/backup/AutoBackupScheduler.kt importe WorkManager et PeriodicWorkRequestBuilder, et
-      enfile AutoBackupWorker toutes les semaines. Le défaut est le même que celui du 08-26 — une
+      enfile AutoBackupWorker, périodique. Le défaut est le même que celui du 08-26 — une
       preuve qui se périme pendant que la conclusion reste vraie — et c'est le motif que le
       CLAUDE.md demande de surveiller sur les quatre surfaces (SECURITY, les deux PRIVACY, ici).
 
@@ -60,7 +60,7 @@
 
       La condition n'est pas remplie, et elle l'est deux fois moins depuis le 2026-08-31 : Glance
       ENFILE un Worker (SessionWorker), et l'application en enfile désormais un ELLE-MÊME
-      (AutoBackupWorker, hebdomadaire, cf. le bloc ACCESS_NETWORK_STATE ci-dessus). Retirer ces
+      (AutoBackupWorker, périodique, cf. le bloc ACCESS_NETWORK_STATE ci-dessus). Retirer ces
       permissions n'était déjà pas envisageable ; ça l'est encore moins maintenant qu'un travail de
       fond nous appartient. Or WorkManager prend un WakeLock partiel pour exécuter
       n'importe quel worker — androidx.work.impl.utils.WakeLocks.newWakeLock survit à R8 dans

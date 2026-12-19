@@ -63,7 +63,7 @@ bei jeder Build der kontinuierlichen Integration ausgeführt).
 |---|---|---|---|
 | `USE_BIOMETRIC` | `androidx.biometric` | Die App per Fingerabdruck oder Gesicht entsperren, wenn Sie die App-Sperre aktivieren. | Nein |
 | `USE_FINGERPRINT` | `androidx.biometric` | Dasselbe unter Android 9 und älter, wo es die moderne Biometrie-API nicht gibt. | Nein |
-| `WAKE_LOCK` | `androidx.work`, über Glance (die Widgets) | Wird kurz gehalten, während eine Hintergrundaufgabe läuft. Es gibt zwei: das Neuzeichnen eines Widgets, das Glance als WorkManager-Aufgabe ausführt, und — wenn Sie sie einschalten — die wöchentliche automatische Sicherung, die die App selbst einplant. WorkManager nimmt für jede Aufgabe einen partiellen Wake Lock. | Nein |
+| `WAKE_LOCK` | `androidx.work`, über Glance (die Widgets) | Wird kurz gehalten, während eine Hintergrundaufgabe läuft. Es gibt zwei: das Neuzeichnen eines Widgets, das Glance als WorkManager-Aufgabe ausführt, und — wenn Sie sie einschalten — die automatische Sicherung, die die App selbst einplant. WorkManager nimmt für jede Aufgabe einen partiellen Wake Lock. | Nein |
 | `FOREGROUND_SERVICE` | `androidx.work`, über Glance (die Widgets) | **Nichts.** Von `androidx.work` deklariert, das sie nur für eine beschleunigte Aufgabe bräuchte — weder das Neuzeichnen der Widgets noch die automatische Sicherung ist eine. | Nein |
 | `com.filestech.agenda_tech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `androidx.core` | Eine **selbst erteilte** Berechtigung auf Signaturebene: Nur eine mit unserem Schlüssel signierte App kann sie besitzen. Sie hindert andere Apps daran, unsere internen Empfänger zu erreichen. | Nein |
 
@@ -107,8 +107,8 @@ von einer App zur anderen:
   vergessen, ist die Datei für immer unlesbar, **auch für uns**. Was mit der Datei geschieht,
   nachdem sie die App verlassen hat, liegt ganz bei Ihnen.
 - **Automatische Sicherung** (optional, standardmäßig aus): Sobald Sie sie einschalten, schreibt die
-  App einmal pro Woche dieselbe verschlüsselte `.atbak`-Datei in einen von Ihnen gewählten Ordner
-  und behält die vier neuesten. Auch sie sendet nichts irgendwohin — sie schreibt in diesen Ordner
+  App täglich oder wöchentlich dieselbe verschlüsselte `.atbak`-Datei in einen von Ihnen gewählten
+  Ordner und behält die der letzten vier Wochen. Auch sie sendet nichts irgendwohin — sie schreibt in diesen Ordner
   und hat keinen Netzwerkzugriff. Weil sie ohne Sie läuft, ist sie die einzige Stelle, an der **Ihr
   Passwort auf dem Telefon aufbewahrt wird**: verschlüsselt mit einem Schlüssel in der sicheren
   Hardware des Geräts, der sie nie verlässt. Das Ausschalten der Option löscht das Passwort und

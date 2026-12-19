@@ -61,7 +61,7 @@ fallire ogni build il cui manifest unito si discosta da questo elenco
 |---|---|---|---|
 | `USE_BIOMETRIC` | `androidx.biometric` | Sbloccare l'app con l'impronta o il volto, se attiva il blocco dell'app. | No |
 | `USE_FINGERPRINT` | `androidx.biometric` | Lo stesso, su Android 9 e precedenti, dove l'API biometrica moderna non esiste. | No |
-| `WAKE_LOCK` | `androidx.work`, portata da Glance (i widget) | Mantenuta per un istante mentre gira un'attività in background. Sono due: il ridisegno di un widget, che Glance esegue come attività WorkManager, e — se la attiva — il backup automatico settimanale, che l'app programma da sé. WorkManager prende un wake lock parziale per eseguire qualsiasi attività. | No |
+| `WAKE_LOCK` | `androidx.work`, portata da Glance (i widget) | Mantenuta per un istante mentre gira un'attività in background. Sono due: il ridisegno di un widget, che Glance esegue come attività WorkManager, e — se la attiva — il backup automatico, che l'app programma da sé. WorkManager prende un wake lock parziale per eseguire qualsiasi attività. | No |
 | `FOREGROUND_SERVICE` | `androidx.work`, portata da Glance (i widget) | **Nulla.** Dichiarata da `androidx.work`, che ne avrebbe bisogno solo per un'attività accelerata — né il ridisegno dei widget né il backup automatico lo sono. | No |
 | `com.filestech.agenda_tech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `androidx.core` | Un'autorizzazione **auto-concessa**, a livello di firma: solo un'app firmata con la nostra chiave può detenerla. Impedisce alle altre app di raggiungere i nostri ricevitori interni. | No |
 
@@ -104,8 +104,8 @@ dispositivo, da un'app all'altra:
   file resta illeggibile per sempre, **anche per noi**. Ciò che accade al file una volta uscito
   dall'app dipende interamente da lei.
 - **Backup automatico** (facoltativo, disattivato per impostazione predefinita): una volta attivato,
-  l'app scrive lo stesso `.atbak` cifrato una volta alla settimana in una cartella scelta da lei,
-  conservando i quattro più recenti. Anche così non invia nulla da nessuna parte — scrive in quella
+  l'app scrive lo stesso `.atbak` cifrato, ogni giorno o ogni settimana, in una cartella scelta da
+  lei, conservando quelli delle ultime quattro settimane. Anche così non invia nulla da nessuna parte — scrive in quella
   cartella e non ha accesso alla rete. Poiché funziona senza di lei, è l'unico caso in cui **la sua
   password è conservata sul telefono**: cifrata da una chiave custodita nell'hardware sicuro del
   dispositivo, che non ne esce mai. Disattivare l'opzione cancella la password e quella chiave. Il

@@ -20,6 +20,7 @@ import com.filestech.agenda_tech.domain.repository.SettingsRepository
 import com.filestech.agenda_tech.domain.settings.AppSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import java.time.LocalDate
 
 /**
  * In-memory doubles shared by the import use-case tests. They mimic the real persistence semantics
@@ -360,7 +361,7 @@ internal class FakeAutoBackupTarget(
     var throwOnWrite: Boolean = false,
 ) : AutoBackupTarget {
     val written = mutableListOf<String>()
-    var prunedKeeping: Int? = null
+    var prunedOn: LocalDate? = null
 
     /**
      * Le contenu réellement écrit (audit AG-16).
@@ -384,8 +385,8 @@ internal class FakeAutoBackupTarget(
         return writeSucceeds
     }
 
-    override suspend fun prune(keep: Int): Int {
-        prunedKeeping = keep
+    override suspend fun prune(today: LocalDate): Int {
+        prunedOn = today
         return 0
     }
 }

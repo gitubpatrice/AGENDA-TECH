@@ -33,6 +33,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -63,6 +66,7 @@ import androidx.compose.material3.HorizontalDivider
 import com.filestech.agenda_tech.R
 import com.filestech.agenda_tech.core.crypto.BackupEnvelope
 import com.filestech.agenda_tech.domain.usecase.ExportBackupUseCase
+import com.filestech.agenda_tech.domain.backup.AutoBackupFrequency
 import com.filestech.agenda_tech.domain.backup.AutoBackupOutcome
 import com.filestech.agenda_tech.ui.theme.BrandDanger
 import com.filestech.agenda_tech.ui.util.LocalDeviceZone
@@ -169,6 +173,7 @@ fun BackupScreen(
                     state = state,
                     locale = appLocale,
                     onToggle = viewModel::onAutoBackupToggle,
+                    onPickFrequency = viewModel::onAutoBackupFrequencyPicked,
                     onChangeFolder = { pickFolder.launch(null) },
                     onRunNow = viewModel::runAutoBackupNow,
                 )
@@ -239,8 +244,8 @@ private fun backupMessages(message: BackupMessage?): String? = when (message) {
 
 
 /**
- * The automatic-backup block: the switch, which folder was chosen, and what the last run actually
- * did.
+ * The automatic-backup block: the switch, how often, which folder was chosen, and what the last run
+ * actually did.
  *
  * The status line is the point of the whole section. An automatic backup nobody watches is only
  * worth having if its failures are visible, so this states the outcome plainly — including "nothing
@@ -251,6 +256,7 @@ private fun AutoBackupSection(
     state: BackupUiState,
     locale: Locale,
     onToggle: (Boolean) -> Unit,
+    onPickFrequency: (AutoBackupFrequency) -> Unit,
     onChangeFolder: () -> Unit,
     onRunNow: () -> Unit,
 ) {
@@ -275,6 +281,13 @@ private fun AutoBackupSection(
         }
 
         if (state.autoBackupEnabled) {
+            Spacer(Modifier.height(8.dp))
+            AutoBackupFrequencyChoice(
+                picked = state.autoBackupFrequency,
+                enabled = state.busy == null,
+                onPick = onPickFrequency,
+            )
+
             Spacer(Modifier.height(8.dp))
             Text(
                 text = when {
@@ -306,6 +319,34 @@ private fun AutoBackupSection(
                 TextButton(onClick = onChangeFolder, enabled = state.busy == null) {
                     Text(stringResource(R.string.backup_auto_change_folder))
                 }
+            }
+        }
+    }
+}
+
+/** Every day or every week, in the words an event's recurrence already uses. */
+@Composable
+private fun AutoBackupFrequencyChoice(
+    picked: AutoBackupFrequency,
+    enabled: Boolean,
+    onPick: (AutoBackupFrequency) -> Unit,
+) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        AutoBackupFrequency.entries.forEachIndexed { index, frequency ->
+            SegmentedButton(
+                selected = frequency == picked,
+                onClick = { onPick(frequency) },
+                enabled = enabled,
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = AutoBackupFrequency.entries.size),
+            ) {
+                Text(
+                    stringResource(
+                        when (frequency) {
+                            AutoBackupFrequency.DAILY -> R.string.recurrence_daily
+                            AutoBackupFrequency.WEEKLY -> R.string.recurrence_weekly
+                        },
+                    ),
+                )
             }
         }
     }

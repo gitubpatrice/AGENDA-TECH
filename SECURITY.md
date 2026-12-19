@@ -331,8 +331,8 @@ the user knows — hence a password, not the KeyStore key.
 - **KDF**: PBKDF2-HMAC-SHA256, **600,000 iterations** (the OWASP floor), random 16-byte salt, 256-bit
   key. Password **12 characters minimum**. For a **manual** export it is stored nowhere: a forgotten
   password makes the file permanently unreadable — the price of offline encryption. The **automatic
-  backup** is the only exception, documented below: it cannot ask for the password every week, so it
-  keeps it.
+  backup** is the only exception, documented below: it cannot ask for the password at every run, so
+  it keeps it.
 - **Encryption**: AES-256-GCM through `AeadCipher` (the same primitive as the database key).
 - **Authenticated header (AAD)**: the header is not secret but it is **authenticated**. Rewriting the
   salt, or lowering `iterations` to a cheap value to make an offline attack trivial, breaks the GCM tag
@@ -356,7 +356,7 @@ the user knows — hence a password, not the KeyStore key.
 - A wrong password and a corrupted file are **indistinguishable** (both = invalid GCM tag): the UI
   says "wrong password **or** damaged file", without confirming which.
 
-### Automatic backup (weekly) — the password is kept
+### Automatic backup — the password is kept
 
 This is the **only** place in the app where a user secret is stored reversibly. The trade-off is
 explicit, and the user chooses it by turning the option on.

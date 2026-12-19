@@ -57,7 +57,7 @@ class MainApplication : Application() {
                 .onFailure { Timber.w(it, "ensureDefaultCalendar failed") }
         }
 
-        // Re-arm the weekly backup if it should be running.
+        // Re-arm the automatic backup if it should be running.
         //
         // WorkManager already survives a reboot on its own, so this is not about that. It is about the
         // cases where its own database does NOT survive and the setting does: a reinstall over the top,
@@ -69,8 +69,9 @@ class MainApplication : Application() {
         appScope.launch {
             runCatching {
                 withContext(Dispatchers.IO) {
-                    if (settingsRepository.get().current().autoBackupEnabled) {
-                        autoBackupScheduler.get().enable()
+                    val settings = settingsRepository.get().current()
+                    if (settings.autoBackupEnabled) {
+                        autoBackupScheduler.get().enable(settings.autoBackupFrequency)
                     }
                 }
             }.onFailure { Timber.w(it, "auto-backup re-arm failed") }
