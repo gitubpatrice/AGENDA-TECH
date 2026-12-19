@@ -59,6 +59,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   opened the editor twice.
 - **A phone with no app to pick a file** — its "Files" app disabled, for one — is told so. Importing or
   exporting an `.ics` file, backing up, restoring and choosing the reminder sound closed the app there.
+- **The PIN is no longer asked again after a file picker slow to open**: importing, exporting or choosing a
+  folder on a busy phone locked the app on the way back.
 - **"Allow calendar access" works again after two refusals** (Settings → Import from the device calendar):
   Android no longer asks then, and the button did nothing. It opens the app's settings page instead, and
   the calendars show up on the way back.

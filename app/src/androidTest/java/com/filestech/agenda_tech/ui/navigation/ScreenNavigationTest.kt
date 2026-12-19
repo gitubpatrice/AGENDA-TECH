@@ -53,6 +53,7 @@ class ScreenNavigationTest {
     }
 
     private fun tapTwice(tag: String) {
+        compose.onNodeWithTag(tag).assertIsDisplayed()
         compose.mainClock.autoAdvance = false
         compose.onNodeWithTag(tag).performClick()
         compose.onNodeWithTag(tag).performClick()
