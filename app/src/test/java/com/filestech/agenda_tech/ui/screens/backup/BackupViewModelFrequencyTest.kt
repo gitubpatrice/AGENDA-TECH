@@ -1,6 +1,7 @@
 package com.filestech.agenda_tech.ui.screens.backup
 
 import com.filestech.agenda_tech.domain.backup.AutoBackupFrequency
+import com.filestech.agenda_tech.domain.repository.SettingsRepository
 import com.filestech.agenda_tech.domain.settings.AppSettings
 import com.filestech.agenda_tech.domain.usecase.FakeAutoBackupSecret
 import com.filestech.agenda_tech.domain.usecase.FakeAutoBackupTarget
@@ -11,6 +12,9 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -33,7 +37,7 @@ class BackupViewModelFrequencyTest {
     @AfterEach
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun viewModel(settings: FakeSettingsRepository) = BackupViewModel(
+    private fun viewModel(settings: SettingsRepository) = BackupViewModel(
         context = mockk(),
         exportBackup = mockk(),
         restoreBackup = mockk(),
@@ -58,6 +62,25 @@ class BackupViewModelFrequencyTest {
         advanceUntilIdle()
 
         assertThat(settings.current().autoBackupFrequency).isEqualTo(AutoBackupFrequency.DAILY)
+        verify(exactly = 1) { scheduler.changeTo(AutoBackupFrequency.DAILY) }
+    }
+
+    @Test
+    fun `a screen closed as the setting is written still moves the schedule`() = runTest(dispatcher) {
+        lateinit var picking: Job
+        val stored = FakeSettingsRepository(AppSettings(autoBackupEnabled = true))
+        val settings = object : SettingsRepository by stored {
+            override suspend fun update(transform: (AppSettings) -> AppSettings) {
+                stored.update(transform)
+                picking.cancel()
+                currentCoroutineContext().ensureActive() // what the next suspension point would do
+            }
+        }
+
+        picking = viewModel(settings).onAutoBackupFrequencyPicked(AutoBackupFrequency.DAILY)
+        advanceUntilIdle()
+
+        assertThat(stored.current().autoBackupFrequency).isEqualTo(AutoBackupFrequency.DAILY)
         verify(exactly = 1) { scheduler.changeTo(AutoBackupFrequency.DAILY) }
     }
 
