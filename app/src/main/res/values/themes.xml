@@ -12,7 +12,7 @@
          background, then hands off to Theme.AgendaTech.
 
          The icon is @drawable/splash_icon and not ic_launcher_foreground directly: that layer is a
-         white calendar made for the launcher's purple background, and the splash draws its icon
+         white calendar made for the launcher's checkerboard background, and the splash draws its icon
          inside a CIRCLE. splash_icon is the whole logo, inset into the circular safe zone — see the
          comment in that file for the geometry and for why the launcher icon is left alone. -->
     <style name="Theme.AgendaTech.Splash" parent="Theme.SplashScreen">
