@@ -591,7 +591,7 @@
     </plurals>
     <!-- Sauvegarde automatique -->
     <string name="backup_auto_title">Automatic backup</string>
-    <string name="backup_auto_sub">Writes an encrypted .atbak into a folder of your choice, once a week. The four most recent are kept; older ones are deleted.</string>
+    <string name="backup_auto_sub">Writes an encrypted .atbak into a folder of your choice, every day or every week. Those of the last four weeks are kept, and at least the four most recent; older ones are deleted.</string>
     <string name="backup_auto_password_title">Password for automatic backups</string>
     <string name="backup_auto_password_note">Write it down somewhere safe. It is stored on this phone, protected by its secure hardware, but a backup you cannot open is not a backup.</string>
     <!-- %1$s is the folder name returned by the system picker. -->

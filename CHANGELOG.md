@@ -22,6 +22,9 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   of slavery on the 27th of May; Neuchâtel's Corpus Christi is Le Landeron's alone. Alsace-Moselle
   shows Good Friday, which the law gives to the communes with a Protestant or shared church but which
   is a day off nearly everywhere there.
+- **The automatic backup runs every day or every week** (Settings → Backup), as you pick; weekly stays the
+  default. The files of the last four weeks are kept, and never fewer than four: a daily backup reaches as
+  far back as a weekly one, instead of four days. Asked for by a user who keeps it on a server.
 
 ### Fixed
 

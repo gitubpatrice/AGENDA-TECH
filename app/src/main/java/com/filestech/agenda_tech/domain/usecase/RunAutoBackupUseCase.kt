@@ -14,14 +14,14 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
  * One unattended backup: export the whole agenda, seal it, write it into the user's folder, and drop
- * the oldest automatic file once there are more than [KEEP].
+ * the automatic files that have had their time ([outdatedFiles]).
  *
  * Records its own result in the settings ([AutoBackupOutcome]) whatever happens, because nobody is
  * watching when it runs. A backup feature that fails quietly is worse than none: the user believes
@@ -90,7 +90,7 @@ class RunAutoBackupUseCase @Inject constructor(
      *
      * Both checks happen **before** the export because sealing costs about a second of deliberate
      * PBKDF2 work, and there is no point spending it to then discover there is nowhere to put the
-     * result — on a phone whose card is out, that would be a second of CPU burnt every week for
+     * result — on a phone whose card is out, that would be a second of CPU burnt at every run for
      * nothing.
      */
     private suspend fun preflight(): AutoBackupOutcome? {
@@ -123,10 +123,9 @@ class RunAutoBackupUseCase @Inject constructor(
             // while it was in flight would be a surprise, and the point of the switch is that it is
             // obeyed.
             if (!settingsRepository.current().autoBackupEnabled) return null
-            val isoDate = DateTimeFormatter.ISO_LOCAL_DATE
-                .format(Instant.ofEpochMilli(nowUtcMillis).atZone(zone))
-            if (target.write(fileNameFor(isoDate), export.bytes)) {
-                rotate(export.events)
+            val today = Instant.ofEpochMilli(nowUtcMillis).atZone(zone).toLocalDate()
+            if (target.write(fileNameFor(today), export.bytes)) {
+                rotate(export.events, today)
             } else {
                 AutoBackupOutcome.WRITE_FAILED
             }
@@ -137,8 +136,8 @@ class RunAutoBackupUseCase @Inject constructor(
         }
     }
 
-    private suspend fun rotate(events: Int): AutoBackupOutcome {
-        val removed = target.prune(KEEP)
+    private suspend fun rotate(events: Int, today: LocalDate): AutoBackupOutcome {
+        val removed = target.prune(today)
         Timber.i("AutoBackup: wrote %d events, pruned %d old files", events, removed)
         return AutoBackupOutcome.OK
     }
@@ -161,8 +160,11 @@ class RunAutoBackupUseCase @Inject constructor(
     }
 
     companion object {
-        /** How many automatic files the folder keeps. Four weekly ones ≈ a month of recovery points. */
-        const val KEEP = 4
+        /** How far back the automatic files go, whether one is written every day or every week. */
+        const val KEEP_WEEKS = 4L
+
+        /** How many automatic files are kept however old they are: a phone left off must not lose them. */
+        const val KEEP_AT_LEAST = 4
 
         /**
          * Marks the files this feature owns, and therefore the only ones [AutoBackupTarget.prune] may
@@ -178,8 +180,9 @@ class RunAutoBackupUseCase @Inject constructor(
          */
         const val TEMP_PREFIX = "tmp-"
 
-        fun fileNameFor(isoDate: String): String =
-            "$AUTO_PREFIX$isoDate.${ExportBackupUseCase.FILE_EXTENSION}"
+        /** [LocalDate.toString] is the ISO date, so the order of the names is the order of the days. */
+        fun fileNameFor(day: LocalDate): String =
+            "$AUTO_PREFIX$day.${ExportBackupUseCase.FILE_EXTENSION}"
 
         fun tempNameFor(fileName: String): String = "$TEMP_PREFIX$fileName"
 
@@ -198,6 +201,29 @@ class RunAutoBackupUseCase @Inject constructor(
          * the gpt-5.2 review of 2026-08-31.
          */
         fun isAutomaticBackupFile(fileName: String): Boolean = AUTO_FILE_NAME.matches(fileName)
+
+        /**
+         * The files rotation deletes on [today], among the [names] the folder holds: the automatic
+         * backups of [KEEP_WEEKS] weeks ago or more, except the [KEEP_AT_LEAST] most recent.
+         *
+         * By age and not by number, so that a daily backup reaches as far back as a weekly one: four
+         * daily files would have covered four days, and a loss is often noticed later than that. A weekly
+         * schedule on time still leaves exactly four files.
+         *
+         * One entry per name. A provider can list the same name twice — a stale entry left by a file
+         * removed behind its back, for instance — and it would then count as two of the files to keep.
+         * Seen on a Galaxy S9 on 2026-08-31: files removed with `adb rm`, behind the provider, left
+         * exactly that.
+         */
+        fun outdatedFiles(names: List<String>, today: LocalDate): Set<String> {
+            val newestOutdated = fileNameFor(today.minusWeeks(KEEP_WEEKS))
+            return names
+                .filter(::isAutomaticBackupFile)
+                .distinct()
+                .sortedDescending()
+                .drop(KEEP_AT_LEAST)
+                .filterTo(mutableSetOf()) { it <= newestOutdated }
+        }
 
         /** A leftover from a run killed mid-write; safe to delete on sight, and never a real backup. */
         fun isAbandonedTempFile(fileName: String): Boolean =

@@ -355,7 +355,7 @@ par un secret que l'utilisateur connaît — d'où un mot de passe, et non la cl
   clé de 256 bits. Mot de passe **12 caractères minimum**. Pour un export **manuel**, il n'est stocké
   nulle part : un mot de passe oublié rend le fichier définitivement illisible — c'est le prix du
   chiffrement hors ligne. La **sauvegarde automatique** est la seule exception, et elle est
-  documentée ci-dessous : elle ne peut pas demander le mot de passe chaque semaine, donc elle le
+  documentée ci-dessous : elle ne peut pas demander le mot de passe à chaque fois, donc elle le
   conserve.
 - **Chiffrement** : AES-256-GCM via `AeadCipher` (le même primitif que la clé de base).
 - **En-tête authentifié (AAD)** : l'en-tête n'est pas secret mais il est **authentifié**. Réécrire le
@@ -380,7 +380,7 @@ par un secret que l'utilisateur connaît — d'où un mot de passe, et non la cl
 - Un mauvais mot de passe et un fichier corrompu sont **indistinguables** (tous deux = tag GCM
   invalide) : l'UI dit « mot de passe incorrect **ou** fichier endommagé », sans confirmer lequel.
 
-### Sauvegarde automatique (hebdomadaire) — le mot de passe est conservé
+### Sauvegarde automatique — le mot de passe est conservé
 
 C'est le **seul** endroit de l'application où un secret utilisateur est stocké de façon réversible.
 La contrepartie est explicite, et c'est l'utilisateur qui la choisit en activant l'option.

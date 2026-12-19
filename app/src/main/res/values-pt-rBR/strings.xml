@@ -594,7 +594,7 @@
 
     <!-- Backup automático -->
     <string name="backup_auto_title">Backup automático</string>
-    <string name="backup_auto_sub">Salva um arquivo .atbak criptografado em uma pasta de sua escolha, uma vez por semana. Os quatro backups mais recentes são mantidos; os anteriores são excluídos.</string>
+    <string name="backup_auto_sub">Salva um arquivo .atbak criptografado em uma pasta de sua escolha, todos os dias ou todas as semanas. Os backups das últimas quatro semanas são mantidos, e pelo menos os quatro mais recentes; os anteriores são excluídos.</string>
     <string name="backup_auto_password_title">Senha dos backups automáticos</string>
     <string name="backup_auto_password_note">Anote-a e guarde-a em um local seguro. Ela fica armazenada neste dispositivo, protegida pelo hardware seguro, mas um backup que não pode ser aberto não serve como backup.</string>
     <!-- %1$s representa o nome da pasta retornado pelo seletor do sistema. -->

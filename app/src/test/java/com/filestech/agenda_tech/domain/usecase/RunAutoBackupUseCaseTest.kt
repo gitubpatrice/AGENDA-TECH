@@ -19,6 +19,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
+import java.time.LocalDate
 import java.time.ZoneId
 
 /**
@@ -66,7 +67,7 @@ class RunAutoBackupUseCaseTest {
 
         assertThat(outcome).isEqualTo(AutoBackupOutcome.OK)
         assertThat(target.written).containsExactly("agenda-tech-auto-2026-08-31.atbak")
-        assertThat(target.prunedKeeping).isEqualTo(RunAutoBackupUseCase.KEEP)
+        assertThat(target.prunedOn).isEqualTo(LocalDate.of(2026, 8, 31))
     }
 
     @Test
@@ -339,6 +340,54 @@ class AutomaticBackupFileNameTest {
         ).forEach { name ->
             assertThat(RunAutoBackupUseCase.isAutomaticBackupFile(name)).isFalse()
         }
+    }
+
+    private val today = LocalDate.of(2027, 1, 15)
+
+    private fun writtenEvery(days: Long, count: Int): List<String> =
+        List(count) { RunAutoBackupUseCase.fileNameFor(today.minusDays(days * it)) }
+
+    @Test
+    fun `a weekly backup leaves the four files it always left`() {
+        val files = writtenEvery(days = 7, count = 6)
+
+        assertThat(files - RunAutoBackupUseCase.outdatedFiles(files, today))
+            .containsExactlyElementsIn(files.take(4))
+    }
+
+    @Test
+    fun `a daily backup reaches as far back as a weekly one`() {
+        // Four files, the rule of the weekly backup, would have covered four days.
+        val files = writtenEvery(days = 1, count = 40)
+
+        val kept = files - RunAutoBackupUseCase.outdatedFiles(files, today)
+
+        assertThat(kept).containsExactlyElementsIn(files.take(28))
+        assertThat(kept).contains("agenda-tech-auto-2026-12-19.atbak")
+    }
+
+    @Test
+    fun `the four most recent files are kept however old they are`() {
+        // The phone was off for months: what it wrote before is all there is.
+        val files = List(6) { RunAutoBackupUseCase.fileNameFor(today.minusMonths(5).minusDays(7L * it)) }
+
+        assertThat(files - RunAutoBackupUseCase.outdatedFiles(files, today))
+            .containsExactlyElementsIn(files.take(4))
+    }
+
+    @Test
+    fun `a name listed twice does not push a real backup out`() {
+        val files = List(4) { RunAutoBackupUseCase.fileNameFor(today.minusMonths(2L + it)) }
+
+        assertThat(RunAutoBackupUseCase.outdatedFiles(files + files.first(), today)).isEmpty()
+    }
+
+    @Test
+    fun `rotation names nothing but its own files, however old the others are`() {
+        val others = listOf("agenda-tech-2020-01-01.atbak", "agenda-tech-auto-notes.atbak", "impots-2020.pdf", "")
+
+        assertThat(RunAutoBackupUseCase.outdatedFiles(others + writtenEvery(days = 7, count = 5), today))
+            .containsExactly("agenda-tech-auto-2026-12-18.atbak")
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.filestech.agenda_tech.domain.settings
 
+import com.filestech.agenda_tech.domain.backup.AutoBackupFrequency
 import com.filestech.agenda_tech.domain.backup.AutoBackupOutcome
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
 import com.filestech.agenda_tech.domain.holiday.HolidayRegion
@@ -103,8 +104,9 @@ data class AppSettings(
     val lastBackupAtUtcMillis: Long = 0L,
     /** Until when the backup reminder stays quiet after a "later". 0 = not snoozed. */
     val backupPromptSnoozedUntilUtcMillis: Long = 0L,
-    /** Whether a backup is written on its own every week. Off until the user turns it on. */
+    /** Whether backups are written on their own. Off until the user turns it on. */
     val autoBackupEnabled: Boolean = false,
+    val autoBackupFrequency: AutoBackupFrequency = AutoBackupFrequency.WEEKLY,
     /**
      * The folder the user picked, as a SAF tree URI, or null if none.
      *

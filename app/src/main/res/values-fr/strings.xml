@@ -587,7 +587,7 @@
     </plurals>
     <!-- Sauvegarde automatique -->
     <string name="backup_auto_title">Sauvegarde automatique</string>
-    <string name="backup_auto_sub">Écrit un .atbak chiffré dans un dossier de votre choix, une fois par semaine. Les quatre plus récentes sont conservées, les plus anciennes sont supprimées.</string>
+    <string name="backup_auto_sub">Écrit un .atbak chiffré dans un dossier de votre choix, tous les jours ou toutes les semaines. Les sauvegardes des quatre dernières semaines sont conservées, et au moins les quatre plus récentes ; les plus anciennes sont supprimées.</string>
     <string name="backup_auto_password_title">Mot de passe des sauvegardes automatiques</string>
     <string name="backup_auto_password_note">Notez-le quelque part de sûr. Il est conservé sur ce téléphone, protégé par son matériel sécurisé, mais une sauvegarde qu\'on ne peut pas ouvrir n\'est pas une sauvegarde.</string>
     <!-- %1$s est le nom du dossier renvoyé par le sélecteur système. -->

@@ -1,5 +1,7 @@
 package com.filestech.agenda_tech.domain.backup
 
+import java.time.LocalDate
+
 /**
  * Where automatic backups are written — a folder the user picked once, kept behind this interface so
  * the domain never sees a `Uri`, a `ContentResolver` or the Storage Access Framework.
@@ -28,7 +30,8 @@ interface AutoBackupTarget {
     suspend fun write(fileName: String, bytes: ByteArray): Boolean
 
     /**
-     * Deletes the oldest automatic backups, keeping the [keep] most recent.
+     * Deletes the automatic backups that have had their time on [today]: the rule is
+     * [com.filestech.agenda_tech.domain.usecase.RunAutoBackupUseCase.outdatedFiles].
      *
      * Only ever touches files the app itself wrote automatically — see
      * [com.filestech.agenda_tech.domain.usecase.RunAutoBackupUseCase.AUTO_PREFIX]. The user is
@@ -37,5 +40,5 @@ interface AutoBackupTarget {
      *
      * Returns how many files it removed.
      */
-    suspend fun prune(keep: Int): Int
+    suspend fun prune(today: LocalDate): Int
 }

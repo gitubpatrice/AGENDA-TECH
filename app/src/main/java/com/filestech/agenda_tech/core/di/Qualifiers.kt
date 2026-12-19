@@ -41,7 +41,7 @@ annotation class MainDispatcher
  *
  * Pour ce qui doit aboutir même si l'utilisateur quitte la vue dans la seconde : le ré-armement des
  * alarmes après une écriture ([com.filestech.agenda_tech.system.AgendaChangeNotifier]), le
- * ré-armement de la sauvegarde hebdomadaire au démarrage.
+ * ré-armement de la sauvegarde automatique au démarrage.
  */
 @Qualifier
 @Retention(AnnotationRetention.BINARY)

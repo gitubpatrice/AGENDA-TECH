@@ -14,6 +14,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -100,28 +101,22 @@ class SafAutoBackupTarget @Inject constructor(
     }
 
     /**
-     * Deletes the oldest automatic backups beyond [keep], and any abandoned temporary file.
+     * Deletes the automatic backups that are outdated on [today], and any abandoned temporary file.
      *
      * The temp sweep is here because a run killed between "wrote the temp" and "renamed it" leaves one
      * behind, and nothing else would ever collect it.
      */
-    override suspend fun prune(keep: Int): Int = withContext(io) {
+    override suspend fun prune(today: LocalDate): Int = withContext(io) {
         val folder = folder() ?: return@withContext 0
         runCatching {
             val files = folder.listFiles().filter { it.isFile }
             val staleTemps = files.count { file ->
                 RunAutoBackupUseCase.isAbandonedTempFile(file.name.orEmpty()) && file.delete()
             }
+            val outdated = RunAutoBackupUseCase.outdatedFiles(files.map { it.name.orEmpty() }, today)
             val rotated = files
-                .filter { RunAutoBackupUseCase.isAutomaticBackupFile(it.name.orEmpty()) }
-                // One entry per name. A provider can list the same name twice — a stale entry left by a
-                // file removed behind its back, for instance — and rotation would then count it as two
-                // recovery points and delete one real backup too many. Seen on a Galaxy S9 on
-                // 2026-08-31: files removed with `adb rm`, behind the provider, left exactly that.
+                .filter { it.name in outdated }
                 .distinctBy { it.name }
-                // The names carry ISO dates, so lexicographic order IS chronological order.
-                .sortedByDescending { it.name }
-                .drop(keep)
                 .count { it.delete() }
             staleTemps + rotated
         }.getOrElse {

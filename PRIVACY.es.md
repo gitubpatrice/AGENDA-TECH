@@ -61,7 +61,7 @@ automática hace fallar cualquier compilación cuyo manifiesto fusionado se apar
 |---|---|---|---|
 | `USE_BIOMETRIC` | `androidx.biometric` | Desbloquear la app con la huella o el rostro, si activa el bloqueo de la app. | No |
 | `USE_FINGERPRINT` | `androidx.biometric` | Lo mismo, en Android 9 y anteriores, donde la API biométrica moderna no existe. | No |
-| `WAKE_LOCK` | `androidx.work`, traído por Glance (los widgets) | Se mantiene un instante mientras se ejecuta una tarea en segundo plano. Son dos: redibujar un widget, que Glance ejecuta como tarea de WorkManager, y — si la activa — la copia de seguridad automática semanal, que programa la propia app. WorkManager toma un wake lock parcial para ejecutar cualquier tarea. | No |
+| `WAKE_LOCK` | `androidx.work`, traído por Glance (los widgets) | Se mantiene un instante mientras se ejecuta una tarea en segundo plano. Son dos: redibujar un widget, que Glance ejecuta como tarea de WorkManager, y — si la activa — la copia de seguridad automática, que programa la propia app. WorkManager toma un wake lock parcial para ejecutar cualquier tarea. | No |
 | `FOREGROUND_SERVICE` | `androidx.work`, traído por Glance (los widgets) | **Nada.** Lo declara `androidx.work`, que solo lo necesitaría para una tarea acelerada — ni el redibujado de los widgets ni la copia automática lo son. | No |
 | `com.filestech.agenda_tech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `androidx.core` | Un permiso **autoconcedido**, de nivel de firma: solo una app firmada con nuestra clave puede tenerlo. Impide que otras apps lleguen a nuestros receptores internos. | No |
 
@@ -104,8 +104,8 @@ dispositivo, de una app a otra:
   guarda en ninguna parte — si la olvida, el archivo queda ilegible para siempre, **también para
   nosotros**. Lo que ocurra con el archivo una vez fuera de la app depende por completo de usted.
 - **Copia de seguridad automática** (opcional, desactivada por defecto): una vez activada, la app
-  escribe el mismo `.atbak` cifrado una vez por semana en la carpeta que usted elija, y conserva los
-  cuatro más recientes. Tampoco envía nada a ninguna parte — escribe en esa carpeta y no tiene
+  escribe el mismo `.atbak` cifrado, cada día o cada semana, en la carpeta que usted elija, y conserva
+  los de las últimas cuatro semanas. Tampoco envía nada a ninguna parte — escribe en esa carpeta y no tiene
   acceso a la red. Como funciona sin usted, es el único caso en que **su contraseña se guarda en el
   teléfono**: cifrada con una clave custodiada en el hardware seguro del dispositivo, que nunca sale
   de él. Desactivar la opción borra la contraseña y esa clave. El compromiso es deliberado — una

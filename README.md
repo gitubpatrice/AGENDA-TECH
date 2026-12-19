@@ -53,10 +53,11 @@ The APK is **universal** (works on every device, no variant to pick) and **signe
 - **Encrypted `.atbak` backup**: export/restore **everything** (calendars, events, recurrences,
   places, reminders) in a password-protected file (PBKDF2 600,000 iterations + AES-256-GCM) — keep
   it wherever you like, cloud included.
-- **Automatic backup** (optional): the same encrypted `.atbak`, written on its own once a week into
-  a folder you pick, keeping the four most recent. It is the one place where the app keeps a
-  password — wrapped by the AndroidKeyStore, erased when you turn the option off; the trade-off is
-  spelled out in [SECURITY.md](SECURITY.md).
+- **Automatic backup** (optional): the same encrypted `.atbak`, written on its own every day or
+  every week into a folder you pick, the last four weeks kept (one folder per phone: the files carry
+  the date, not the phone). It is the one place where the app keeps a password — wrapped by the
+  AndroidKeyStore, erased when you turn the option off; the trade-off is spelled out in
+  [SECURITY.md](SECURITY.md).
 - **`.ics` import / export** (RFC 5545) through the system file picker — an interchange format,
   which does not replace the backup (it loses reminders, colours and the calendar structure).
 - **Import from the device calendar** (Google, Exchange, local calendars), **read-only** — the app

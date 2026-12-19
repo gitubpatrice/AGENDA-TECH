@@ -60,7 +60,7 @@ fails any build whose merged manifest departs from this list
 |---|---|---|---|
 | `USE_BIOMETRIC` | `androidx.biometric` | Unlock the app with a fingerprint or face, if you enable the app lock. | No |
 | `USE_FINGERPRINT` | `androidx.biometric` | The same, on Android 9 and earlier, where the modern biometric API does not exist. | No |
-| `WAKE_LOCK` | `androidx.work`, pulled in by Glance (the widgets) | Held for a moment while a background job runs. There are two: redrawing a home-screen widget, which Glance runs as a WorkManager job, and — if you turn it on — the weekly automatic backup, which the app schedules itself. WorkManager takes a partial wake lock to run any job. | No |
+| `WAKE_LOCK` | `androidx.work`, pulled in by Glance (the widgets) | Held for a moment while a background job runs. There are two: redrawing a home-screen widget, which Glance runs as a WorkManager job, and — if you turn it on — the automatic backup, which the app schedules itself. WorkManager takes a partial wake lock to run any job. | No |
 | `FOREGROUND_SERVICE` | `androidx.work`, pulled in by Glance (the widgets) | **Nothing.** Declared by `androidx.work`, which would need it only to run an expedited job — neither the widget redraw nor the automatic backup is one. | No |
 | `com.filestech.agenda_tech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `androidx.core` | A **self-granted**, signature-level permission: only an app signed with our key can hold it. It stops other apps from reaching our internal receivers. | No |
 
@@ -98,8 +98,8 @@ from one app to another:
   password is stored nowhere — if you forget it, the file is permanently unreadable, **including to
   us**. What becomes of the file once it leaves the app is entirely up to you.
 - **Automatic backup** (optional, off by default): once you turn it on, the app writes the same
-  encrypted `.atbak` once a week into a folder you pick, keeping the four most recent. It still
-  sends nothing anywhere — it writes to that folder and has no network access. Because it runs
+  encrypted `.atbak`, every day or every week, into a folder you pick, and keeps those of the last
+  four weeks. It still sends nothing anywhere — it writes to that folder and has no network access. Because it runs
   without you, it is the one place where **your password is kept on the phone**: encrypted by a key
   held in the device's secure hardware, which never leaves it. Turning the option off erases the
   password and that key. The trade is deliberate — a backup only you can open, kept usable on the

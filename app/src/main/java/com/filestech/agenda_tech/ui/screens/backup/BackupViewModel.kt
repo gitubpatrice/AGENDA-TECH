@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import com.filestech.agenda_tech.data.backup.SafAutoBackupTarget
+import com.filestech.agenda_tech.domain.backup.AutoBackupFrequency
 import com.filestech.agenda_tech.domain.backup.AutoBackupOutcome
 import com.filestech.agenda_tech.domain.backup.AutoBackupSecret
 import com.filestech.agenda_tech.domain.backup.AutoBackupTarget
@@ -47,6 +48,7 @@ data class BackupUiState(
     /** True once a picked file has been recognised as an `.atbak` and only its password is missing. */
     val awaitingRestorePassword: Boolean = false,
     val autoBackupEnabled: Boolean = false,
+    val autoBackupFrequency: AutoBackupFrequency = AutoBackupFrequency.WEEKLY,
     /** Display name of the chosen folder, or null when none is set or it can no longer be reached. */
     val autoBackupFolderName: String? = null,
     /** True when a folder is stored but no longer usable — the grant was revoked, or the card is out. */
@@ -124,7 +126,7 @@ class BackupViewModel @Inject constructor(
 
     init {
         // The settings are the source of truth for this section, including for a run that happened
-        // while the app was not open — which is the normal case for a weekly backup.
+        // while the app was not open — which is the normal case for an automatic backup.
         viewModelScope.launch {
             settingsRepository.settings.collect { settings ->
                 val folderName =
@@ -132,6 +134,7 @@ class BackupViewModel @Inject constructor(
                 _state.update {
                     it.copy(
                         autoBackupEnabled = settings.autoBackupEnabled,
+                        autoBackupFrequency = settings.autoBackupFrequency,
                         autoBackupFolderName = folderName,
                         // A stored folder the app can no longer reach is the one failure the user can
                         // fix, and this screen is the only place they would ever learn of it.
@@ -176,7 +179,7 @@ class BackupViewModel @Inject constructor(
      * The folder came back from the system picker.
      *
      * The grant is persisted **before** the URI is stored: a URI in the settings the app holds no
-     * lasting permission for would look like a configured backup and write nothing, every week, in
+     * lasting permission for would look like a configured backup and write nothing, run after run, in
      * silence — the exact failure mode this whole feature exists to remove.
      */
     fun onAutoBackupFolderPicked(uri: Uri?) = viewModelScope.launch {
@@ -213,6 +216,17 @@ class BackupViewModel @Inject constructor(
         armAutoBackup()
     }
 
+    /**
+     * The schedule follows the setting as it reads once written, not the argument: two quick taps then
+     * end on the same frequency in both places, and a switch turned off meanwhile is not armed again.
+     */
+    fun onAutoBackupFrequencyPicked(frequency: AutoBackupFrequency) = viewModelScope.launch {
+        if (settingsRepository.current().autoBackupFrequency == frequency) return@launch
+        settingsRepository.update { it.copy(autoBackupFrequency = frequency) }
+        val settings = settingsRepository.current()
+        if (settings.autoBackupEnabled) autoBackupScheduler.changeTo(settings.autoBackupFrequency)
+    }
+
     fun dismissAutoBackupStep() = _state.update { it.copy(autoBackupStep = null) }
 
     /**
@@ -229,7 +243,7 @@ class BackupViewModel @Inject constructor(
 
     private suspend fun armAutoBackup() {
         settingsRepository.update { it.copy(autoBackupEnabled = true) }
-        autoBackupScheduler.enable()
+        autoBackupScheduler.enable(settingsRepository.current().autoBackupFrequency)
         _state.update { it.copy(autoBackupStep = null) }
     }
 
