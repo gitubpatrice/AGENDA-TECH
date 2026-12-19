@@ -872,8 +872,12 @@ private fun MonthOverflowMenu(
     }
 }
 
-private fun monthLabel(yearMonth: YearMonth, locale: Locale): String {
-    val month = yearMonth.month.getDisplayName(TextStyle.FULL, locale)
+/**
+ * The month on its own, above the grid. Standalone, not the form used inside a date: Polish declines it,
+ * "19 grudnia" but "Grudzień 2026". The other languages have a single form.
+ */
+internal fun monthLabel(yearMonth: YearMonth, locale: Locale): String {
+    val month = yearMonth.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
         .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
     return "$month ${yearMonth.year}"
 }

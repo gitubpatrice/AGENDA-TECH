@@ -264,6 +264,7 @@
     <string name="holiday_assumption">Mariä Himmelfahrt</string>
     <string name="holiday_all_saints">Allerheiligen</string>
     <string name="holiday_immaculate_conception">Mariä Empfängnis</string>
+    <string name="holiday_christmas_eve">Heiligabend</string>
     <string name="holiday_christmas">Weihnachten</string>
     <string name="holiday_st_stephen">Stephanstag</string>
     <string name="holiday_second_christmas_day">Zweiter Weihnachtsfeiertag</string>
@@ -280,6 +281,7 @@
     <string name="holiday_st_francis">Franz von Assisi</string>
     <string name="holiday_national_unity_day">Tag der nationalen Einheit</string>
     <string name="holiday_italian_unification">150 Jahre italienische Einheit</string>
+    <string name="holiday_polish_independence_centenary">100 Jahre polnische Unabhängigkeit</string>
     <string name="holiday_constitution_day">Tag der Verfassung</string>
     <string name="holiday_early_may_bank_holiday">Feiertag Anfang Mai</string>
     <string name="holiday_spring_bank_holiday">Frühlingsfeiertag</string>
@@ -383,7 +385,7 @@
     <string name="about_feat_views_label">Monats-, Wochen-, Tages- und Agendaansicht</string>
     <string name="about_feat_views_desc">Zwischen Monaten wischen, als Punkte, Titel oder eine Zeile pro Tag anzeigen, zu heute springen, mehrere Kalender.</string>
     <string name="about_feat_holidays_label">Feiertage</string>
-    <string name="about_feat_holidays_desc">Die von elf Ländern, auf dem Telefon berechnet: Belgien, Brasilien, Deutschland, Frankreich, Italien, Luxemburg, Österreich, die Schweiz, Spanien, das Vereinigte Königreich und die USA. Dazu die Brückentage: die Arbeitstage, die man freinimmt, um daraus ein langes Wochenende zu machen.</string>
+    <string name="about_feat_holidays_desc">Die von zwölf Ländern, auf dem Telefon berechnet: Belgien, Brasilien, Deutschland, Frankreich, Italien, Luxemburg, Österreich, Polen, die Schweiz, Spanien, das Vereinigte Königreich und die USA. Dazu die Brückentage: die Arbeitstage, die man freinimmt, um daraus ein langes Wochenende zu machen.</string>
     <string name="about_feat_share_label">Teilen und Karten</string>
     <string name="about_feat_share_desc">Einen Termin als Text oder als .ics-Datei teilen, seine Adresse in der Karten-App öffnen — Sie wählen die App, Agenda Tech sendet selbst nichts. Versehentlich gelöscht? „Rückgängig“ holt ihn zurück.</string>
     <string name="about_feat_recurrence_label">Wiederkehrende Termine</string>
@@ -400,8 +402,8 @@
     <string name="about_feat_encryption_desc">Die ganze Datenbank ist mit AES-256 verschlüsselt; der Schlüssel verlässt nie die sichere Hardware des Geräts.</string>
     <string name="about_feat_theme_label">Helles und dunkles Design</string>
     <string name="about_feat_theme_desc">Folgt dem System oder wird festgelegt. Kalenderwochen, erster Wochentag, Standardfarbe.</string>
-    <string name="about_feat_languages_label">Sieben Sprachen</string>
-    <string name="about_feat_languages_desc">Englisch, Französisch, Deutsch, Italienisch, Spanisch, brasilianisches Portugiesisch und Niederländisch — ab Android 13 pro App wählbar.</string>
+    <string name="about_feat_languages_label">Acht Sprachen</string>
+    <string name="about_feat_languages_desc">Englisch, Französisch, Deutsch, Italienisch, Spanisch, brasilianisches Portugiesisch, Niederländisch und Polnisch — ab Android 13 pro App wählbar.</string>
 
     <!-- About · Security -->
     <string name="about_security_title">Sicherheit</string>

@@ -1,0 +1,39 @@
+Agenda Tech to kalendarz na Androida, który przechowuje wszystko na twoim urządzeniu. Bez chmury, bez konta, bez reklam, bez śledzenia. Nie deklaruje żadnego uprawnienia do Internetu, więc technicznie nie jest w stanie niczego nigdzie wysłać – możesz to sprawdzić w ustawieniach aplikacji w Androidzie.
+
+Powstał po to, by twój kalendarz nie musiał istnieć nigdzie poza twoim telefonem. Kalendarz dużo mówi o człowieku: o lekarzach, prawnikach, rozmowach o pracę, o tym, z kim i kiedy się spotyka.
+
+<b>Funkcje</b>
+
+<ul>
+<li>Cztery widoki – Miesiąc (przesuwaj palcem między miesiącami; kropki, tytuły w siatce lub jeden wiersz na dzień, zmiana gestem dwóch palców), Tydzień, Dzień i lista Agenda</li>
+<li>Wydarzenia – całodniowe, z opisem, własnym kolorem, adresem i współrzędnymi GPS; adres lub współrzędne możesz otworzyć w aplikacji z mapami (bez uprawnienia do lokalizacji); wydarzenie usunięte przez pomyłkę? „Cofnij” je przywraca</li>
+<li>Udostępnianie – wyślij wydarzenie jako tekst lub plik .ics do wybranej aplikacji</li>
+<li>Święta – dziesięciu krajów europejskich, Stanów Zjednoczonych i Brazylii, a jeśli chcesz, także regionu (niemieckie kraje związkowe, szwajcarskie kantony, Alzacja-Mozela, Francja zamorska, kraje Zjednoczonego Królestwa), obliczane w telefonie, domyślnie wyłączone, z dniami, w które warto wziąć wolne na długi weekend</li>
+<li>Wydarzenia cykliczne (RFC 5545) – codziennie, co tydzień w wybrane dni, co miesiąc (określonego dnia, w drugi wtorek, w ostatni piątek lub ostatniego dnia), co rok; z końcem po N wystąpieniach lub w danym dniu; edycja lub usunięcie jednego wystąpienia</li>
+<li>Przypomnienia – dokładne alarmy, ustawiane ponownie po restarcie, dowolne wyprzedzenie, własny dźwięk i przycisk odłożenia w powiadomieniu, od 5 minut do 1 godziny, według wyboru</li>
+<li>Zaszyfrowana kopia zapasowa – cały terminarz w pliku .atbak chronionym hasłem, tworzona ręcznie lub automatycznie, codziennie albo co tydzień (PBKDF2-HMAC-SHA256 z 600 000 iteracji + AES-256-GCM). Przechowuj ją gdziekolwiek, także w chmurze: bez twojego hasła pozostaje nieczytelna</li>
+<li>Wyszukiwanie – według tytułu, opisu, miejsca, adresu lub miasta; znaki diakrytyczne i wielkość liter nie mają znaczenia</li>
+<li>Import z kalendarza urządzenia – kopiuje to, co aplikacje kalendarza zsynchronizowały już na telefonie, korzystając wyłącznie z uprawnienia do odczytu i bez sieci</li>
+<li>Import / eksport .ics (RFC 5545) przez systemowy wybór plików</li>
+<li>Opcjonalna blokada kodem PIN i biometrią</li>
+<li>Widżety na ekran główny, ciemny motyw, po polsku, angielsku, francusku, niemiecku, włosku, hiszpańsku, portugalsku (Brazylia) i niderlandzku</li>
+</ul>
+
+<b>Prywatność</b>
+
+<ul>
+<li>Brak uprawnienia INTERNET. To nie „obiecujemy, że nie” – aplikacja po prostu nie może</li>
+<li>Dane zaszyfrowane na urządzeniu: SQLCipher (AES-256), klucz główny chroniony przez Android KeyStore</li>
+<li>Zablokowane zrzuty ekranu (FLAG_SECURE), wykluczenie z kopii zapasowych Androida w chmurze</li>
+<li>Apache 2.0 – każdą obietnicę z tej strony można sprawdzić w kodzie</li>
+</ul>
+
+<b>Ograniczenia, uczciwie</b>
+
+<ul>
+<li>To nie synchronizacja. Import kopiuje to, co jest na telefonie; wydarzenie utworzone tutaj nie wraca do pierwotnego kalendarza. To cena braku sieci, i jest to świadomy wybór</li>
+<li>Bez CalDAV, bez wspólnych kalendarzy, bez zaproszeń – wszystko to wymaga sieci. Możesz wysłać wydarzenie, ale nie udostępnić kalendarza</li>
+<li>Między urządzeniami terminarz przenosi się zaszyfrowaną kopią zapasową, ręcznie</li>
+</ul>
+
+<i>To tłumaczenie przygotował twórca aplikacji z pomocą narzędzi automatycznych; nie sprawdził go jeszcze rodzimy użytkownik języka. Coś brzmi nie tak? Zgłoś to: https://github.com/gitubpatrice/AGENDA-TECH/issues</i>

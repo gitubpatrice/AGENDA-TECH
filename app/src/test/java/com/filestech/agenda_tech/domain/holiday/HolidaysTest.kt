@@ -9,8 +9,8 @@ import java.time.LocalDate
 
 /**
  * The holidays computed here against an independent reference: python-holidays 0.106, every national
- * holiday of the eleven countries from 1990 to 2060, generated into `holidays/reference-1990-2060.txt`
- * (Brazil added later, from the same version: two holidays on one day are two lines, by name;
+ * holiday of the twelve countries from 1990 to 2060, generated into `holidays/reference-1990-2060.txt`
+ * (Brazil and Poland added later, from the same version: two holidays on one day are two lines, by name;
  * tools/make-holiday-references.py checks it still comes out the same). A region's: RegionalHolidaysTest.
  * Every date, every name, every substitute day must match — a holiday missing, one too many, one on the
  * wrong day or under the wrong name fails.
@@ -63,11 +63,12 @@ class HolidaysTest {
         val REFERENCE: List<Pair<HolidayCountry, Holiday>> =
             HolidayReference.read("/holidays/reference-1990-2060.txt").map { line ->
                 val country = HolidayCountry.valueOf(line.owner)
-                // The reference calls the American one "Labor Day" too; ours is its own holiday.
-                val name = if (country == HolidayCountry.US && line.label == "Labor Day") {
-                    HolidayName.LABOR_DAY_US
-                } else {
-                    HolidayReference.name(line.label, line)
+                val name = when {
+                    // The reference calls the American one "Labor Day" too; ours is its own holiday.
+                    country == HolidayCountry.US && line.label == "Labor Day" -> HolidayName.LABOR_DAY_US
+                    // The Polish law's name for the 1st of May is "National Day"; everyone calls it Labour Day.
+                    country == HolidayCountry.PL && line.label == "National Day" -> HolidayName.LABOUR_DAY
+                    else -> HolidayReference.name(line.label, line)
                 }
                 country to Holiday(line.date, name, line.observed)
             }

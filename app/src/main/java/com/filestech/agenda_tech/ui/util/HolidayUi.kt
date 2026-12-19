@@ -194,4 +194,6 @@ private val HolidayName.label: Int
         HolidayName.ST_ANDREW -> R.string.holiday_st_andrew
         HolidayName.ST_PATRICK -> R.string.holiday_st_patrick
         HolidayName.BATTLE_OF_THE_BOYNE -> R.string.holiday_battle_of_the_boyne
+        HolidayName.CHRISTMAS_EVE -> R.string.holiday_christmas_eve
+        HolidayName.POLISH_INDEPENDENCE_CENTENARY -> R.string.holiday_polish_independence_centenary
     }

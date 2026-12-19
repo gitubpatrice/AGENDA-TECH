@@ -33,13 +33,13 @@ The APK is **universal** (works on every device, no variant to pick) and **signe
   app sends nothing itself.
 - **Undo a deletion**: "Undo" in the bar brings back the event, its reminders, or the date taken out
   of a series.
-- **Public holidays** of eleven countries (Austria, Belgium, Brazil, France, Germany, Italy,
-  Luxembourg, Spain, Switzerland, the United Kingdom, the United States), worked out on the phone, off
-  by default — and, if you choose one, a **region**'s own: a German Land, a Swiss canton, Alsace-Moselle
-  or an overseas department of France, England and Wales, Scotland or Northern Ireland (only those kept
-  across the whole region). Checked day by day from 1990 (1991 for Germany, 2008 for Spain) to 2060
-  against an independent reference. With them, the **bridge days**: the one or two working days to
-  take off to join a holiday to a weekend, this year and the next.
+- **Public holidays** of twelve countries (Austria, Belgium, Brazil, France, Germany, Italy,
+  Luxembourg, Poland, Spain, Switzerland, the United Kingdom, the United States), worked out on the
+  phone, off by default — and, if you choose one, a **region**'s own: a German Land, a Swiss canton,
+  Alsace-Moselle or an overseas department of France, England and Wales, Scotland or Northern Ireland
+  (only those kept across the whole region). Checked day by day from 1990 (1991 for Germany, 2008 for
+  Spain) to 2060 against an independent reference. With them, the **bridge days**: the one or two
+  working days to take off to join a holiday to a weekend, this year and the next.
 - **Recurrence** (RFC 5545): daily / weekly (chosen days) / monthly — on a day number, by position
   (the second Tuesday, the last Friday) or on the last day — / yearly, with interval, ending after N
   occurrences or on a date, and **editing/deleting a single occurrence** (the iCalendar
@@ -67,7 +67,7 @@ The APK is **universal** (works on every device, no variant to pick) and **signe
 - **Search** across the whole calendar (title, description, place, address, city) — accent- and
   case-insensitive: "reunion" finds "Réunion".
 - **Optional lock** with a PIN and/or biometrics.
-- **Dark theme** (GitHub-styled), home-screen **widgets**, in English, French, German, Italian, Spanish, Brazilian Portuguese and Dutch (corrections welcome: [TRANSLATING.md](TRANSLATING.md)).
+- **Dark theme** (GitHub-styled), home-screen **widgets**, in English, French, German, Italian, Spanish, Brazilian Portuguese, Dutch and Polish (corrections welcome: [TRANSLATING.md](TRANSLATING.md)).
 
 ## Privacy
 

@@ -35,13 +35,14 @@ L'APK est **universel** (fonctionne sur tous les appareils, pas de variante à c
   de votre choix — l'app n'envoie rien elle-même.
 - **Annuler une suppression** : « Annuler » dans le bandeau rétablit l'événement, ses rappels, ou la
   date retirée d'une série.
-- **Jours fériés** de onze pays (Allemagne, Autriche, Belgique, Brésil, Espagne, États-Unis, France,
-  Italie, Luxembourg, Royaume-Uni, Suisse), calculés sur le téléphone, désactivés par défaut — et, si
-  vous en choisissez une, ceux d'une **région** : un Land allemand, un canton suisse, l'Alsace-Moselle
-  ou un département d'outre-mer, l'Angleterre et le pays de Galles, l'Écosse ou l'Irlande du Nord
-  (seulement ceux valables dans toute la région). Vérifiés jour par jour de 1990 (1991 pour
-  l'Allemagne, 2008 pour l'Espagne) à 2060 contre une référence indépendante. Avec eux, les **ponts** : le ou les deux jours ouvrés à poser pour relier un
-  férié au week-end, cette année et la suivante.
+- **Jours fériés** de douze pays (Allemagne, Autriche, Belgique, Brésil, Espagne, États-Unis, France,
+  Italie, Luxembourg, Pologne, Royaume-Uni, Suisse), calculés sur le téléphone, désactivés par défaut —
+  et, si vous en choisissez une, ceux d'une **région** : un Land allemand, un canton suisse,
+  l'Alsace-Moselle ou un département d'outre-mer, l'Angleterre et le pays de Galles, l'Écosse ou
+  l'Irlande du Nord (seulement ceux valables dans toute la région). Vérifiés jour par jour de 1990
+  (1991 pour l'Allemagne, 2008 pour l'Espagne) à 2060 contre une référence indépendante. Avec eux, les
+  **ponts** : le ou les deux jours ouvrés à poser pour relier un férié au week-end, cette année et la
+  suivante.
 - **Récurrences** (RFC 5545) : quotidienne / hebdo (jours choisis) / mensuelle — à date fixe, par
   position (le deuxième mardi, le dernier vendredi) ou le dernier jour — / annuelle, avec
   intervalle, fin après N occurrences ou à une date, et **modification/suppression d'une seule
@@ -71,7 +72,7 @@ L'APK est **universel** (fonctionne sur tous les appareils, pas de variante à c
 - **Recherche** dans tout l'agenda (titre, description, lieu, adresse, ville) — insensible aux
   accents et à la casse : « reunion » trouve « Réunion ».
 - **Verrou optionnel** par code PIN et/ou biométrie.
-- **Thème sombre** (style GitHub), **widgets** écran d'accueil, en français, anglais, allemand, italien, espagnol, portugais du Brésil et néerlandais (corrections bienvenues : [TRANSLATING.md](TRANSLATING.md)).
+- **Thème sombre** (style GitHub), **widgets** écran d'accueil, en français, anglais, allemand, italien, espagnol, portugais du Brésil, néerlandais et polonais (corrections bienvenues : [TRANSLATING.md](TRANSLATING.md)).
 
 ## Confidentialité
 

@@ -78,6 +78,10 @@ internal object HolidayReference {
         "All Souls' Day" to HolidayName.ALL_SOULS,
         "Republic Proclamation Day" to HolidayName.REPUBLIC_PROCLAMATION,
         "National Day of Zumbi and Black Awareness" to HolidayName.BLACK_CONSCIOUSNESS_DAY,
+        "National Day of the Third of May" to HolidayName.CONSTITUTION_DAY,
+        "National Independence Day" to HolidayName.INDEPENDENCE_DAY,
+        "National Independence Day - 100th anniversary" to HolidayName.POLISH_INDEPENDENCE_CENTENARY,
+        "Christmas Eve" to HolidayName.CHRISTMAS_EVE,
         // The regions'.
         "Women's Day" to HolidayName.WOMENS_DAY,
         "75th anniversary of the liberation from Nazism and the end of the Second World War in Europe" to

@@ -271,6 +271,7 @@
     <string name="holiday_assumption">Maria-Tenhemelopneming</string>
     <string name="holiday_all_saints">Allerheiligen</string>
     <string name="holiday_immaculate_conception">Onbevlekte Ontvangenis</string>
+    <string name="holiday_christmas_eve">Kerstavond</string>
     <string name="holiday_christmas">Kerstmis</string>
     <string name="holiday_st_stephen">Sint-Stefanus</string>
     <string name="holiday_second_christmas_day">Tweede Kerstdag</string>
@@ -287,6 +288,7 @@
     <string name="holiday_st_francis">Sint-Franciscus van Assisi</string>
     <string name="holiday_national_unity_day">Dag van de Nationale Eenheid</string>
     <string name="holiday_italian_unification">150 jaar Italiaanse eenwording</string>
+    <string name="holiday_polish_independence_centenary">100 jaar Poolse onafhankelijkheid</string>
     <string name="holiday_constitution_day">Dag van de Grondwet</string>
     <string name="holiday_early_may_bank_holiday">Feestdag begin mei</string>
     <string name="holiday_spring_bank_holiday">Voorjaarsfeestdag</string>
@@ -392,7 +394,7 @@
     <string name="about_feat_views_label">Maand-, week-, dag- en agendaweergave</string>
     <string name="about_feat_views_desc">Veeg van maand naar maand, toon ze als stippen, titels of één regel per dag, spring terug naar vandaag, meerdere kalenders.</string>
     <string name="about_feat_holidays_label">Feestdagen</string>
-    <string name="about_feat_holidays_desc">Die van elf landen, berekend op de telefoon: België, Brazilië, Duitsland, Frankrijk, Italië, Luxemburg, Oostenrijk, Spanje, de Verenigde Staten, het Verenigd Koninkrijk en Zwitserland. En de brugdagen: de werkdagen die je vrij neemt om er een lang weekend van te maken.</string>
+    <string name="about_feat_holidays_desc">Die van twaalf landen, berekend op de telefoon: België, Brazilië, Duitsland, Frankrijk, Italië, Luxemburg, Oostenrijk, Polen, Spanje, de Verenigde Staten, het Verenigd Koninkrijk en Zwitserland. En de brugdagen: de werkdagen die je vrij neemt om er een lang weekend van te maken.</string>
     <string name="about_feat_share_label">Delen en kaarten</string>
     <string name="about_feat_share_desc">Deel een afspraak als tekst of als .ics-bestand, open het adres in je kaartenapp — jij kiest de app, Agenda Tech verstuurt zelf niets. Per ongeluk verwijderd? Ongedaan maken zet de afspraak terug.</string>
     <string name="about_feat_recurrence_label">Terugkerende afspraken</string>
@@ -409,8 +411,8 @@
     <string name="about_feat_encryption_desc">De hele database is versleuteld met AES-256; de sleutel verlaat nooit de beveiligde hardware van het apparaat.</string>
     <string name="about_feat_theme_label">Lichte en donkere thema\'s</string>
     <string name="about_feat_theme_desc">Volgt het systeem, of stel er zelf een in. Weeknummers, eerste dag van de week, standaardkleur.</string>
-    <string name="about_feat_languages_label">Zeven talen</string>
-    <string name="about_feat_languages_desc">Engels, Frans, Duits, Italiaans, Spaans, Braziliaans Portugees en Nederlands — per app te kiezen vanaf Android 13.</string>
+    <string name="about_feat_languages_label">Acht talen</string>
+    <string name="about_feat_languages_desc">Engels, Frans, Duits, Italiaans, Spaans, Braziliaans Portugees, Nederlands en Pools — per app te kiezen vanaf Android 13.</string>
 
     <!-- About · Security -->
     <string name="about_security_title">Beveiliging</string>

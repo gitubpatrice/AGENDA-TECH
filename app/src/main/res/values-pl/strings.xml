@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Polish. Source of truth: values/strings.xml (English). Informal address, as in Android in Polish,
+     and never a form that gives the user a gender ("Wysłano", not "wysłałeś/wysłałaś"). Produced by the
+     maintainer with machine assistance, not yet reviewed by a native speaker: see TRANSLATING.md. -->
+<resources>
+    <string name="app_name">Agenda Tech</string>
+
+    <!-- View switcher -->
+    <string name="view_month">Miesiąc</string>
+    <string name="view_week">Tydzień</string>
+    <string name="view_day">Dzień</string>
+    <string name="view_agenda">Agenda</string>
+    <string name="agenda_empty">Brak nadchodzących wydarzeń</string>
+    <string name="day_previous">Poprzedni dzień</string>
+    <string name="day_next">Następny dzień</string>
+    <string name="week_previous">Poprzedni tydzień</string>
+    <string name="week_next">Następny tydzień</string>
+    <string name="week_all_day_expand">Pokaż wszystkie wydarzenia całodniowe</string>
+    <string name="week_all_day_collapse">Pokaż mniej wydarzeń całodniowych</string>
+
+    <!-- First-run default calendar -->
+    <string name="default_calendar_name">Osobisty</string>
+
+    <!-- Import / export (.ics) -->
+    <string name="menu_more">Więcej</string>
+    <string name="menu_import_ics">Importuj .ics…</string>
+    <string name="menu_export_ics">Eksportuj .ics…</string>
+    <!-- Polish plurals (CLDR): `one` is exactly 1; `few` 2–4, 22–24, 32–34…; `many` 0, 5–21, 25–31…;
+         `other` the fractions, which take the genitive singular. All four are required. -->
+    <plurals name="ics_export_ok">
+        <item quantity="one">Wyeksportowano %1$d wydarzenie</item>
+        <item quantity="few">Wyeksportowano %1$d wydarzenia</item>
+        <item quantity="many">Wyeksportowano %1$d wydarzeń</item>
+        <item quantity="other">Wyeksportowano %1$d wydarzenia</item>
+    </plurals>
+    <plurals name="ics_import_ok">
+        <item quantity="one">Zaimportowano %1$d wydarzenie</item>
+        <item quantity="few">Zaimportowano %1$d wydarzenia</item>
+        <item quantity="many">Zaimportowano %1$d wydarzeń</item>
+        <item quantity="other">Zaimportowano %1$d wydarzenia</item>
+    </plurals>
+    <plurals name="import_first_date_only">
+        <item quantity="one">%1$d wydarzenie cykliczne używa reguły, której Agenda Tech nie potrafi odtworzyć: zaimportowano tylko jego pierwszą datę albo, jeśli było już w terminarzu, pozostawiono je bez zmian.</item>
+        <item quantity="few">%1$d wydarzenia cykliczne używają reguły, której Agenda Tech nie potrafi odtworzyć: zaimportowano tylko ich pierwszą datę albo, jeśli były już w terminarzu, pozostawiono je bez zmian.</item>
+        <item quantity="many">%1$d wydarzeń cyklicznych używa reguły, której Agenda Tech nie potrafi odtworzyć: zaimportowano tylko ich pierwszą datę albo, jeśli były już w terminarzu, pozostawiono je bez zmian.</item>
+        <item quantity="other">%1$d wydarzenia cyklicznego używa reguły, której Agenda Tech nie potrafi odtworzyć: zaimportowano tylko jego pierwszą datę albo, jeśli było już w terminarzu, pozostawiono je bez zmian.</item>
+    </plurals>
+    <string name="ics_error">Nie udało się odczytać pliku kalendarza</string>
+    <string name="ics_import_too_many">Ten plik zawiera więcej wydarzeń, niż przyjmuje aplikacja (maksimum: %1$d). Podziel go i zaimportuj części osobno.</string>
+
+    <!-- Month view -->
+    <string name="month_today">Dzisiaj</string>
+    <string name="month_previous">Poprzedni miesiąc</string>
+    <string name="month_next">Następny miesiąc</string>
+    <string name="month_add_event">Dodaj wydarzenie</string>
+    <string name="month_no_events">Brak wydarzeń w tym dniu</string>
+    <string name="month_all_day">Cały dzień</string>
+    <string name="month_display_button">Widok miesiąca: %1$s</string>
+    <string name="month_display_dots">Kropki</string>
+    <string name="month_display_titles">Tytuły</string>
+    <string name="month_display_rows">Jeden wiersz na dzień</string>
+    <string name="month_display_pinch_hint">Wskazówka: aby zmienić widok, zsuń lub rozsuń dwa palce na miesiącu</string>
+    <string name="month_pick_date">Przejdź do daty</string>
+    <plurals name="month_day_events">
+        <item quantity="one">%1$d wydarzenie</item>
+        <item quantity="few">%1$d wydarzenia</item>
+        <item quantity="many">%1$d wydarzeń</item>
+        <item quantity="other">%1$d wydarzenia</item>
+    </plurals>
+    <plurals name="month_more_events">
+        <item quantity="one">Jeszcze %1$d wydarzenie</item>
+        <item quantity="few">Jeszcze %1$d wydarzenia</item>
+        <item quantity="many">Jeszcze %1$d wydarzeń</item>
+        <item quantity="other">Jeszcze %1$d wydarzenia</item>
+    </plurals>
+
+    <!-- Event editor -->
+    <string name="editor_new_title">Nowe wydarzenie</string>
+    <string name="editor_edit_title">Edytuj wydarzenie</string>
+    <string name="editor_save">Zapisz</string>
+    <string name="editor_delete">Usuń</string>
+    <string name="editor_duplicate">Duplikuj</string>
+    <string name="editor_share_text">Udostępnij jako tekst…</string>
+    <string name="editor_share_ics">Udostępnij .ics…</string>
+    <!-- Title given to the unsaved copy; %1$s is the original title. -->
+    <string name="editor_duplicate_title">%1$s (kopia)</string>
+    <string name="editor_back">Wstecz</string>
+    <string name="editor_title_label">Tytuł</string>
+    <string name="editor_all_day">Cały dzień</string>
+    <string name="editor_calendar">Kalendarz</string>
+    <string name="editor_starts">Początek</string>
+    <string name="editor_ends">Koniec</string>
+    <string name="editor_recurrence">Powtarzanie</string>
+    <string name="editor_color">Kolor</string>
+    <string name="color_name_calendar">Kolor kalendarza</string>
+    <string name="color_name_blueberry">Niebieski</string>
+    <string name="color_name_peacock">Jasnoniebieski</string>
+    <string name="color_name_basil">Ciemnozielony</string>
+    <string name="color_name_sage">Zielony</string>
+    <string name="color_name_banana">Żółty</string>
+    <string name="color_name_tangerine">Pomarańczowy</string>
+    <string name="color_name_tomato">Czerwony</string>
+    <string name="color_name_flamingo">Różowy</string>
+    <string name="color_name_grape">Fioletowy</string>
+    <string name="color_name_lavender">Lawendowy</string>
+    <string name="color_name_graphite">Szary</string>
+    <string name="scope_edit_title">Edytuj wydarzenie cykliczne</string>
+    <string name="scope_delete_title">Usuń wydarzenie cykliczne</string>
+    <string name="scope_this_occurrence">Tylko to wydarzenie</string>
+    <string name="scope_whole_series">Wszystkie wydarzenia z serii</string>
+    <string name="editor_description">Opis</string>
+    <string name="editor_location">Miejsce</string>
+    <string name="editor_address">Adres</string>
+    <string name="editor_postal_code">Kod pocztowy</string>
+    <string name="editor_city">Miasto</string>
+    <string name="editor_gps">Współrzędne GPS</string>
+    <string name="editor_gps_hint">44.0512, 5.0489</string>
+    <string name="editor_gps_help">Szerokość, długość geograficzna – dotknij pinezki, aby otworzyć aplikację z mapami</string>
+    <string name="editor_gps_open">Otwórz na mapie</string>
+    <string name="map_no_app">Brak aplikacji z mapami na tym telefonie</string>
+    <string name="editor_error_blank_title">Tytuł jest wymagany</string>
+    <string name="editor_error_end_before_start">Koniec musi być późniejszy niż początek</string>
+    <string name="editor_error_delete_failed">Nie udało się usunąć wydarzenia. Nic nie zostało usunięte – spróbuj ponownie.</string>
+    <string name="event_deleted">Usunięto wydarzenie</string>
+    <string name="action_undo">Cofnij</string>
+    <string name="event_restore_failed">Nie udało się przywrócić wydarzenia.</string>
+    <string name="editor_error_save_failed">Nie udało się zapisać wydarzenia</string>
+    <string name="editor_ok">OK</string>
+    <string name="editor_cancel">Anuluj</string>
+
+    <!-- Recurrence options -->
+    <string name="recurrence_none">Nie powtarza się</string>
+    <string name="recurrence_daily">Codziennie</string>
+    <string name="recurrence_weekly">Co tydzień</string>
+    <string name="recurrence_monthly">Co miesiąc</string>
+    <string name="recurrence_yearly">Co rok</string>
+
+    <!-- Advanced recurrence: "Co [2] tygodnie", the number in the field between the two words. -->
+    <string name="recurrence_every_days">Co</string>
+    <string name="recurrence_every_weeks">Co</string>
+    <string name="recurrence_every_months">Co</string>
+    <string name="recurrence_every_years">Co</string>
+    <plurals name="recurrence_unit_days">
+        <item quantity="one">dzień</item>
+        <item quantity="few">dni</item>
+        <item quantity="many">dni</item>
+        <item quantity="other">dnia</item>
+    </plurals>
+    <plurals name="recurrence_unit_weeks">
+        <item quantity="one">tydzień</item>
+        <item quantity="few">tygodnie</item>
+        <item quantity="many">tygodni</item>
+        <item quantity="other">tygodnia</item>
+    </plurals>
+    <plurals name="recurrence_unit_months">
+        <item quantity="one">miesiąc</item>
+        <item quantity="few">miesiące</item>
+        <item quantity="many">miesięcy</item>
+        <item quantity="other">miesiąca</item>
+    </plurals>
+    <plurals name="recurrence_unit_years">
+        <item quantity="one">rok</item>
+        <item quantity="few">lata</item>
+        <item quantity="many">lat</item>
+        <item quantity="other">roku</item>
+    </plurals>
+    <string name="recurrence_ends_label">Zakończenie</string>
+    <string name="recurrence_end_never">Nigdy</string>
+    <string name="recurrence_end_after">Po</string>
+    <!-- "Po [5] wystąpieniach": the locative, which "po" calls for. -->
+    <plurals name="recurrence_occurrences">
+        <item quantity="one">wystąpieniu</item>
+        <item quantity="few">wystąpieniach</item>
+        <item quantity="many">wystąpieniach</item>
+        <item quantity="other">wystąpienia</item>
+    </plurals>
+    <string name="recurrence_end_on">Dnia</string>
+    <!-- Monthly series: one whole phrase per position and weekday (see the English file): the ordinal
+         agrees with the weekday, "W pierwszy wtorek" but "W pierwszą środę". -->
+    <string name="recurrence_monthly_on_day">%1$d. dnia miesiąca</string>
+    <string name="recurrence_monthly_last_day">Ostatniego dnia miesiąca</string>
+    <string name="recurrence_monthly_first_monday">W pierwszy poniedziałek</string>
+    <string name="recurrence_monthly_first_tuesday">W pierwszy wtorek</string>
+    <string name="recurrence_monthly_first_wednesday">W pierwszą środę</string>
+    <string name="recurrence_monthly_first_thursday">W pierwszy czwartek</string>
+    <string name="recurrence_monthly_first_friday">W pierwszy piątek</string>
+    <string name="recurrence_monthly_first_saturday">W pierwszą sobotę</string>
+    <string name="recurrence_monthly_first_sunday">W pierwszą niedzielę</string>
+    <string name="recurrence_monthly_second_monday">W drugi poniedziałek</string>
+    <string name="recurrence_monthly_second_tuesday">W drugi wtorek</string>
+    <string name="recurrence_monthly_second_wednesday">W drugą środę</string>
+    <string name="recurrence_monthly_second_thursday">W drugi czwartek</string>
+    <string name="recurrence_monthly_second_friday">W drugi piątek</string>
+    <string name="recurrence_monthly_second_saturday">W drugą sobotę</string>
+    <string name="recurrence_monthly_second_sunday">W drugą niedzielę</string>
+    <string name="recurrence_monthly_third_monday">W trzeci poniedziałek</string>
+    <string name="recurrence_monthly_third_tuesday">W trzeci wtorek</string>
+    <string name="recurrence_monthly_third_wednesday">W trzecią środę</string>
+    <string name="recurrence_monthly_third_thursday">W trzeci czwartek</string>
+    <string name="recurrence_monthly_third_friday">W trzeci piątek</string>
+    <string name="recurrence_monthly_third_saturday">W trzecią sobotę</string>
+    <string name="recurrence_monthly_third_sunday">W trzecią niedzielę</string>
+    <string name="recurrence_monthly_fourth_monday">W czwarty poniedziałek</string>
+    <string name="recurrence_monthly_fourth_tuesday">W czwarty wtorek</string>
+    <string name="recurrence_monthly_fourth_wednesday">W czwartą środę</string>
+    <string name="recurrence_monthly_fourth_thursday">W czwarty czwartek</string>
+    <string name="recurrence_monthly_fourth_friday">W czwarty piątek</string>
+    <string name="recurrence_monthly_fourth_saturday">W czwartą sobotę</string>
+    <string name="recurrence_monthly_fourth_sunday">W czwartą niedzielę</string>
+    <string name="recurrence_monthly_fifth_monday">W piąty poniedziałek</string>
+    <string name="recurrence_monthly_fifth_tuesday">W piąty wtorek</string>
+    <string name="recurrence_monthly_fifth_wednesday">W piątą środę</string>
+    <string name="recurrence_monthly_fifth_thursday">W piąty czwartek</string>
+    <string name="recurrence_monthly_fifth_friday">W piąty piątek</string>
+    <string name="recurrence_monthly_fifth_saturday">W piątą sobotę</string>
+    <string name="recurrence_monthly_fifth_sunday">W piątą niedzielę</string>
+    <string name="recurrence_monthly_last_monday">W ostatni poniedziałek</string>
+    <string name="recurrence_monthly_last_tuesday">W ostatni wtorek</string>
+    <string name="recurrence_monthly_last_wednesday">W ostatnią środę</string>
+    <string name="recurrence_monthly_last_thursday">W ostatni czwartek</string>
+    <string name="recurrence_monthly_last_friday">W ostatni piątek</string>
+    <string name="recurrence_monthly_last_saturday">W ostatnią sobotę</string>
+    <string name="recurrence_monthly_last_sunday">W ostatnią niedzielę</string>
+
+    <!-- Reminders -->
+    <string name="editor_reminders">Przypomnienia</string>
+    <string name="editor_add_reminder">Dodaj przypomnienie</string>
+    <string name="editor_remove_reminder">Usuń przypomnienie</string>
+    <string name="reminder_at_time">W chwili rozpoczęcia</string>
+    <string name="reminder_minutes">%1$d min przed</string>
+    <string name="reminder_hours">%1$d godz. przed</string>
+    <plurals name="reminder_days">
+        <item quantity="one">%1$d dzień przed</item>
+        <item quantity="few">%1$d dni przed</item>
+        <item quantity="many">%1$d dni przed</item>
+        <item quantity="other">%1$d dnia przed</item>
+    </plurals>
+    <string name="reminder_custom">Własne…</string>
+    <string name="reminder_custom_amount">Czas przed wydarzeniem</string>
+    <string name="reminder_custom_duplicate">To przypomnienie już istnieje</string>
+    <string name="reminder_custom_too_far">Najwyżej 28 dni przed wydarzeniem</string>
+    <string name="reminder_unit_minutes">Minuty</string>
+    <string name="reminder_unit_hours">Godziny</string>
+    <string name="reminder_unit_days">Dni</string>
+    <string name="reminder_channel_name">Przypomnienia o wydarzeniach</string>
+    <string name="reminder_channel_desc">Powiadomienia z przypomnieniami terminarza</string>
+    <string name="reminder_notifications_blocked_title">Przypomnienia nie będą wyświetlane</string>
+    <string name="reminder_notifications_blocked_body">To przypomnienie jest zapisane i zostanie ponownie ustawione po restarcie telefonu, ale Agenda Tech nie ma zgody na wyświetlanie powiadomień, więc w wyznaczonej chwili nic się nie pojawi.</string>
+    <string name="reminder_notifications_blocked_action">Zezwól na powiadomienia</string>
+
+    <!-- Home-screen widget -->
+    <string name="widget_description">Dzisiejsza data i nadchodzące wydarzenia</string>
+    <string name="widget_icon_description">Mała ikona z datą: dzień tygodnia, dzień i miesiąc</string>
+    <string name="widget_no_events">Brak nadchodzących wydarzeń</string>
+
+    <!-- Settings -->
+    <string name="menu_settings">Ustawienia</string>
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_section_appearance">Wygląd</string>
+    <string name="settings_theme">Motyw</string>
+    <string name="theme_system">Automatyczny</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="settings_week_start">Pierwszy dzień tygodnia</string>
+    <string name="week_start_system">Automatycznie</string>
+    <string name="week_start_monday">Poniedziałek</string>
+    <string name="week_start_saturday">Sobota</string>
+    <string name="week_start_sunday">Niedziela</string>
+    <string name="settings_show_week_numbers">Pokazuj numery tygodni</string>
+    <string name="settings_holidays">Święta</string>
+    <string name="settings_holidays_none">Brak</string>
+    <string name="settings_holidays_sub">Święta ogólnokrajowe, obliczane w telefonie.</string>
+    <string name="settings_holidays_sub_ch">Tylko cztery święta obchodzone we wszystkich kantonach: wybierz swój kanton, aby dodać jego święta.</string>
+    <string name="settings_holidays_sub_region">Święta ogólnokrajowe i regionalne, obliczane w telefonie.</string>
+    <string name="settings_holidays_region">Region</string>
+    <string name="settings_holidays_region_none">Cały kraj</string>
+    <string name="settings_holidays_region_none_sub">Wybierz swój region, aby dodać jego święta.</string>
+    <string name="settings_holidays_region_sub">Święta obchodzone w całym regionie; święta pojedynczych miejscowości nie są pokazywane.</string>
+    <string name="settings_bridges">Długie weekendy</string>
+    <string name="settings_bridges_sub">Dni robocze, w które warto wziąć wolne, aby ze święta zrobić długi weekend.</string>
+    <string name="holiday_observed">%1$s (dzień wolny w zamian)</string>
+    <string name="holiday_new_year">Nowy Rok</string>
+    <string name="holiday_epiphany">Święto Trzech Króli</string>
+    <string name="holiday_good_friday">Wielki Piątek</string>
+    <string name="holiday_easter_sunday">Niedziela Wielkanocna</string>
+    <string name="holiday_easter_monday">Poniedziałek Wielkanocny</string>
+    <string name="holiday_labour_day">Święto Pracy</string>
+    <string name="holiday_ascension">Wniebowstąpienie Pańskie</string>
+    <string name="holiday_whit_sunday">Zielone Świątki</string>
+    <string name="holiday_whit_monday">Drugi dzień Zielonych Świątek</string>
+    <string name="holiday_corpus_christi">Boże Ciało</string>
+    <string name="holiday_assumption">Wniebowzięcie NMP</string>
+    <string name="holiday_all_saints">Wszystkich Świętych</string>
+    <string name="holiday_immaculate_conception">Niepokalane Poczęcie NMP</string>
+    <string name="holiday_christmas_eve">Wigilia Bożego Narodzenia</string>
+    <string name="holiday_christmas">Boże Narodzenie</string>
+    <string name="holiday_st_stephen">Dzień św. Szczepana</string>
+    <string name="holiday_second_christmas_day">Drugi dzień Bożego Narodzenia</string>
+    <string name="holiday_boxing_day">Boxing Day</string>
+    <string name="holiday_national_day">Święto narodowe</string>
+    <string name="holiday_victory_1945">Dzień Zwycięstwa</string>
+    <string name="holiday_armistice_1918">Rocznica rozejmu z 1918 r.</string>
+    <string name="holiday_europe_day">Dzień Europy</string>
+    <string name="holiday_german_unity_day">Dzień Jedności Niemiec</string>
+    <string name="holiday_reformation_day">Święto Reformacji</string>
+    <string name="holiday_repentance_day">Dzień Pokuty i Modlitwy</string>
+    <string name="holiday_liberation_day">Dzień Wyzwolenia</string>
+    <string name="holiday_republic_day">Święto Republiki</string>
+    <string name="holiday_st_francis">Święto św. Franciszka z Asyżu</string>
+    <string name="holiday_national_unity_day">Dzień Jedności Narodowej</string>
+    <string name="holiday_italian_unification">150 lat zjednoczenia Włoch</string>
+    <string name="holiday_polish_independence_centenary">100 lat niepodległości Polski</string>
+    <string name="holiday_constitution_day">Święto Konstytucji</string>
+    <string name="holiday_early_may_bank_holiday">Święto bankowe na początku maja</string>
+    <string name="holiday_spring_bank_holiday">Wiosenne święto bankowe</string>
+    <string name="holiday_special_bank_holiday">Nadzwyczajne święto bankowe</string>
+    <string name="holiday_martin_luther_king_day">Dzień Martina Luthera Kinga</string>
+    <string name="holiday_washingtons_birthday">Urodziny Waszyngtona</string>
+    <string name="holiday_memorial_day">Dzień Pamięci</string>
+    <string name="holiday_juneteenth">Juneteenth</string>
+    <string name="holiday_independence_day">Święto Niepodległości</string>
+    <string name="holiday_labor_day_us">Święto Pracy</string>
+    <string name="holiday_columbus_day">Dzień Kolumba</string>
+    <string name="holiday_veterans_day">Dzień Weteranów</string>
+    <string name="holiday_thanksgiving">Święto Dziękczynienia</string>
+    <string name="holiday_tiradentes">Dzień Tiradentesa</string>
+    <string name="holiday_our_lady_of_aparecida">Matki Bożej z Aparecidy</string>
+    <string name="holiday_all_souls">Dzień Zaduszny</string>
+    <string name="holiday_republic_proclamation">Proklamowanie Republiki</string>
+    <string name="holiday_black_consciousness_day">Dzień Świadomości Czarnych</string>
+    <string name="holiday_womens_day">Międzynarodowy Dzień Kobiet</string>
+    <string name="holiday_world_childrens_day">Światowy Dzień Dziecka</string>
+    <string name="holiday_east_german_uprising">Rocznica powstania z 1953 r.</string>
+    <string name="holiday_st_berchtold">Dzień św. Berchtolda</string>
+    <string name="holiday_st_joseph">Dzień św. Józefa</string>
+    <string name="holiday_nafels_pilgrimage">Pielgrzymka do Näfels</string>
+    <string name="holiday_geneva_fast">Post genewski</string>
+    <string name="holiday_restoration_of_the_republic">Przywrócenie Republiki</string>
+    <string name="holiday_st_nicholas_of_flue">Dzień św. Mikołaja z Flüe</string>
+    <string name="holiday_federal_fast_monday">Poniedziałek po federalnym dniu pokuty</string>
+    <string name="holiday_sts_peter_and_paul">Dzień Świętych Piotra i Pawła</string>
+    <string name="holiday_abolition_of_slavery">Zniesienie niewolnictwa</string>
+    <string name="holiday_summer_bank_holiday">Letnie święto bankowe</string>
+    <string name="holiday_january_second">2 stycznia</string>
+    <string name="holiday_st_andrew">Dzień św. Andrzeja</string>
+    <string name="holiday_st_patrick">Dzień św. Patryka</string>
+    <string name="holiday_battle_of_the_boyne">Rocznica bitwy nad Boyne</string>
+    <!-- Bridge days: Polish speaks of the long weekend itself, not of the day that makes it. -->
+    <string name="bridges_title">Długie weekendy</string>
+    <string name="bridges_take">Weź wolne: %1$s</string>
+    <plurals name="bridges_rest">
+        <item quantity="one">%1$d dzień wolny z rzędu: %2$s – %3$s</item>
+        <item quantity="few">%1$d dni wolne z rzędu: %2$s – %3$s</item>
+        <item quantity="many">%1$d dni wolnych z rzędu: %2$s – %3$s</item>
+        <item quantity="other">%1$d dnia wolnego z rzędu: %2$s – %3$s</item>
+    </plurals>
+    <string name="bridges_none">W roku %1$d nie ma już okazji do długiego weekendu.</string>
+    <string name="bridges_note">Obliczone na podstawie świąt wybranego kraju (i regionu, jeśli go wybierzesz), przy wolnych sobotach i niedzielach. Nie uwzględniono świąt pojedynczych miejscowości ani twojego rozkładu pracy: sprawdź to, zanim poprosisz o urlop.</string>
+    <string name="bridges_no_country">Aby zobaczyć długie weekendy, wybierz kraj w ustawieniach, w pozycji „Święta”.</string>
+    <string name="settings_language">Język aplikacji</string>
+    <string name="settings_language_sub">Otwiera ekran Androida z językiem tej aplikacji. Agenda Tech używa języka telefonu, chyba że wybierzesz tam inny.</string>
+    <string name="settings_section_events">Wydarzenia</string>
+    <string name="settings_default_color">Domyślny kolor wydarzeń</string>
+    <string name="settings_default_duration">Domyślny czas trwania</string>
+    <string name="settings_default_reminder">Domyślne przypomnienie</string>
+    <string name="reminder_off">Brak</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d godz.</string>
+    <string name="settings_section_notifications">Powiadomienia z przypomnieniami</string>
+    <string name="settings_notif_sound">Dźwięk</string>
+    <string name="settings_notif_ringtone">Dźwięk przypomnienia</string>
+    <string name="settings_notif_ringtone_default">Domyślny systemowy</string>
+    <string name="settings_notif_sound_reset">Przywróć dźwięk systemowy</string>
+    <string name="settings_notif_vibrate">Wibracje</string>
+    <string name="settings_notif_lockscreen">Pokazuj na ekranie blokady</string>
+    <!-- Title of the snooze delay setting; the chosen delay ("10 min") shows next to it, and on the
+         notification's button (reminder_snooze). -->
+    <string name="settings_snooze">Czas odłożenia</string>
+    <string name="settings_notif_system">Otwórz systemowe ustawienia powiadomień</string>
+    <string name="settings_section_privacy">Prywatność</string>
+    <string name="settings_flag_secure">Blokuj zrzuty ekranu</string>
+    <string name="settings_flag_secure_sub">Ukrywa treść aplikacji na ekranie ostatnich aplikacji oraz na zrzutach i nagraniach ekranu</string>
+    <string name="settings_widget_hide_titles">Ukryj tytuły w widżecie</string>
+    <string name="settings_widget_hide_titles_sub">Na ekranie głównym pokazuj tylko godziny</string>
+    <string name="settings_about">Informacje</string>
+    <string name="settings_calendars">Zarządzaj kalendarzami</string>
+
+    <!-- Calendars -->
+    <string name="calendars_title">Kalendarze</string>
+    <string name="calendars_show_events">Pokazuj wydarzenia z kalendarza %1$s</string>
+    <string name="calendar_add">Dodaj kalendarz</string>
+    <string name="calendar_name">Nazwa</string>
+    <string name="calendar_new_title">Nowy kalendarz</string>
+    <string name="calendar_edit_title">Edytuj kalendarz</string>
+    <string name="action_save">Zapisz</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_delete">Usuń</string>
+
+    <!-- About -->
+    <string name="about_tagline">Lokalny, szyfrowany terminarz – zero sieci.</string>
+    <string name="about_version">Wersja %1$s (kompilacja %2$d)</string>
+    <string name="about_website">files-tech.com</string>
+    <string name="about_source">Kod źródłowy (GitHub)</string>
+    <string name="about_license">Licencja</string>
+    <string name="about_check_update">Zobacz aktualizacje</string>
+
+    <!-- About · Privacy -->
+    <string name="about_privacy_title">Prywatność</string>
+    <string name="about_privacy_card_title">100% prywatności – zero śledzenia</string>
+    <string name="about_privacy_body">Aplikacja nie deklaruje żadnego uprawnienia dostępu do Internetu – technicznie nie jest w stanie niczego nigdzie wysłać. Twój terminarz opuszcza ten telefon tylko wtedy, gdy go udostępnisz lub wyeksportujesz.</string>
+    <string name="about_badge_no_network">Bez sieci</string>
+    <string name="about_badge_no_ads">Bez reklam</string>
+    <string name="about_badge_no_tracker">Bez śledzenia</string>
+    <string name="about_badge_no_account">Bez konta</string>
+
+    <!-- About · Features -->
+    <string name="about_features_title">Funkcje</string>
+    <string name="about_feat_views_label">Widoki Miesiąc, Tydzień, Dzień i Agenda</string>
+    <string name="about_feat_views_desc">Przesuwaj palcem między miesiącami, wyświetlaj je jako kropki, tytuły lub jeden wiersz na dzień, wracaj do dzisiejszej daty, korzystaj z wielu kalendarzy.</string>
+    <string name="about_feat_holidays_label">Święta</string>
+    <string name="about_feat_holidays_desc">Święta dwunastu krajów, obliczane w telefonie: Austrii, Belgii, Brazylii, Francji, Hiszpanii, Luksemburga, Niemiec, Polski, Stanów Zjednoczonych, Szwajcarii, Wielkiej Brytanii i Włoch. A także propozycje długich weekendów: dni robocze, w które warto wziąć wolne, aby połączyć święto z weekendem.</string>
+    <string name="about_feat_share_label">Udostępnianie i mapy</string>
+    <string name="about_feat_share_desc">Udostępnij wydarzenie jako tekst lub plik .ics, otwórz jego adres w aplikacji z mapami – aplikację wybierasz ty, Agenda Tech sama niczego nie wysyła. Wydarzenie usunięte przez pomyłkę? „Cofnij” je przywraca.</string>
+    <string name="about_feat_recurrence_label">Wydarzenia cykliczne</string>
+    <string name="about_feat_recurrence_desc">Od codziennych po coroczne, z własnymi odstępami i datą końcową; co miesiąc według daty lub pozycji (drugi wtorek, ostatni piątek, ostatni dzień) – edytuj jedno wystąpienie albo całą serię.</string>
+    <string name="about_feat_reminders_label">Przypomnienia</string>
+    <string name="about_feat_reminders_desc">Dokładne alarmy, własny czas, własny dzwonek. Ustawiane ponownie po restarcie telefonu.</string>
+    <string name="about_feat_import_label">Import / eksport</string>
+    <string name="about_feat_import_desc">Kopiuj wydarzenia, które są już na tym telefonie (Google, Exchange…), albo wymieniaj pliki .ics – wszystko offline.</string>
+    <string name="about_feat_widgets_label">Widżety na ekran główny</string>
+    <string name="about_feat_widgets_desc">Nadchodzące wydarzenia i mała ikona z datą.</string>
+    <string name="about_feat_lock_label">Blokada: PIN / biometria</string>
+    <string name="about_feat_lock_desc">Opcjonalna blokada całej aplikacji, z ochroną przed odgadywaniem kodu.</string>
+    <string name="about_feat_encryption_label">Szyfrowane dane</string>
+    <string name="about_feat_encryption_desc">Cała baza danych jest szyfrowana algorytmem AES-256; klucz nigdy nie opuszcza bezpiecznego sprzętu urządzenia.</string>
+    <string name="about_feat_theme_label">Jasny i ciemny motyw</string>
+    <string name="about_feat_theme_desc">Zgodny z systemem albo wybrany na stałe. Numery tygodni, pierwszy dzień tygodnia, domyślny kolor.</string>
+    <string name="about_feat_languages_label">Osiem języków</string>
+    <string name="about_feat_languages_desc">Angielski, francuski, niemiecki, włoski, hiszpański, portugalski (Brazylia), niderlandzki i polski – od Androida 13 wybierane osobno dla aplikacji.</string>
+
+    <!-- About · Security -->
+    <string name="about_security_title">Bezpieczeństwo</string>
+    <string name="about_security_card_title">Dane zaszyfrowane na urządzeniu</string>
+    <string name="about_security_body">Baza danych (SQLCipher, AES-256) jest zaszyfrowana losowym kluczem. Klucz ten jest chroniony przez Android Keystore; na urządzeniach z bezpiecznym układem ochrona jest sprzętowa, a klucza nie można wyeksportować. Bez twojego telefonu plik jest nieczytelny. Zrzuty ekranu i podgląd na ekranie ostatnich aplikacji są domyślnie zablokowane, a kopie zapasowe w chmurze wyłączone, więc terminarz nigdy nie jest kopiowany poza urządzenie.</string>
+
+    <!-- About · Permissions -->
+    <string name="about_permissions_title">Uprawnienia i ich cel</string>
+    <string name="about_perm_read_calendar">Tylko odczyt. Służy wyłącznie do skopiowania, gdy o to poprosisz, wydarzeń zapisanych już na tym telefonie. Aplikacja niczego tam nie zapisuje i niczego nigdzie nie wysyła.</string>
+    <string name="about_perm_notifications">Wyświetlanie przypomnień.</string>
+    <string name="about_perm_exact_alarm">Przypomnienie dokładnie o wyznaczonej minucie – spóźnione przypomnienie jest bezużyteczne.</string>
+    <string name="about_perm_boot">Ponowne ustawianie przypomnień po restarcie telefonu (alarmy go nie przetrwają).</string>
+    <string name="about_perm_vibrate">Wibracja przy przypomnieniu, jeśli ją włączysz.</string>
+    <string name="about_perm_no_internet_name">INTERNET – aplikacja o to nie prosi</string>
+    <string name="about_perm_no_internet">Aplikacja nie ma żadnego uprawnienia sieciowego. Linki na tej stronie otwierają się w przeglądarce, poza aplikacją.</string>
+
+    <!-- About · Author and links -->
+    <string name="about_author_title">Autor</string>
+    <string name="about_author_role">Programista</string>
+    <string name="about_links_title">Linki</string>
+    <string name="about_report_issue">Zgłoś problem</string>
+    <string name="about_license_name">Apache License 2.0</string>
+    <string name="about_privacy_policy">Polityka prywatności</string>
+    <string name="about_thanks_body">Dziękujemy wszystkim, którzy zgłaszają problemy, testują nowe wersje, podsuwają pomysły lub tłumaczą aplikację: dzięki waszej pomocy Agenda Tech jest coraz lepsza.</string>
+    <string name="about_credits_body">Twórca: %1$s. Wolne i otwarte oprogramowanie – kod jest publiczny i każdy może go sprawdzić.</string>
+    <string name="about_legal_body">© %1$s %2$s — Apache License 2.0</string>
+
+    <string name="settings_device_import">Import z kalendarza urządzenia</string>
+    <string name="settings_device_import_sub">Kopiuje wydarzenia, które są już na tym telefonie (Google itp.) – bez Internetu</string>
+    <string name="device_import_title">Import z kalendarza urządzenia</string>
+    <string name="device_import_rationale">Agenda Tech może skopiować wydarzenia zsynchronizowane już na tym telefonie (kalendarze Google, Exchange, lokalne). Odczytuje je tylko lokalnie – bez dostępu do Internetu i bez łączenia się z twoim kontem.</string>
+    <string name="device_import_grant">Zezwól na dostęp do kalendarza</string>
+    <string name="device_import_oneway_title">Kopia, a nie synchronizacja</string>
+    <string name="device_import_oneway_body">Twoje wydarzenia są kopiowane tutaj. Nic nie jest zapisywane z powrotem: wydarzenie utworzone w Agenda Tech zostaje w Agenda Tech i nie pojawi się w Google. Import możesz powtórzyć w dowolnej chwili – odświeża dane i nie tworzy duplikatów.</string>
+    <string name="device_import_pick">Wybierz kalendarze do zaimportowania:</string>
+    <string name="device_import_fallback_name">Zaimportowany kalendarz</string>
+    <string name="device_import_empty">Na tym urządzeniu nie znaleziono żadnego kalendarza.</string>
+    <string name="device_import_failed">Nie udało się odczytać kalendarzy urządzenia. Nic nie zostało zmienione – spróbuj ponownie.</string>
+    <string name="device_import_action">Importuj (%1$d)</string>
+    <string name="device_import_running">Importowanie…</string>
+    <!-- One plural, on the number of events (%1$d); the other numbers follow a label (see English). -->
+    <plurals name="device_import_done">
+        <item quantity="one">Zaimportowano %1$d wydarzenie. Odczytane kalendarze: %2$d.</item>
+        <item quantity="few">Zaimportowano %1$d wydarzenia. Odczytane kalendarze: %2$d.</item>
+        <item quantity="many">Zaimportowano %1$d wydarzeń. Odczytane kalendarze: %2$d.</item>
+        <item quantity="other">Zaimportowano %1$d wydarzenia. Odczytane kalendarze: %2$d.</item>
+    </plurals>
+    <plurals name="device_import_partial">
+        <item quantity="one">Zaimportowano %1$d wydarzenie. Odczytane kalendarze: %2$d. Kalendarze, których nie udało się odczytać: %3$d.</item>
+        <item quantity="few">Zaimportowano %1$d wydarzenia. Odczytane kalendarze: %2$d. Kalendarze, których nie udało się odczytać: %3$d.</item>
+        <item quantity="many">Zaimportowano %1$d wydarzeń. Odczytane kalendarze: %2$d. Kalendarze, których nie udało się odczytać: %3$d.</item>
+        <item quantity="other">Zaimportowano %1$d wydarzenia. Odczytane kalendarze: %2$d. Kalendarze, których nie udało się odczytać: %3$d.</item>
+    </plurals>
+    <plurals name="device_import_truncated">
+        <item quantity="one">Zaimportowano %1$d wydarzenie. Odczytane kalendarze: %2$d. Wybrane kalendarze zawierały więcej wydarzeń, niż aplikacja przyjmuje w jednym imporcie (maksimum: %3$d) – pozostałe kalendarze zaimportuj osobno.</item>
+        <item quantity="few">Zaimportowano %1$d wydarzenia. Odczytane kalendarze: %2$d. Wybrane kalendarze zawierały więcej wydarzeń, niż aplikacja przyjmuje w jednym imporcie (maksimum: %3$d) – pozostałe kalendarze zaimportuj osobno.</item>
+        <item quantity="many">Zaimportowano %1$d wydarzeń. Odczytane kalendarze: %2$d. Wybrane kalendarze zawierały więcej wydarzeń, niż aplikacja przyjmuje w jednym imporcie (maksimum: %3$d) – pozostałe kalendarze zaimportuj osobno.</item>
+        <item quantity="other">Zaimportowano %1$d wydarzenia. Odczytane kalendarze: %2$d. Wybrane kalendarze zawierały więcej wydarzeń, niż aplikacja przyjmuje w jednym imporcie (maksimum: %3$d) – pozostałe kalendarze zaimportuj osobno.</item>
+    </plurals>
+    <string name="device_import_clear">Usuń wcześniej zaimportowane kalendarze</string>
+    <string name="device_import_cleared">Usunięto zaimportowane kalendarze.</string>
+    <string name="device_import_clear_confirm_title">Usunąć zaimportowane kalendarze?</string>
+    <string name="device_import_clear_confirm_body">Spowoduje to usunięcie wszystkich wcześniej zaimportowanych kalendarzy wraz z wydarzeniami. Twoje własne kalendarze zostaną zachowane.</string>
+    <string name="event_delete_confirm_title">Usunąć wydarzenie?</string>
+    <string name="event_delete_confirm_body">To wydarzenie i jego przypomnienia zostaną usunięte.</string>
+    <string name="calendar_delete_confirm_title">Usunąć kalendarz?</string>
+    <string name="calendar_delete_confirm_body">Kalendarz „%1$s” i wszystkie jego wydarzenia zostaną trwale usunięte.</string>
+    <string name="calendar_error_save_failed">Nie udało się zapisać kalendarza. Nic nie zostało zapisane – spróbuj ponownie.</string>
+    <string name="calendar_error_delete_failed">Nie udało się usunąć kalendarza. Nic nie zostało usunięte – spróbuj ponownie.</string>
+    <string name="db_reset_notice">Nie udało się odblokować twoich danych (zmienił się klucz bezpieczeństwa urządzenia), więc zostały zresetowane.</string>
+    <string name="startup_failure_title">Agenda Tech nie może otworzyć twoich danych</string>
+    <string name="startup_failure_body">Twój terminarz nadal istnieje i nie został zmieniony. Znane są dwie przyczyny. Jeśli bezpieczny magazyn kluczy telefonu nie odpowiedział, uruchom telefon ponownie, a potem otwórz Agenda Tech. Jeśli na nowszej wersji aplikacji zainstalowano starszą, zainstaluj ponownie nowszą. Aplikacja celowo niczego sama nie usuwa.</string>
+    <string name="settings_reset_notice">Nie udało się odczytać twoich ustawień, więc zostały zresetowane. Jeśli aplikacja miała blokadę, została ona wyłączona – ustaw ją ponownie w Ustawieniach.</string>
+    <string name="reminders_incomplete_notice">Po restarcie telefonu nie udało się ponownie ustawić niektórych cyklicznych przypomnień. Otwórz te wydarzenia i zapisz je jeszcze raz, aby przywrócić przypomnienia.</string>
+    <string name="settings_section_security">Bezpieczeństwo</string>
+    <string name="settings_lock_enabled">Blokuj aplikację</string>
+    <string name="settings_lock_enabled_sub">Przy otwieraniu wymagaj kodu PIN lub biometrii</string>
+    <string name="settings_lock_change_pin">Zmień PIN</string>
+    <string name="settings_lock_pin_save_failed">Nie udało się zapisać kodu PIN: magazyn kluczy urządzenia odmówił. Poprzednie ustawienie blokady pozostaje bez zmian.</string>
+    <string name="settings_lock_biometric">Używaj biometrii</string>
+    <string name="settings_lock_set_pin">Ustaw PIN</string>
+    <string name="settings_lock_confirm_pin">Potwierdź PIN</string>
+    <string name="settings_lock_confirm_current">Wpisz obecny PIN</string>
+    <string name="action_continue">Dalej</string>
+    <string name="lock_throttled">Zbyt wiele prób. Spróbuj ponownie za %1$d s.</string>
+    <string name="lock_prompt">Wpisz PIN, aby odblokować</string>
+    <string name="lock_pin">PIN</string>
+    <string name="lock_unlock">Odblokuj</string>
+    <string name="lock_wrong_pin">Nieprawidłowy PIN</string>
+    <string name="lock_use_biometric">Użyj biometrii</string>
+    <string name="lock_biometric_title">Odblokuj Agenda Tech</string>
+    <string name="lock_use_pin">Użyj kodu PIN</string>
+    <string name="lock_biometric_failed">Nie udało się zweryfikować odblokowania biometrycznego. Użyj kodu PIN.</string>
+    <string name="lock_biometric_enrollment_changed">Dane biometryczne na tym urządzeniu się zmieniły, więc odblokowanie biometryczne zostało wyłączone. Użyj kodu PIN, a potem włącz je ponownie w Ustawieniach.</string>
+
+    <!-- Encrypted backup (.atbak) -->
+    <string name="settings_backup">Zaszyfrowana kopia zapasowa</string>
+    <string name="settings_backup_sub">Eksportuj cały terminarz do pliku chronionego hasłem lub przywróć go z takiego pliku</string>
+    <string name="backup_title">Zaszyfrowana kopia zapasowa</string>
+    <string name="backup_intro_title">Pełna, zaszyfrowana kopia</string>
+    <string name="backup_intro_body">Plik zawiera wszystko: kalendarze, wydarzenia, powtórzenia, miejsca i przypomnienia. Jest zaszyfrowany twoim hasłem (AES-256) – bez tego hasła nikt go nie otworzy, my również. Przechowuj go, gdzie chcesz: na pendrivie, komputerze lub w chmurze.</string>
+    <string name="backup_warn_title">Hasła nie da się odzyskać</string>
+    <string name="backup_warn_body">Przy kopii eksportowanej ręcznie hasło nie jest nigdzie zapisywane: jeśli je zapomnisz, pliku już nigdy nie da się odczytać. Zapisz je w menedżerze haseł. Wyjątkiem są automatyczne kopie zapasowe – aby działać bez twojego udziału, muszą przechowywać swoje hasło na tym telefonie, chronione przez jego bezpieczny sprzęt.</string>
+    <string name="backup_export">Eksportuj kopię zapasową</string>
+    <string name="backup_export_sub">Utwórz zaszyfrowany plik .atbak</string>
+    <string name="backup_restore">Przywróć kopię zapasową</string>
+    <string name="backup_restore_sub">Zastąp obecny terminarz zawartością pliku .atbak</string>
+    <string name="backup_password">Hasło</string>
+    <string name="backup_password_confirm">Potwierdź hasło</string>
+    <string name="backup_password_hint">Co najmniej 12 znaków</string>
+    <string name="backup_password_mismatch">Hasła nie są zgodne.</string>
+    <string name="backup_password_too_short">Hasło jest za krótkie: wymagane co najmniej 12 znaków.</string>
+    <string name="backup_password_show">Pokaż hasło</string>
+    <string name="backup_password_hide">Ukryj hasło</string>
+    <string name="backup_export_dialog_title">Wybierz hasło</string>
+    <string name="backup_restore_dialog_title">Hasło kopii zapasowej</string>
+    <string name="backup_restore_confirm_body">Obecne kalendarze, wydarzenia i przypomnienia zostaną usunięte i zastąpione zawartością pliku. Tej operacji nie można cofnąć.</string>
+    <string name="backup_restore_confirm_action">Zastąp</string>
+    <string name="backup_working">Szyfrowanie…</string>
+    <string name="backup_working_sub">Kilka sekund: to obliczenia, które chronią twoje hasło.</string>
+    <plurals name="backup_exported">
+        <item quantity="one">Utworzono kopię zapasową: %1$d wydarzenie.</item>
+        <item quantity="few">Utworzono kopię zapasową: %1$d wydarzenia.</item>
+        <item quantity="many">Utworzono kopię zapasową: %1$d wydarzeń.</item>
+        <item quantity="other">Utworzono kopię zapasową: %1$d wydarzenia.</item>
+    </plurals>
+    <!-- Three numbers: each follows its label, since a plural is chosen on one number only. -->
+    <string name="backup_restored">Przywrócono – kalendarze: %1$d, wydarzenia: %2$d, przypomnienia: %3$d.</string>
+    <string name="backup_bad_password">Nieprawidłowe hasło lub uszkodzony plik.</string>
+    <string name="backup_not_a_backup">Ten plik nie jest kopią zapasową Agenda Tech.</string>
+    <string name="backup_too_new">Tę kopię zapasową utworzyła nowsza wersja Agenda Tech. Zaktualizuj aplikację, aby ją przywrócić – nie usuwaj pliku.</string>
+    <string name="backup_damaged">To jest kopia zapasowa Agenda Tech, ale niekompletna lub uszkodzona. Spróbuj użyć innej kopii – zachowaj ten plik.</string>
+    <string name="backup_failed">Operacja się nie powiodła. Żadne dane nie zostały zmienione.</string>
+    <string name="backup_working_restore">Odszyfrowywanie…</string>
+
+    <!-- Search -->
+    <string name="search_open">Szukaj wydarzenia</string>
+    <string name="search_field_hint">Tytuł, opis, miejsce, miasto…</string>
+    <string name="search_clear">Wyczyść wyszukiwanie</string>
+    <string name="search_prompt">Szukaj wydarzenia według tytułu, opisu, miejsca lub miasta. Znaki diakrytyczne i wielkość liter nie mają znaczenia.</string>
+    <string name="search_no_results">Brak wyników dla „%1$s”.</string>
+    <string name="search_no_results_hint">Sprawdź pisownię lub wpisz krótsze słowo.</string>
+    <string name="search_section_upcoming">Nadchodzące</string>
+    <string name="search_section_past">Minione</string>
+    <string name="search_hidden_calendar">ukryty kalendarz</string>
+
+    <!-- The policy and the terms exist in English, French, German, Italian and Spanish; a Polish user is
+         sent to the English pages, which say the French version prevails. -->
+    <string name="about_privacy_policy_url">https://github.com/gitubpatrice/AGENDA-TECH/blob/main/PRIVACY.md</string>
+    <string name="about_terms">Warunki użytkowania</string>
+    <string name="about_terms_url">https://github.com/gitubpatrice/AGENDA-TECH/blob/main/TERMS.md</string>
+    <!-- %1$d = snooze minutes -->
+    <string name="reminder_snooze">Odłóż o %1$d min</string>
+    <!-- Restore offer, on an empty agenda (first run / new phone) -->
+    <string name="restore_prompt_title">Masz kopię zapasową?</string>
+    <string name="restore_prompt_body">Twój terminarz jest pusty. Przenosisz się z innego telefonu? Z pliku .atbak możesz przywrócić wszystkie kalendarze, wydarzenia i przypomnienia.</string>
+    <string name="restore_prompt_action">Przywróć kopię zapasową</string>
+    <string name="restore_prompt_dismiss">Nie, dziękuję</string>
+    <!-- Backup reminder, on a filled agenda never backed up -->
+    <string name="backup_prompt_title">Brak kopii zapasowej</string>
+    <string name="backup_prompt_body">Twoje wydarzenia istnieją tylko na tym telefonie. Jeśli go zgubisz, zepsuje się lub zostanie skradziony, przepadną razem z nim. Utworzenie zaszyfrowanej kopii zapasowej trwa kilka sekund.</string>
+    <string name="backup_prompt_stale_body">Od ostatniej kopii zapasowej w terminarzu zaszły zmiany. Istnieją one tylko na tym telefonie.</string>
+    <string name="backup_prompt_action">Utwórz kopię</string>
+    <string name="backup_prompt_later">Później</string>
+    <!-- Birthdays -->
+    <string name="editor_kind_event">Wydarzenie</string>
+    <string name="editor_kind_birthday">Urodziny</string>
+    <string name="editor_birthday_date">Data urodzenia</string>
+    <string name="editor_birthday_hint">Powtarza się co rok, przez cały dzień. Jeśli nie znasz roku, zostaw go bez zmian – wiek po prostu nie będzie wtedy pokazywany.</string>
+    <!-- Age marked by a birthday occurrence, e.g. "42 lata". -->
+    <plurals name="birthday_age">
+        <item quantity="one">%1$d rok</item>
+        <item quantity="few">%1$d lata</item>
+        <item quantity="many">%1$d lat</item>
+        <item quantity="other">%1$d roku</item>
+    </plurals>
+    <!-- Automatic backup -->
+    <string name="backup_auto_title">Automatyczna kopia zapasowa</string>
+    <string name="backup_auto_sub">Zapisuje zaszyfrowany plik .atbak w wybranym folderze, codziennie lub co tydzień. Zachowywane są kopie z ostatnich czterech tygodni, a co najmniej cztery najnowsze; starsze są usuwane.</string>
+    <string name="backup_auto_password_title">Hasło automatycznych kopii zapasowych</string>
+    <string name="backup_auto_password_note">Zapisz je w bezpiecznym miejscu. Jest przechowywane na tym telefonie, chronione przez jego bezpieczny sprzęt, ale kopia zapasowa, której nie da się otworzyć, nie jest kopią zapasową.</string>
+    <!-- %1$s is the folder name returned by the system picker. -->
+    <string name="backup_auto_folder">Folder: %1$s</string>
+    <string name="backup_auto_folder_none">Nie wybrano jeszcze folderu</string>
+    <string name="backup_auto_folder_lost">Wybrany folder nie jest już dostępny. Wyłącz i ponownie włącz przełącznik, aby wybrać folder.</string>
+    <string name="backup_auto_change_folder">Zmień folder</string>
+    <string name="backup_auto_run_now">Utwórz kopię teraz</string>
+    <string name="backup_auto_never">Jeszcze nie wykonano</string>
+    <!-- %1$s is a formatted date and time. -->
+    <string name="backup_auto_last_ok">Ostatnia kopia zapasowa: %1$s</string>
+    <string name="backup_auto_err_no_folder">Nic nie zapisano: nie ustawiono folderu.</string>
+    <string name="backup_auto_err_no_password">Nic nie zapisano: nie udało się odczytać hasła. Wyłącz i ponownie włącz przełącznik, aby je ustawić.</string>
+    <string name="backup_auto_err_folder">Nic nie zapisano: folder jest niedostępny. Być może został przeniesiony lub cofnięto do niego dostęp.</string>
+    <string name="backup_auto_err_export">Nie udało się wyeksportować terminarza. Nic nie zapisano.</string>
+    <string name="backup_auto_err_write">Nie udało się zapisać pliku w folderze.</string>
+</resources>
