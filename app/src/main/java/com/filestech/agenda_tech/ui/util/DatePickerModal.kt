@@ -1,5 +1,7 @@
 package com.filestech.agenda_tech.ui.util
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
@@ -7,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.filestech.agenda_tech.R
 import java.time.Instant
@@ -41,6 +44,7 @@ fun DatePickerModal(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.editor_cancel)) }
         },
     ) {
-        DatePicker(state = pickerState)
+        // Scrolls: on a phone held sideways the last weeks were drawn over "Cancel" and "OK".
+        DatePicker(state = pickerState, modifier = Modifier.verticalScroll(rememberScrollState()))
     }
 }

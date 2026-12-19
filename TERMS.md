@@ -60,7 +60,7 @@ consequences no one can undo for you:
   change of the device's secure hardware that makes the encryption key unreachable.
 
 An encrypted backup, kept off the phone, is the only protection against all of these. The app offers
-to make one, and can make one every week on its own.
+to make one, and can make one every day or every week on its own.
 
 ## Data
 

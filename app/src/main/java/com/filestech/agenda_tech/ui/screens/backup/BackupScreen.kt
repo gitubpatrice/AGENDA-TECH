@@ -200,9 +200,11 @@ fun BackupScreen(
     }
 
     // Launching an activity is a side effect, never done during composition. Keyed on the step so a
-    // recomposition for any other reason cannot open a second picker on top of the first.
+    // recomposition for any other reason cannot open a second picker on top of the first. The step is read
+    // from the ViewModel: after an unlock the screen is composed again with the old one, while the answer of
+    // the picker has just been handed over.
     LaunchedEffect(state.autoBackupStep) {
-        if (state.autoBackupStep == AutoBackupStep.PICK_FOLDER) pickFolder.launch(null)
+        if (viewModel.state.value.autoBackupStep == AutoBackupStep.PICK_FOLDER) pickFolder.launch(null)
     }
 
     if (state.autoBackupStep == AutoBackupStep.ASK_PASSWORD) {
@@ -524,7 +526,10 @@ private fun PasswordDialog(
         icon = { Icon(Icons.Outlined.Lock, contentDescription = null) },
         title = { Text(title) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 if (destructiveWarning != null) {
                     Text(destructiveWarning, style = MaterialTheme.typography.bodySmall, color = BrandDanger)
                 }

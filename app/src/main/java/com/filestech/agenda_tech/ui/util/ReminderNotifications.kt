@@ -2,10 +2,7 @@ package com.filestech.agenda_tech.ui.util
 
 import android.Manifest
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -38,7 +35,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.filestech.agenda_tech.R
-import timber.log.Timber
 
 /**
  * POST_NOTIFICATIONS, asked where reminders are actually set up rather than at launch.
@@ -115,7 +111,7 @@ fun rememberReminderNotifications(): ReminderNotifications {
                 notificationsEnabled(context) -> Unit
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !dialogExhausted ->
                     launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                else -> openNotificationSettings(context)
+                else -> openAppNotificationSettings(context)
             }
         }
     }
@@ -164,20 +160,3 @@ fun ReminderNotificationsBlockedNotice(onAllow: () -> Unit, modifier: Modifier =
 
 private fun notificationsEnabled(context: Context): Boolean =
     NotificationManagerCompat.from(context).areNotificationsEnabled()
-
-/**
- * The app's own notification page, which is where a user sent back by a permanently-denied dialog
- * has to land. Falls back to the app details page on the rare OEM build that does not answer the
- * first intent — better than a button that silently does nothing.
- */
-private fun openNotificationSettings(context: Context) {
-    val notificationSettings = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-    val appDetails = Intent(
-        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-        Uri.fromParts("package", context.packageName, null),
-    )
-    runCatching { context.startActivity(notificationSettings) }
-        .recoverCatching { context.startActivity(appDetails) }
-        .onFailure { Timber.w(it, "ReminderNotifications: no settings activity answered") }
-}

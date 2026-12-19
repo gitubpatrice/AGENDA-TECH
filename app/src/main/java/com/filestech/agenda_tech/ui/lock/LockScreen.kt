@@ -6,8 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material3.Button
@@ -28,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -66,10 +71,16 @@ fun LockScreen(
         if (biometricUsable) onRequestBiometric()
     }
 
+    val canSubmit = pin.length >= MIN_PIN_LENGTH && throttleSeconds == 0
+
     Surface(modifier = Modifier.fillMaxSize()) {
+        // Scrolls, above the keyboard: on a phone held sideways the keyboard covered "Unlock", and with
+        // large text the fingerprint button was off the screen.
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState())
                 .padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
@@ -101,7 +112,11 @@ fun LockScreen(
                 },
                 label = { Text(stringResource(R.string.lock_pin)) },
                 visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.NumberPassword,
+                    imeAction = ImeAction.Done,
+                ),
+                keyboardActions = KeyboardActions(onDone = { if (canSubmit) viewModel.submitPin(pin) }),
                 isError = wrongPin,
                 supportingText = if (wrongPin) {
                     { Text(stringResource(R.string.lock_wrong_pin)) }
@@ -113,7 +128,7 @@ fun LockScreen(
             )
             Button(
                 onClick = { viewModel.submitPin(pin) },
-                enabled = pin.length >= MIN_PIN_LENGTH && throttleSeconds == 0,
+                enabled = canSubmit,
                 modifier = Modifier.padding(top = 16.dp),
             ) {
                 Text(stringResource(R.string.lock_unlock))

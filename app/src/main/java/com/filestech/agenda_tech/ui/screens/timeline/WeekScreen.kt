@@ -148,7 +148,7 @@ fun WeekScreen(
 @Composable
 private fun WeekDayHeader(days: List<DayTimelineData>, locale: Locale) {
     Row(modifier = Modifier.fillMaxWidth()) {
-        Spacer(Modifier.width(HOUR_GUTTER_WIDTH))
+        Spacer(Modifier.width(hourGutterWidth()))
         days.forEach { day ->
             Column(
                 modifier = Modifier
@@ -213,7 +213,7 @@ internal fun WeekAllDayRow(
             .fillMaxWidth()
             .padding(bottom = 4.dp),
     ) {
-        Box(modifier = Modifier.width(HOUR_GUTTER_WIDTH), contentAlignment = Alignment.TopCenter) {
+        Box(modifier = Modifier.width(hourGutterWidth()), contentAlignment = Alignment.TopCenter) {
             if (foldable) {
                 IconButton(onClick = { onExpandedChange(!expanded) }) {
                     Icon(

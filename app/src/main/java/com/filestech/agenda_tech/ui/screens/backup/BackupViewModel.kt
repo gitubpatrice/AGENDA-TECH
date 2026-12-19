@@ -184,16 +184,16 @@ class BackupViewModel @Inject constructor(
      * silence — the exact failure mode this whole feature exists to remove.
      */
     fun onAutoBackupFolderPicked(uri: Uri?) = viewModelScope.launch {
-        if (uri == null) {
-            _state.update { it.copy(autoBackupStep = null) }
-            return@launch
-        }
+        // The picker has closed, whatever its answer. Said before anything suspends, or the screen coming
+        // back would open it a second time.
+        _state.update { it.copy(autoBackupStep = null) }
+        if (uri == null) return@launch
         val granted = runCatching {
             context.contentResolver.takePersistableUriPermission(uri, SafAutoBackupTarget.PERSIST_FLAGS)
         }.isSuccess
         if (!granted) {
             Timber.e("AutoBackup: could not persist the folder grant")
-            _state.update { it.copy(autoBackupStep = null, message = BackupMessage.Failed) }
+            _state.update { it.copy(message = BackupMessage.Failed) }
             return@launch
         }
         settingsRepository.update { it.copy(autoBackupFolderUri = uri.toString()) }
