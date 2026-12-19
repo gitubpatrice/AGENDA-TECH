@@ -6,12 +6,14 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -26,6 +28,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -33,9 +36,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -53,6 +53,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -312,7 +315,7 @@ private fun AutoBackupSection(
             )
 
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = onRunNow, enabled = state.busy == null) {
                     Text(stringResource(R.string.backup_auto_run_now))
                 }
@@ -324,30 +327,38 @@ private fun AutoBackupSection(
     }
 }
 
-/** Every day or every week, in the words an event's recurrence already uses. */
+/**
+ * Every day or every week, in the words an event's recurrence already uses. Chips that wrap, not segmented
+ * buttons: two halves of the screen cut "Semanalmente" in the middle of the word at a 200% font size.
+ */
 @Composable
 private fun AutoBackupFrequencyChoice(
     picked: AutoBackupFrequency,
     enabled: Boolean,
     onPick: (AutoBackupFrequency) -> Unit,
 ) {
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        AutoBackupFrequency.entries.forEachIndexed { index, frequency ->
-            SegmentedButton(
+    FlowRow(
+        modifier = Modifier.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        AutoBackupFrequency.entries.forEach { frequency ->
+            FilterChip(
                 selected = frequency == picked,
                 onClick = { onPick(frequency) },
                 enabled = enabled,
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = AutoBackupFrequency.entries.size),
-            ) {
-                Text(
-                    stringResource(
-                        when (frequency) {
-                            AutoBackupFrequency.DAILY -> R.string.recurrence_daily
-                            AutoBackupFrequency.WEEKLY -> R.string.recurrence_weekly
-                        },
-                    ),
-                )
-            }
+                label = {
+                    Text(
+                        stringResource(
+                            when (frequency) {
+                                AutoBackupFrequency.DAILY -> R.string.recurrence_daily
+                                AutoBackupFrequency.WEEKLY -> R.string.recurrence_weekly
+                            },
+                        ),
+                    )
+                },
+                // One of the two, always: a chip would otherwise be read out as a checkbox.
+                modifier = Modifier.semantics { role = Role.RadioButton },
+            )
         }
     }
 }
