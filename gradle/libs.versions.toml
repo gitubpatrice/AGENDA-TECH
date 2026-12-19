@@ -70,7 +70,7 @@ espresso = "3.7.0"
 
 # Quality
 detekt = "1.23.8"
-ktlint-gradle = "14.2.0"
+ktlint-gradle = "15.0.1"
 
 [libraries]
 # AndroidX core
