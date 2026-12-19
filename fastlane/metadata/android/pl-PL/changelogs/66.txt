@@ -1,0 +1,11 @@
+v1.5.1 — Blokada, święta w Szwajcarii
+
+• Z włączoną opcją „Blokuj aplikację”
+  aplikacja pozostaje zablokowana, gdy
+  wrócisz w trakcie ekranu startowego
+  lub gdy terminarz przez chwilę nie
+  może się otworzyć.
+• Szwajcaria: Ustawienia → Święta mówią
+  teraz, że pokazane są tylko cztery
+  święta wspólne dla wszystkich kantonów.
+• Nowe złote dłonie w Informacjach.

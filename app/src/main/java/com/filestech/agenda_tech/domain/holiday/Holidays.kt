@@ -30,6 +30,7 @@ enum class HolidayCountry(val firstYear: Int) {
     GB(1990),
     US(1990),
     BR(1990),
+    PL(1990),
 }
 
 /** What a holiday is called — named in the app's language by the screen (see HolidayNames). */
@@ -98,6 +99,8 @@ enum class HolidayName {
     ST_ANDREW,
     ST_PATRICK,
     BATTLE_OF_THE_BOYNE,
+    CHRISTMAS_EVE,
+    POLISH_INDEPENDENCE_CENTENARY,
 }
 
 /**
@@ -144,6 +147,7 @@ object Holidays {
             HolidayCountry.GB -> days.unitedKingdom()
             HolidayCountry.US -> days.unitedStates()
             HolidayCountry.BR -> days.brazil()
+            HolidayCountry.PL -> days.poland()
         }
         // After the national ones, their substitute days included: a region's day falls on them, never
         // they on it (RegionalHolidays.kt).
@@ -358,6 +362,31 @@ object Holidays {
         // Law 14 759 of 21 December 2023.
         if (year >= 2024) on(11, 20, HolidayName.BLACK_CONSCIOUSNESS_DAY)
         on(12, 25, HolidayName.CHRISTMAS)
+    }
+
+    /**
+     * The days off of the law of 18 January 1951, as amended. None is moved off a weekend: for one on a
+     * Saturday the employer owes another day off, on a date of their own choosing.
+     */
+    private fun Year.poland() {
+        on(1, 1, HolidayName.NEW_YEAR)
+        // Law of 24 September 2010.
+        if (year >= 2011) on(1, 6, HolidayName.EPIPHANY)
+        fromEaster(0, HolidayName.EASTER_SUNDAY)
+        fromEaster(1, HolidayName.EASTER_MONDAY)
+        on(5, 1, HolidayName.LABOUR_DAY)
+        on(5, 3, HolidayName.CONSTITUTION_DAY)
+        fromEaster(49, HolidayName.WHIT_SUNDAY)
+        fromEaster(60, HolidayName.CORPUS_CHRISTI)
+        on(8, 15, HolidayName.ASSUMPTION)
+        on(11, 1, HolidayName.ALL_SAINTS)
+        on(11, 11, HolidayName.INDEPENDENCE_DAY)
+        // Once, the 11th being a Sunday (law of 7 November 2018).
+        if (year == 2018) on(11, 12, HolidayName.POLISH_INDEPENDENCE_CENTENARY)
+        // Law of 6 December 2024.
+        if (year >= 2025) on(12, 24, HolidayName.CHRISTMAS_EVE)
+        on(12, 25, HolidayName.CHRISTMAS)
+        on(12, 26, HolidayName.SECOND_CHRISTMAS_DAY)
     }
 
     private fun Year.observedUs(date: LocalDate, name: HolidayName) {

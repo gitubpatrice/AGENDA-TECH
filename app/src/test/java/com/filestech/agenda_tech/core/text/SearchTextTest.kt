@@ -25,6 +25,13 @@ class SearchTextTest {
     }
 
     @Test
+    fun `folds every Polish letter — NFD alone would leave the barred l unmatched`() {
+        assertThat(SearchText.fold("ZAŻÓŁĆ GĘŚLĄ JAŹŃ")).isEqualTo("zazolc gesla jazn")
+        assertThat(SearchText.fold("zażółć gęślą jaźń")).isEqualTo("zazolc gesla jazn")
+        assertThat(SearchText.matches("Wyjazd do Łodzi", SearchText.fold("lodzi"))).isTrue()
+    }
+
+    @Test
     fun `expands typographic ligatures — imported text can carry them`() {
         // Never typed on a phone, but an .ics exported from a publishing tool can hold them, and
         // NFD leaves them intact: "fiche" would then never match its own entry.

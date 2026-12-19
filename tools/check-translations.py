@@ -71,6 +71,7 @@ CLDR_QUANTITIES = {
     "es": {"one", "many", "other"},
     "pt-rBR": {"one", "many", "other"},
     "nl": {"one", "other"},
+    "pl": {"one", "few", "many", "other"},
 }
 
 FASTLANE_CAPS = {

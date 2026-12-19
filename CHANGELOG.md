@@ -22,6 +22,15 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   of slavery on the 27th of May; Neuchâtel's Corpus Christi is Le Landeron's alone. Alsace-Moselle
   shows Good Friday, which the law gives to the communes with a Protestant or shared church but which
   is a day off nearly everywhere there.
+- **Polish (pl)**, the eighth language: the whole app, the store listing and the language picker of
+  Android 13. Written by the maintainer with machine assistance and **not yet reviewed by a native
+  speaker**; corrections are welcome (TRANSLATING.md). Polish declines its months, so the title above the
+  month grid uses the standalone form ("Grudzień 2026", not "Grudnia 2026"), and the search takes `l` for
+  `ł` as it already took `e` for `é`.
+- **Public holidays of Poland**, a twelfth country, with its bridge days: the days off of the 1951 law,
+  fourteen today (Epiphany since 2011, Christmas Eve since 2025), and the 12th of November 2018, given
+  once for the centenary of independence. Checked day by day from 1990 to 2060 against python-holidays
+  0.106, like the others.
 - **The automatic backup runs every day or every week** (Settings → Backup), as you pick; weekly stays the
   default. The files of the last four weeks are kept, and never fewer than four: a daily backup reaches as
   far back as a weekly one, instead of four days. Asked for by a user who keeps it on a server.
@@ -40,6 +49,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   server had refused the file.
 - **An automatic backup that could not be written is tried again** over about a day, instead of waiting
   for the next week: the phone may simply have been offline.
+- **The buttons of the automatic backup stay readable at a large font size**: they wrap to the next line;
+  at 200%, "Change folder" was squeezed into two letters a line in French.
 
 ### Changed
 

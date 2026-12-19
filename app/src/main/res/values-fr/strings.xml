@@ -278,6 +278,7 @@
     <string name="holiday_assumption">Assomption</string>
     <string name="holiday_all_saints">Toussaint</string>
     <string name="holiday_immaculate_conception">Immaculée Conception</string>
+    <string name="holiday_christmas_eve">Veille de Noël</string>
     <string name="holiday_christmas">Noël</string>
     <string name="holiday_st_stephen">Saint-Étienne</string>
     <string name="holiday_second_christmas_day">Deuxième jour de Noël</string>
@@ -294,6 +295,7 @@
     <string name="holiday_st_francis">Saint François d\'Assise</string>
     <string name="holiday_national_unity_day">Journée de l\'Unité nationale</string>
     <string name="holiday_italian_unification">150 ans de l\'unité italienne</string>
+    <string name="holiday_polish_independence_centenary">Centenaire de l\'indépendance de la Pologne</string>
     <string name="holiday_constitution_day">Jour de la Constitution</string>
     <string name="holiday_early_may_bank_holiday">Jour férié de début mai</string>
     <string name="holiday_spring_bank_holiday">Jour férié de printemps</string>
@@ -398,7 +400,7 @@
     <string name="about_feat_views_label">Vues Mois, Semaine, Jour et Agenda</string>
     <string name="about_feat_views_desc">Balayez d\'un mois à l\'autre, affichez-le en points, en titres ou en une ligne par jour, revenez à aujourd\'hui, gérez plusieurs calendriers.</string>
     <string name="about_feat_holidays_label">Jours fériés</string>
-    <string name="about_feat_holidays_desc">Ceux de onze pays, calculés sur le téléphone : Allemagne, Autriche, Belgique, Brésil, Espagne, États-Unis, France, Italie, Luxembourg, Royaume-Uni et Suisse. Et les ponts : les jours à poser pour en faire un long week-end.</string>
+    <string name="about_feat_holidays_desc">Ceux de douze pays, calculés sur le téléphone : Allemagne, Autriche, Belgique, Brésil, Espagne, États-Unis, France, Italie, Luxembourg, Pologne, Royaume-Uni et Suisse. Et les ponts : les jours à poser pour en faire un long week-end.</string>
     <string name="about_feat_share_label">Partage et cartes</string>
     <string name="about_feat_share_desc">Partagez un événement en texte ou en fichier .ics, ouvrez son adresse dans votre appli de cartes — c\'est vous qui choisissez l\'appli, Agenda Tech n\'envoie rien lui-même. Supprimé par erreur ? « Annuler » le rétablit.</string>
     <string name="about_feat_recurrence_label">Événements récurrents</string>
@@ -415,8 +417,8 @@
     <string name="about_feat_encryption_desc">Toute la base est chiffrée en AES-256 ; la clé ne quitte jamais le matériel sécurisé de l\'appareil.</string>
     <string name="about_feat_theme_label">Thèmes clair et sombre</string>
     <string name="about_feat_theme_desc">Suit le système, ou forcez-en un. Numéros de semaine, début de semaine, couleur par défaut.</string>
-    <string name="about_feat_languages_label">Sept langues</string>
-    <string name="about_feat_languages_desc">Anglais, français, allemand, italien, espagnol, portugais du Brésil et néerlandais — au choix pour l\'app dès Android 13.</string>
+    <string name="about_feat_languages_label">Huit langues</string>
+    <string name="about_feat_languages_desc">Anglais, français, allemand, italien, espagnol, portugais du Brésil, néerlandais et polonais — au choix pour l\'app dès Android 13.</string>
 
     <!-- À propos · Sécurité -->
     <string name="about_security_title">Sécurité</string>

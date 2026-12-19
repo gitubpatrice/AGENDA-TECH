@@ -27,7 +27,7 @@ REGIONAL = Path("app/src/test/resources/holidays/reference-regions.txt")
 LAST = 2060
 # HolidayCountry: each country's first year, in the enum's order.
 FIRST = {"FR": 1990, "BE": 1990, "CH": 1990, "LU": 1990, "DE": 1991, "AT": 1990, "IT": 1990,
-         "ES": 2008, "GB": 1990, "US": 1990, "BR": 1990}
+         "ES": 2008, "GB": 1990, "US": 1990, "BR": 1990, "PL": 1990}
 
 # HolidayRegion -> the python-holidays subdivisions it stands for.
 REGIONS = {

@@ -276,6 +276,7 @@
     <string name="holiday_assumption">Assunzione</string>
     <string name="holiday_all_saints">Ognissanti</string>
     <string name="holiday_immaculate_conception">Immacolata Concezione</string>
+    <string name="holiday_christmas_eve">Vigilia di Natale</string>
     <string name="holiday_christmas">Natale</string>
     <string name="holiday_st_stephen">Santo Stefano</string>
     <string name="holiday_second_christmas_day">Secondo giorno di Natale</string>
@@ -292,6 +293,7 @@
     <string name="holiday_st_francis">San Francesco d\'Assisi</string>
     <string name="holiday_national_unity_day">Giorno dell\'Unità nazionale</string>
     <string name="holiday_italian_unification">150° dell\'Unità d\'Italia</string>
+    <string name="holiday_polish_independence_centenary">100 anni di indipendenza della Polonia</string>
     <string name="holiday_constitution_day">Giorno della Costituzione</string>
     <string name="holiday_early_may_bank_holiday">Festività di inizio maggio</string>
     <string name="holiday_spring_bank_holiday">Festività di primavera</string>
@@ -396,7 +398,7 @@
     <string name="about_feat_views_label">Viste Mese, Settimana, Giorno e Agenda</string>
     <string name="about_feat_views_desc">Scorra tra i mesi, li mostri come punti, titoli o una riga al giorno, torni a oggi, più calendari.</string>
     <string name="about_feat_holidays_label">Giorni festivi</string>
-    <string name="about_feat_holidays_desc">Quelli di undici paesi, calcolati sul telefono: Austria, Belgio, Brasile, Francia, Germania, Italia, Lussemburgo, Regno Unito, Spagna, Stati Uniti e Svizzera. E i ponti: i giorni lavorativi da prendere per farne un weekend lungo.</string>
+    <string name="about_feat_holidays_desc">Quelli di dodici paesi, calcolati sul telefono: Austria, Belgio, Brasile, Francia, Germania, Italia, Lussemburgo, Polonia, Regno Unito, Spagna, Stati Uniti e Svizzera. E i ponti: i giorni lavorativi da prendere per farne un weekend lungo.</string>
     <string name="about_feat_share_label">Condivisione e mappe</string>
     <string name="about_feat_share_desc">Condivida un evento come testo o come file .ics, apra il suo indirizzo nell\'app di mappe — è Lei a scegliere l\'app, Agenda Tech non invia nulla da sé. Eliminato per errore? «Annulla» lo ripristina.</string>
     <string name="about_feat_recurrence_label">Eventi ricorrenti</string>
@@ -413,8 +415,8 @@
     <string name="about_feat_encryption_desc">L\'intero database è cifrato AES-256; la chiave non lascia mai l\'hardware sicuro del dispositivo.</string>
     <string name="about_feat_theme_label">Tema chiaro e scuro</string>
     <string name="about_feat_theme_desc">Segue il sistema, oppure lo imponga. Numeri delle settimane, primo giorno della settimana, colore predefinito.</string>
-    <string name="about_feat_languages_label">Sette lingue</string>
-    <string name="about_feat_languages_desc">Inglese, francese, tedesco, italiano, spagnolo, portoghese brasiliano e olandese — la lingua dell\'app si sceglie da Android 13.</string>
+    <string name="about_feat_languages_label">Otto lingue</string>
+    <string name="about_feat_languages_desc">Inglese, francese, tedesco, italiano, spagnolo, portoghese brasiliano, olandese e polacco — la lingua dell\'app si sceglie da Android 13.</string>
 
     <!-- About · Security -->
     <string name="about_security_title">Sicurezza</string>
