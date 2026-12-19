@@ -599,4 +599,5 @@
     <string name="backup_auto_err_folder">Non è stato scritto nulla: la cartella non è raggiungibile. Potrebbe essere stata spostata, o la sua autorizzazione revocata.</string>
     <string name="backup_auto_err_export">Non è stato possibile esportare l\'agenda. Non è stato scritto nulla.</string>
     <string name="backup_auto_err_write">Non è stato possibile scrivere il file nella cartella.</string>
+    <string name="backup_auto_err_previous">Il backup precedente non è mai arrivato: il suo file nella cartella è vuoto. Verifichi che l\'app che gestisce questa cartella possa inviare file.</string>
 </resources>

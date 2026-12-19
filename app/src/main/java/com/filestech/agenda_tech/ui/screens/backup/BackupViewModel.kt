@@ -478,13 +478,13 @@ class BackupViewModel @Inject constructor(
      * signalé, ce qui rend le défaut moins grave qu'une perte silencieuse, mais pas moins définitif.
      *
      * Le jumeau automatique n'a pas ce problème : [com.filestech.agenda_tech.data.backup.SafAutoBackupTarget]
-     * écrit dans un `tmp-…` puis bascule, correctif posé le 2026-08-31 et jamais reporté ici.
+     * écrit à chaque fois un fichier neuf et ne touche pas aux précédents.
      *
      * ## Pourquoi pas le même correctif
      *
      * Il n'est pas transposable : le jumeau détient une URI d'ARBORESCENCE, donc il peut créer un
-     * fichier voisin. Ici on ne tient qu'une URI de DOCUMENT — le sélecteur ne donne aucun droit sur
-     * le dossier qui le contient, et rien ne permet d'y déposer un temporaire.
+     * fichier voisin. Ici on ne tient qu'une URI de DOCUMENT, celle du fichier que l'utilisateur a nommé :
+     * le sélecteur ne donne aucun droit sur le dossier qui le contient.
      *
      * Ce qui reste faisable, et qui est fait : relire l'ancien contenu avant de tronquer, et le
      * réécrire si l'écriture échoue. Ça couvre les pannes de fournisseur, les révocations et les
@@ -521,7 +521,7 @@ class BackupViewModel @Inject constructor(
 
         // Bytes that never all left cannot have arrived: no point in waiting for them.
         val held = if (bytesFullyWritten) {
-            ReadBack.ask(bytes) { context.contentResolver.openInputStream(uri) }
+            ReadBack.ask(bytes, context.contentResolver, uri)
         } else {
             ReadBack.Answer.DIFFERENT
         }

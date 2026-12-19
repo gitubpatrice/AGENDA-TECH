@@ -386,7 +386,8 @@ explicit, and the user chooses it by turning the option on.
   Every run re-checks that grant instead of assuming it, and reports its absence on the Backup
   screen.
 - **Rotation can only reach files written by this feature.** It only deletes names of the form
-  `agenda-tech-auto-<date>.atbak`, never a manual export `agenda-tech-<date>.atbak` nor anything else
+  `agenda-tech-auto-<date>-<time>.atbak` (without the time up to 1.5.1, and the `tmp-` files those
+  versions could leave), never a manual export `agenda-tech-<date>.atbak` nor anything else
   in the folder — the user is expected to point at a folder they already use. It is the feature's most
   dangerous rule, so it lives in the domain layer and is tested on its own.
 - **Known limit — "Force stop" suspends the schedule.** Android blocks the pending jobs of an app the
@@ -398,12 +399,18 @@ explicit, and the user chooses it by turning the option on.
   that actually produced a file moves the "last backup" date, so the "your agenda has changed since
   your last backup" warning stays armed as long as nothing was written.
 - **"Produced a file" is read back, not assumed.** The new file is compared byte for byte with what was
-  written before the previous one is touched and before rotation deletes anything; the export made by
-  hand is checked the same way. From 1.1.0 to 1.5.1 a stream closed without an error counted as a
-  success. That holds for a folder on the phone, not for one that lives on a server (WebDAV through
-  DAVx5, for instance): the upload ends later, and a slow or refused one left an empty file announced
-  as a backup, in the place of a good one. What the phone cannot check is whether the server keeps the
-  file afterwards.
+  written before rotation deletes anything; the export made by hand is checked the same way. From 1.1.0
+  to 1.5.1 a stream closed without an error counted as a success. That holds for a folder on the phone,
+  not for one that lives on a server: the upload ends later, and a slow or refused one left an empty file
+  announced as a backup, in the place of a good one.
+- **Nothing is renamed, nothing is replaced.** Each run writes a file of its own, under its final name. An
+  app like Nextcloud's sends the content later, to the name the file had when it was opened: renamed
+  meanwhile, the backup stayed empty on the server.
+- **What the reading back cannot see is looked at by the next run.** Nextcloud's app answers from the copy
+  it keeps on the phone, so a server that is full goes unnoticed at that moment. The next run asks the
+  folder for its list: if the backup before is still empty there, the screen says that it never arrived and
+  the "last backup" date does not move. An empty file never counts among the backups kept. What the phone
+  cannot check is what the server does with a file it has accepted.
 
 ## Supported versions
 

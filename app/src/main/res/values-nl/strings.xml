@@ -598,4 +598,5 @@
     <string name="backup_auto_err_folder">Er is niets geschreven: de map is onbereikbaar. Misschien is hij verplaatst of is de toestemming ingetrokken.</string>
     <string name="backup_auto_err_export">De agenda kon niet worden geëxporteerd. Er is niets geschreven.</string>
     <string name="backup_auto_err_write">Het bestand kon niet naar de map worden geschreven.</string>
+    <string name="backup_auto_err_previous">De vorige back-up is nooit aangekomen: het bestand in de map is leeg. Controleer of de app die deze map beheert bestanden kan verzenden.</string>
 </resources>

@@ -410,7 +410,8 @@ La contrepartie est explicite, et c'est l'utilisateur qui la choisit en activant
   durée où il maintient l'autorisation. Chaque exécution revérifie cette autorisation au lieu de la
   supposer acquise, et signale son absence dans l'écran Sauvegarde.
 - **La rotation ne peut atteindre que les fichiers écrits par cette fonction.** Elle ne supprime que
-  les noms `agenda-tech-auto-<date>.atbak`, jamais un export manuel `agenda-tech-<date>.atbak` ni
+  les noms `agenda-tech-auto-<date>-<heure>.atbak` (sans l'heure jusqu'à la 1.5.1, et les fichiers `tmp-`
+  que ces versions pouvaient laisser), jamais un export manuel `agenda-tech-<date>.atbak` ni
   quoi que ce soit d'autre dans le dossier — l'utilisateur est censé viser un dossier qu'il utilise
   déjà. C'est la règle la plus dangereuse de la fonction, donc elle vit dans le domaine et elle est
   testée séparément.
@@ -426,12 +427,20 @@ La contrepartie est explicite, et c'est l'utilisateur qui la choisit en activant
   « dernière sauvegarde », donc l'alerte « votre agenda a changé depuis votre dernière sauvegarde »
   reste armée tant que rien n'a été écrit.
 - **« A produit un fichier » se vérifie par relecture, cela ne se suppose pas.** Le nouveau fichier est
-  comparé octet par octet à ce qui a été écrit, avant de toucher au précédent et avant que la rotation
-  ne supprime quoi que ce soit ; l'export fait à la main est vérifié de la même façon. De la 1.1.0 à la
-  1.5.1, un flux refermé sans erreur valait succès. C'est vrai d'un dossier du téléphone, pas d'un
-  dossier qui vit sur un serveur (WebDAV par DAVx5, par exemple) : l'envoi s'y termine plus tard, et un
-  envoi lent ou refusé laissait un fichier vide annoncé comme une sauvegarde, à la place d'une bonne. Ce
-  que le téléphone ne peut pas vérifier, c'est que le serveur garde ensuite le fichier.
+  comparé octet par octet à ce qui a été écrit, avant que la rotation ne supprime quoi que ce soit ;
+  l'export fait à la main est vérifié de la même façon. De la 1.1.0 à la 1.5.1, un flux refermé sans
+  erreur valait succès. C'est vrai d'un dossier du téléphone, pas d'un dossier qui vit sur un serveur :
+  l'envoi s'y termine plus tard, et un envoi lent ou refusé laissait un fichier vide annoncé comme une
+  sauvegarde, à la place d'une bonne.
+- **Rien n'est renommé, rien n'est remplacé.** Chaque exécution écrit un fichier à elle, sous son nom
+  définitif. Une application comme celle de Nextcloud envoie le contenu plus tard, vers le nom que le
+  fichier portait à son ouverture : renommée entre-temps, la sauvegarde restait vide sur le serveur.
+- **Ce que la relecture ne peut pas voir, l'exécution suivante le regarde.** L'application Nextcloud
+  répond avec la copie qu'elle garde sur le téléphone : un serveur plein passe inaperçu à ce moment-là.
+  L'exécution suivante demande au dossier sa liste : si la sauvegarde précédente y est encore vide,
+  l'écran dit qu'elle n'est jamais arrivée et la date de « dernière sauvegarde » ne bouge pas. Un fichier
+  vide ne compte jamais parmi les sauvegardes gardées. Ce que le téléphone ne peut pas vérifier, c'est ce
+  que le serveur fait d'un fichier qu'il a accepté.
 
 ## Versions prises en charge
 
