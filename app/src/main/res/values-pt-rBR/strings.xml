@@ -613,4 +613,5 @@
     <string name="backup_auto_err_folder">Nenhum dado foi gravado: a pasta está inacessível. Ela pode ter sido movida ou a permissão de acesso pode ter sido revogada.</string>
     <string name="backup_auto_err_export">Não foi possível exportar a agenda. Nenhum dado foi gravado.</string>
     <string name="backup_auto_err_write">Não foi possível gravar o arquivo na pasta.</string>
+    <string name="backup_auto_err_previous">O backup anterior não chegou: o arquivo na pasta está vazio. Verifique se o app que gerencia essa pasta consegue enviar arquivos.</string>
 </resources>

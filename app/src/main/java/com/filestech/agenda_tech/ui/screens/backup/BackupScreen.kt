@@ -378,6 +378,7 @@ private fun autoBackupStatus(state: BackupUiState, locale: Locale): String = whe
     AutoBackupOutcome.FOLDER_UNAVAILABLE -> stringResource(R.string.backup_auto_err_folder)
     AutoBackupOutcome.EXPORT_FAILED -> stringResource(R.string.backup_auto_err_export)
     AutoBackupOutcome.WRITE_FAILED -> stringResource(R.string.backup_auto_err_write)
+    AutoBackupOutcome.PREVIOUS_NEVER_ARRIVED -> stringResource(R.string.backup_auto_err_previous)
 }
 
 @Composable

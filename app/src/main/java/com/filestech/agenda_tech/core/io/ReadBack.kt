@@ -1,5 +1,8 @@
 package com.filestech.agenda_tech.core.io
 
+import android.content.ContentResolver
+import android.net.Uri
+import android.provider.OpenableColumns
 import kotlinx.coroutines.delay
 import timber.log.Timber
 import java.io.InputStream
@@ -18,6 +21,14 @@ import java.io.InputStream
  *
  * Only the file can answer, so it is read back and compared. A local folder answers on the first read,
  * with no wait at all.
+ *
+ * ## Why its size is asked first
+ *
+ * Opening is not harmless. Nextcloud's app takes note of what was written a moment after the stream is
+ * closed; a file opened in that moment is one it thinks it does not have, so it downloads it — still empty
+ * on the server — over the bytes waiting to be sent, and then sends that. Seen on 2026-12-19, 3 ms after
+ * the close: the check itself destroyed the backup it was checking. Asking for the size has no such effect,
+ * and the right size means the provider has taken note.
  */
 object ReadBack {
 
@@ -38,21 +49,38 @@ object ReadBack {
      */
     private val PAUSES_MILLIS = longArrayOf(0, 250, 500, 1_000, 2_000, 4_000, 8_000, 15_000)
 
+    /** Asks the document at [uri], just written through this resolver, whether it holds [expected]. */
+    suspend fun ask(expected: ByteArray, resolver: ContentResolver, uri: Uri): Answer =
+        ask(expected, size = { resolver.sizeOf(uri) }, open = { resolver.openInputStream(uri) })
+
     /**
      * Reads the file through [open] until it holds [expected], giving up after [PAUSES_MILLIS].
+     *
+     * It is not opened while [size] is another one — null is a provider that does not know, which is no
+     * reason to wait. The last time, it is opened all the same: a size can be out of date, and by then
+     * nothing is in the middle of being written.
      *
      * The answer is that of the last read. [open] may throw or return null: a provider whose file is
      * still being uploaded is allowed to refuse it, so that is a reason to ask again, not to stop.
      */
-    suspend fun ask(expected: ByteArray, open: () -> InputStream?): Answer {
+    suspend fun ask(expected: ByteArray, size: () -> Long?, open: () -> InputStream?): Answer {
         var answer = Answer.UNREADABLE
-        for (pause in PAUSES_MILLIS) {
+        PAUSES_MILLIS.forEachIndexed { attempt, pause ->
             delay(pause)
-            answer = readOnce(expected, open)
-            if (answer == Answer.SAME) break
+            val held = runCatching(size).getOrNull()
+            if (held == null || held == expected.size.toLong() || attempt == PAUSES_MILLIS.lastIndex) {
+                answer = readOnce(expected, open)
+            }
+            if (answer == Answer.SAME) return answer
         }
         return answer
     }
+
+    private fun ContentResolver.sizeOf(uri: Uri): Long? =
+        query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { cursor ->
+            val column = cursor.getColumnIndex(OpenableColumns.SIZE)
+            if (column >= 0 && cursor.moveToFirst() && !cursor.isNull(column)) cursor.getLong(column) else null
+        }
 
     private fun readOnce(expected: ByteArray, open: () -> InputStream?): Answer = try {
         // The ceiling is the size expected: a longer file comes back as null, which is not the same.

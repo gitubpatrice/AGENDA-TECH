@@ -606,4 +606,5 @@
     <string name="backup_auto_err_folder">Rien n\'a été écrit : le dossier est inaccessible. Il a peut-être été déplacé, ou son autorisation retirée.</string>
     <string name="backup_auto_err_export">L\'agenda n\'a pas pu être exporté. Rien n\'a été écrit.</string>
     <string name="backup_auto_err_write">Le fichier n\'a pas pu être écrit dans le dossier.</string>
+    <string name="backup_auto_err_previous">La sauvegarde précédente n\'est jamais arrivée : son fichier dans le dossier est vide. Vérifiez que l\'application qui gère ce dossier peut envoyer des fichiers.</string>
 </resources>

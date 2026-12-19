@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.filestech.agenda_tech.core.io.BoundedRead
+import com.filestech.agenda_tech.core.io.ReadBack
 import com.filestech.agenda_tech.core.di.IoDispatcher
 import com.filestech.agenda_tech.domain.usecase.ExportEventsUseCase
 import com.filestech.agenda_tech.domain.usecase.ImportEventsUseCase
@@ -83,9 +84,14 @@ class IcsViewModel @Inject constructor(
                 // écrase : sans troncature, réexporter par-dessus un .ics plus gros laissait la queue
                 // de l'ancien collée après END:VCALENDAR. Un lecteur tolérant y importe alors un
                 // événement fantôme — et un lecteur strict refuse le fichier entier.
+                val bytes = exported.ics.toByteArray(Charsets.UTF_8)
                 context.contentResolver.openOutputStream(uri, "wt")?.use {
-                    it.write(exported.ics.toByteArray(Charsets.UTF_8))
+                    it.write(bytes)
                 } ?: error("no output stream for $uri")
+                // A folder that lives on a server can take every byte and then lose them (see ReadBack).
+                check(ReadBack.ask(bytes, context.contentResolver, uri) == ReadBack.Answer.SAME) {
+                    "the file does not hold what was written"
+                }
                 exported.eventCount
             }
         }

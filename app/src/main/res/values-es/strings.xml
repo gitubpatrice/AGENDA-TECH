@@ -598,4 +598,5 @@
     <string name="backup_auto_err_folder">No se ha escrito nada: la carpeta no es accesible. Puede que se haya movido o que se haya retirado su permiso.</string>
     <string name="backup_auto_err_export">No se pudo exportar la agenda. No se ha escrito nada.</string>
     <string name="backup_auto_err_write">No se pudo escribir el archivo en la carpeta.</string>
+    <string name="backup_auto_err_previous">La copia anterior nunca llegó: su archivo en la carpeta está vacío. Compruebe que la aplicación que gestiona esta carpeta puede enviar archivos.</string>
 </resources>

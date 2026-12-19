@@ -12,6 +12,8 @@ import timber.log.Timber
  * The distinction that matters to the user is between *"nothing was written and you should act"*
  * ([NO_FOLDER], [NO_PASSWORD], [FOLDER_UNAVAILABLE] — typically the folder grant was revoked, or the
  * SD card is out) and *"something broke inside the app"* ([EXPORT_FAILED], [WRITE_FAILED]).
+ * [PREVIOUS_NEVER_ARRIVED] is a third kind: this run wrote its file, but the one before it is still empty in
+ * the folder. The app that manages the folder took it and never sent it on.
  */
 enum class AutoBackupOutcome(val rawValue: Int) {
     NEVER_RUN(0),
@@ -21,6 +23,7 @@ enum class AutoBackupOutcome(val rawValue: Int) {
     FOLDER_UNAVAILABLE(4),
     EXPORT_FAILED(5),
     WRITE_FAILED(6),
+    PREVIOUS_NEVER_ARRIVED(7),
     ;
 
     val isFailure: Boolean get() = this != NEVER_RUN && this != OK

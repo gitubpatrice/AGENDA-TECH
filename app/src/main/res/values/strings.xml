@@ -610,4 +610,5 @@
     <string name="backup_auto_err_folder">Nothing was written: the folder is unreachable. It may have been moved, or its permission withdrawn.</string>
     <string name="backup_auto_err_export">The agenda could not be exported. Nothing was written.</string>
     <string name="backup_auto_err_write">The file could not be written to the folder.</string>
+    <string name="backup_auto_err_previous">The previous backup never arrived: its file in the folder is empty. Check that the app managing this folder can send files.</string>
 </resources>

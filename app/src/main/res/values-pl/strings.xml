@@ -632,4 +632,5 @@
     <string name="backup_auto_err_folder">Nic nie zapisano: folder jest niedostępny. Być może został przeniesiony lub cofnięto do niego dostęp.</string>
     <string name="backup_auto_err_export">Nie udało się wyeksportować terminarza. Nic nie zapisano.</string>
     <string name="backup_auto_err_write">Nie udało się zapisać pliku w folderze.</string>
+    <string name="backup_auto_err_previous">Poprzednia kopia nie dotarła: jej plik w folderze jest pusty. Sprawdź, czy aplikacja obsługująca ten folder może wysyłać pliki.</string>
 </resources>

@@ -3,6 +3,7 @@ package com.filestech.agenda_tech.domain.usecase
 import com.filestech.agenda_tech.core.crypto.wipe
 import com.filestech.agenda_tech.domain.backup.AutoBackupSecret
 import com.filestech.agenda_tech.domain.backup.AutoBackupTarget
+import com.filestech.agenda_tech.domain.backup.StoredFile
 import com.filestech.agenda_tech.domain.ics.newIcsSourceUid
 import com.filestech.agenda_tech.domain.model.AgendaStats
 import com.filestech.agenda_tech.domain.model.Calendar
@@ -20,7 +21,6 @@ import com.filestech.agenda_tech.domain.repository.SettingsRepository
 import com.filestech.agenda_tech.domain.settings.AppSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import java.time.LocalDate
 
 /**
  * In-memory doubles shared by the import use-case tests. They mimic the real persistence semantics
@@ -361,7 +361,10 @@ internal class FakeAutoBackupTarget(
     var throwOnWrite: Boolean = false,
 ) : AutoBackupTarget {
     val written = mutableListOf<String>()
-    var prunedOn: LocalDate? = null
+
+    /** What the folder holds besides [written]; null for a folder that does not say what it holds. */
+    var alreadyThere: List<StoredFile>? = emptyList()
+    val deleted = mutableListOf<String>()
 
     /**
      * Le contenu réellement écrit (audit AG-16).
@@ -385,8 +388,11 @@ internal class FakeAutoBackupTarget(
         return writeSucceeds
     }
 
-    override suspend fun prune(today: LocalDate): Int {
-        prunedOn = today
-        return 0
+    override suspend fun files(): List<StoredFile>? =
+        alreadyThere?.plus(contents.map { (name, bytes) -> StoredFile(name, bytes.size.toLong()) })
+
+    override suspend fun delete(names: Set<String>): Int {
+        deleted += names
+        return names.size
     }
 }

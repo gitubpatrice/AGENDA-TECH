@@ -581,4 +581,5 @@
     <string name="backup_auto_err_folder">Es wurde nichts geschrieben: Der Ordner ist nicht erreichbar. Er wurde vielleicht verschoben oder seine Berechtigung entzogen.</string>
     <string name="backup_auto_err_export">Die Agenda konnte nicht exportiert werden. Es wurde nichts geschrieben.</string>
     <string name="backup_auto_err_write">Die Datei konnte nicht in den Ordner geschrieben werden.</string>
+    <string name="backup_auto_err_previous">Die vorherige Sicherung ist nie angekommen: Die Datei im Ordner ist leer. Prüfen Sie, ob die App, die diesen Ordner verwaltet, Dateien senden kann.</string>
 </resources>

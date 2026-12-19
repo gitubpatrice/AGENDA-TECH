@@ -1,7 +1,5 @@
 package com.filestech.agenda_tech.domain.backup
 
-import java.time.LocalDate
-
 /**
  * Where automatic backups are written — a folder the user picked once, kept behind this interface so
  * the domain never sees a `Uri`, a `ContentResolver` or the Storage Access Framework.
@@ -22,23 +20,35 @@ interface AutoBackupTarget {
     suspend fun folderName(): String?
 
     /**
-     * Writes one backup file. Returns false rather than throwing: this runs unattended.
+     * Writes one backup into a **new** file, which keeps this name from the start and for good. Returns
+     * false rather than throwing: this runs unattended.
      *
-     * True means the folder was **read back** and holds these bytes, not that they were sent: rotation
-     * deletes an older backup on the strength of this answer.
+     * Never renamed, because the folder may belong to a cloud app that sends the content later, to the
+     * name the file had when it was opened. Nextcloud's does: on 2026-12-19 a file written as `tmp-…` and
+     * then renamed was left empty on the server, and its content sent to the name the next run deletes.
+     *
+     * True means the folder was **read back** and holds these bytes, not that they were sent. With such
+     * an app it is its copy on the phone that answers; the next run looks at what became of it ([files]).
      */
     suspend fun write(fileName: String, bytes: ByteArray): Boolean
 
     /**
-     * Deletes the automatic backups that have had their time on [today]: the rule is
-     * [com.filestech.agenda_tech.domain.usecase.RunAutoBackupUseCase.outdatedFiles].
-     *
-     * Only ever touches files the app itself wrote automatically — see
-     * [com.filestech.agenda_tech.domain.usecase.RunAutoBackupUseCase.AUTO_PREFIX]. The user is
-     * expected to point this at a folder they already use, possibly one holding backups they exported
-     * by hand, and rotation must never be able to delete one of those.
-     *
-     * Returns how many files it removed.
+     * The files of the folder, or null when it cannot be told for sure what it holds now: out of reach,
+     * or on a server that has not answered. Deleting on the strength of an old list is not an option.
      */
-    suspend fun prune(today: LocalDate): Int
+    suspend fun files(): List<StoredFile>?
+
+    /**
+     * Deletes the files with these [names], and returns how many are gone.
+     *
+     * The caller answers for the names. The user is expected to point this at a folder they already use,
+     * possibly one holding backups they exported by hand, and rotation must never be able to delete one
+     * of those: see [com.filestech.agenda_tech.domain.usecase.RunAutoBackupUseCase.outdatedFiles].
+     */
+    suspend fun delete(names: Set<String>): Int
+}
+
+/** One file of the folder. [size] is null when the folder does not know it, which is not the same as 0. */
+data class StoredFile(val name: String, val size: Long?) {
+    val isEmpty: Boolean get() = size == 0L
 }
