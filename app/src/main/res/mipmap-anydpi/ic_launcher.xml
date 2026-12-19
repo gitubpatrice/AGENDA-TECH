@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background" />
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <!-- The foreground fills the calendar's holes (header line, day squares) in blue: on the checkerboard,
+         holes would be cut in two colours. -->
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
-    <!-- Themed icon (Android 13+): only its alpha is used, tinted by the system. The foreground is
-         already a white calendar on transparency, inside the safe zone: it serves as is. -->
-    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+    <!-- Themed icon (Android 13+): only its alpha is used, tinted by the system. It takes the holed
+         calendar, white on transparency, inside the safe zone: the foreground has no holes any more. -->
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

@@ -8,9 +8,9 @@
   Anything outside that circle is clipped.
 
   WHY NOT `ic_launcher_foreground`
-  It is the white calendar alone, made to sit on the launcher's purple background; the splash
-  background is white. The splash shows the whole icon instead: `app_logo`, the purple rounded square
-  with its calendar, the same picture as on the lock screen and in About.
+  It is the white calendar alone, made to sit on the launcher's checkerboard background; the splash
+  background is white. The splash shows the whole icon instead: `app_logo`, the checkered rounded
+  square with its calendar, the same picture as on the lock screen and in About.
 
   WHY AN INSET OF 26 %
   The logo's corners are rounded at 23 % of its side. A rounded square of side s and radius 0.23 s

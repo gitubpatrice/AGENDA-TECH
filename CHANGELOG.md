@@ -7,9 +7,9 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ### Changed
 
-- **A new icon**: a white calendar on purple, from the new Files Tech icon set — on the home screen,
-  in themed icons (Android 13+, now the calendar itself), on the splash screen, the lock screen and in
-  About. Reminders show the calendar in the status bar, at full size; they showed a plain square.
+- **A new icon**: a white calendar on the blue and red checkerboard of the Files Tech logo, from the new
+  Files Tech icon set — on the home screen, in themed icons (Android 13+, now the calendar itself), on the
+  splash screen, the lock screen and in About. Reminders show the calendar in the status bar, at full size; they showed a plain square.
 
 - **The folded hands of the thank-you note** (About) stand before a golden heart, with a brown outline
   that sets them apart; the same picture as in Notes Tech and SMS Tech.
