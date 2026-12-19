@@ -40,7 +40,7 @@ hilt-navigation-compose = "1.4.0"
 # Coroutines
 coroutines = "1.11.0"
 
-# SQLCipher — base chiffrée at-rest (embarque sa propre SQLite). 4.20.0, comme Notes Tech ; une mise à
+# SQLCipher — base chiffrée at-rest (embarque sa propre SQLite). Une mise à
 # jour par-dessus la version publiée, base remplie, se vérifie sur appareil avant chaque release.
 sqlcipher = "4.21.0"
 
