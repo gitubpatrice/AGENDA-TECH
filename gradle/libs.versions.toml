@@ -45,7 +45,7 @@ coroutines = "1.11.0"
 
 # SQLCipher — base chiffrée at-rest (embarque sa propre SQLite). Une mise à
 # jour par-dessus la version publiée, base remplie, se vérifie sur appareil avant chaque release.
-sqlcipher = "4.21.0"
+sqlcipher = "4.22.0"
 
 # Glance (home-screen widget)
 glance = "1.2.0"
