@@ -385,7 +385,7 @@
     <string name="settings_flag_secure">Blokuj zrzuty ekranu</string>
     <string name="settings_flag_secure_sub">Ukrywa treść aplikacji na ekranie ostatnich aplikacji oraz na zrzutach i nagraniach ekranu</string>
     <string name="settings_widget_hide_titles">Ukryj tytuły w widżecie</string>
-    <string name="settings_widget_hide_titles_sub">Na ekranie głównym pokazuj tylko godziny</string>
+    <string name="settings_widget_hide_titles_sub">Na ekranie głównym pokazuj tylko dni i godziny</string>
     <string name="settings_about">Informacje</string>
     <string name="settings_calendars">Zarządzaj kalendarzami</string>
 

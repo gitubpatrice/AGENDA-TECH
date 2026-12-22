@@ -352,7 +352,7 @@
     <string name="settings_flag_secure">Bildschirmfotos blockieren</string>
     <string name="settings_flag_secure_sub">Die App in der Übersicht der letzten Apps und bei Bildschirmaufnahmen ausblenden</string>
     <string name="settings_widget_hide_titles">Titel im Widget ausblenden</string>
-    <string name="settings_widget_hide_titles_sub">Auf dem Startbildschirm nur Uhrzeiten anzeigen</string>
+    <string name="settings_widget_hide_titles_sub">Auf dem Startbildschirm nur Tage und Uhrzeiten anzeigen</string>
     <string name="settings_about">Über</string>
     <string name="settings_calendars">Kalender verwalten</string>
 
