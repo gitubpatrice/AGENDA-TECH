@@ -1,0 +1,16 @@
+v1.6.0 — Regiones, polaco, widget por día
+
+• Festivos por región: Länder, cantones
+  suizos, Alsacia-Mosela, Francia de
+  ultramar, Reino Unido (Ajustes → Días
+  festivos).
+• El polaco y los festivos de Polonia.
+• El widget muestra los eventos bajo su
+  día.
+• Copia de seguridad diaria o semanal;
+  en una carpeta en la nube ya no llega
+  vacía.
+• Salir de un evento modificado sin
+  guardar pide confirmación.
+• Nuevo icono; correcciones en
+  horizontal y con texto grande.

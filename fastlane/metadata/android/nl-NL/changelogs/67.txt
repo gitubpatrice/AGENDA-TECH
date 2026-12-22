@@ -1,0 +1,14 @@
+v1.6.0 — Regio's, Pools, widget per dag
+
+• Feestdagen per regio: Duitse
+  deelstaten, Zwitserse kantons,
+  Elzas-Moezel, Frans overzees gebied,
+  het VK (Instellingen → Feestdagen).
+• Pools, en de feestdagen van Polen.
+• De widget zet afspraken onder hun dag.
+• Back-up elke dag of elke week; in een
+  cloudmap komt hij niet meer leeg aan.
+• Een gewijzigde afspraak verlaten
+  zonder op te slaan vraagt eerst.
+• Nieuw pictogram; correcties liggend
+  en met grote tekst.

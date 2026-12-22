@@ -1,6 +1,6 @@
 # Privacy Policy — Agenda Tech
 
-_Last updated: 5 December 2026_ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Last updated: 22 December 2026_ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > This is a translation. **In case of discrepancy, the [French version](PRIVACY.fr.md) prevails**:
 > the publisher is based in France and the French text is the one he writes and answers for.
@@ -99,7 +99,8 @@ from one app to another:
   us**. What becomes of the file once it leaves the app is entirely up to you.
 - **Automatic backup** (optional, off by default): once you turn it on, the app writes the same
   encrypted `.atbak`, every day or every week, into a folder you pick, and keeps those of the last
-  four weeks. It still sends nothing anywhere — it writes to that folder and has no network access. Because it runs
+  four weeks — older ones too when they are among its four latest days of backups, so that a
+  phone left off does not lose them. It still sends nothing anywhere — it writes to that folder and has no network access. Because it runs
   without you, it is the one place where **your password is kept on the phone**: encrypted by a key
   held in the device's secure hardware, which never leaves it. Turning the option off erases the
   password and that key. The trade is deliberate — a backup only you can open, kept usable on the

@@ -1,0 +1,16 @@
+v1.6.0 — Regiony, polski, widżet według dni
+
+• Święta według regionu: landy,
+  kantony Szwajcarii, Alzacja-Mozela,
+  zamorska Francja, Wielka Brytania
+  (Ustawienia → Święta).
+• Język polski i święta w Polsce.
+• Widżet pokazuje wydarzenia pod ich
+  dniem.
+• Kopia zapasowa codziennie lub co
+  tydzień; w folderze w chmurze nie
+  jest już pusta.
+• Wyjście ze zmienionego wydarzenia bez
+  zapisania wymaga potwierdzenia.
+• Nowa ikona; poprawki w poziomie i przy
+  dużym tekście.

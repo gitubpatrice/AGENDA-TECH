@@ -1,6 +1,6 @@
 # Política de privacidad — Agenda Tech
 
-_Traducción de la versión del 5 de diciembre de 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md)
+_Traducción de la versión del 22 de diciembre de 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md)
 
 > Esta traducción la ha realizado el desarrollador con ayuda de herramientas automáticas y todavía
 > no la ha revisado un hablante nativo. **En caso de discrepancia, prevalece la
@@ -105,7 +105,8 @@ dispositivo, de una app a otra:
   nosotros**. Lo que ocurra con el archivo una vez fuera de la app depende por completo de usted.
 - **Copia de seguridad automática** (opcional, desactivada por defecto): una vez activada, la app
   escribe el mismo `.atbak` cifrado, cada día o cada semana, en la carpeta que usted elija, y conserva
-  los de las últimas cuatro semanas. Tampoco envía nada a ninguna parte — escribe en esa carpeta y no tiene
+  los de las últimas cuatro semanas — y, aunque sean más antiguos, los de sus cuatro últimos días de
+  copia, para que un teléfono que se quedó apagado no los pierda. Tampoco envía nada a ninguna parte — escribe en esa carpeta y no tiene
   acceso a la red. Como funciona sin usted, es el único caso en que **su contraseña se guarda en el
   teléfono**: cifrada con una clave custodiada en el hardware seguro del dispositivo, que nunca sale
   de él. Desactivar la opción borra la contraseña y esa clave. El compromiso es deliberado — una

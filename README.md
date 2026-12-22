@@ -54,7 +54,7 @@ The APK is **universal** (works on every device, no variant to pick) and **signe
   places, reminders) in a password-protected file (PBKDF2 600,000 iterations + AES-256-GCM) — keep
   it wherever you like, cloud included.
 - **Automatic backup** (optional): the same encrypted `.atbak`, written on its own every day or
-  every week into a folder you pick, the last four weeks kept (one folder per phone: the files carry
+  every week into a folder you pick, the last four weeks kept, and always the four latest backups (one folder per phone: the files carry
   the date, not the phone). It is the one place where the app keeps a password — wrapped by the
   AndroidKeyStore, erased when you turn the option off; the trade-off is spelled out in
   [SECURITY.md](SECURITY.md).

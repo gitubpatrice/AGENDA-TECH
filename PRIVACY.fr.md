@@ -1,6 +1,6 @@
 # Politique de confidentialité — Agenda Tech
 
-_Dernière mise à jour : 5 décembre 2026_ · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Dernière mise à jour : 22 décembre 2026_ · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > **Version de référence.** En cas de divergence entre cette politique et l'une de ses traductions,
 > c'est cette version française qui fait foi.
@@ -103,7 +103,8 @@ votre appareil, d'une application à l'autre :
   que devient ensuite le fichier, une fois hors de l'application, ne dépend plus que de vous.
 - **Sauvegarde automatique** (facultative, désactivée par défaut) : une fois activée, l'application
   écrit le même `.atbak` chiffré, tous les jours ou toutes les semaines, dans un dossier que vous
-  choisissez, en conservant ceux des quatre dernières semaines. Elle n'envoie toujours rien nulle part — elle écrit dans ce
+  choisissez, en conservant ceux des quatre dernières semaines — et, même plus anciens, ceux de ses
+  quatre derniers jours de sauvegarde, pour qu'un téléphone resté éteint ne les perde pas. Elle n'envoie toujours rien nulle part — elle écrit dans ce
   dossier, et n'a aucun accès réseau. Parce qu'elle s'exécute sans vous, c'est le seul endroit où
   **votre mot de passe est conservé sur le téléphone** : chiffré par une clé détenue par le
   matériel sécurisé de l'appareil, qui ne le quitte jamais. Désactiver l'option efface le mot de

@@ -1,0 +1,15 @@
+v1.6.0 — Régions, polonais, widget par jour
+
+• Fériés par région : Länder, cantons
+  suisses, Alsace-Moselle, outre-mer,
+  Royaume-Uni (Réglages → Jours fériés).
+• Le polonais, et les fériés de Pologne.
+• Le widget range les événements sous
+  leur jour.
+• Sauvegarde chaque jour ou chaque
+  semaine ; vers un dossier cloud, elle
+  n'arrive plus vide.
+• Quitter un événement modifié sans
+  l'enregistrer demande confirmation.
+• Nouvelle icône ; corrections en grand
+  texte et à l'horizontale.
