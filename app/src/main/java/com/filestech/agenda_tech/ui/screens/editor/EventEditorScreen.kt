@@ -1,6 +1,7 @@
 package com.filestech.agenda_tech.ui.screens.editor
 
 import android.text.format.DateFormat
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -148,6 +149,21 @@ fun EventEditorScreen(
         )
     }
 
+    // Leaving with something typed asks first, by the arrow and by the gesture alike: Back used to drop
+    // the form without a word (Patrice, 2026-12-19). Saveable, so a rotation keeps the question open.
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    val leave: () -> Unit = { if (state.hasUnsavedChanges) confirmDiscard = true else onDone() }
+    BackHandler(enabled = state.hasUnsavedChanges) { confirmDiscard = true }
+    if (confirmDiscard) {
+        DiscardDialog(
+            onKeepEditing = { confirmDiscard = false },
+            onDiscard = {
+                confirmDiscard = false
+                onDone()
+            },
+        )
+    }
+
     val context = LocalContext.current
     // Read when sharing, in the app's language — the context's own resources would miss a language
     // switched since the screen opened (see MonthScreen).
@@ -188,7 +204,7 @@ fun EventEditorScreen(
 
     EventEditorContent(
         state = state,
-        onBack = onDone,
+        onBack = leave,
         onSave = viewModel::onSave,
         onShare = onShare,
         onDelete = viewModel::onDelete,
@@ -255,6 +271,26 @@ private fun ScopeDialog(
         confirmButton = {},
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
+}
+
+/**
+ * "Discard changes?" [Keep editing] [Discard] — laid out as the delete confirmation: the action that loses
+ * something on the right, in red. Tapping outside the dialog, or Back, keeps editing.
+ */
+@Composable
+private fun DiscardDialog(onKeepEditing: () -> Unit, onDiscard: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onKeepEditing,
+        title = { Text(stringResource(R.string.editor_discard_title)) },
+        confirmButton = {
+            TextButton(onClick = onDiscard) {
+                Text(stringResource(R.string.editor_discard_confirm), color = BrandDanger)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onKeepEditing) { Text(stringResource(R.string.editor_discard_keep)) }
         },
     )
 }

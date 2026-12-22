@@ -193,7 +193,7 @@ class EventEditorViewModel @Inject constructor(
                 } else {
                     emptyList()
                 },
-            )
+            ).opened()
         }
     }
 
@@ -268,7 +268,7 @@ class EventEditorViewModel @Inject constructor(
                 kind = event.kind,
                 deleteNeedsScope = editingOccurrence,
                 isLoaded = true,
-            )
+            ).opened()
         }
     }
 
