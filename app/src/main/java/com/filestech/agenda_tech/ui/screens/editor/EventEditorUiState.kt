@@ -96,7 +96,44 @@ data class EventEditorUiState(
      * l'autre la rattrape si elle passe quand même (un appel programmatique, un test).
      */
     val busy: Boolean = false,
+    /**
+     * The form as it stood once ready — the event read, or a new one given its defaults ([opened]) —
+     * which [hasUnsavedChanges] compares with. Null until then: nothing typed can be lost before there is
+     * a form to type in.
+     */
+    val openedForm: EventEditorUiState? = null,
 ) {
     val selectedCalendar: Calendar?
         get() = calendars.firstOrNull { it.id == selectedCalendarId }
+
+    /**
+     * True when leaving would lose what was typed: Back, by the arrow or the gesture, then asks first
+     * (Patrice, 2026-12-19). A field changed and changed back is no change. A copy made by "Duplicate"
+     * is one: it exists nowhere but in this form.
+     */
+    val hasUnsavedChanges: Boolean
+        get() = openedForm?.let { form() != it } ?: false
 }
+
+/** This state, recorded as the form the editor opened on — see [EventEditorUiState.openedForm]. */
+internal fun EventEditorUiState.opened(): EventEditorUiState = copy(openedForm = form())
+
+/**
+ * The state with only what the user fills in — what "unsaved changes" compares. The rest moves with no
+ * one typing (the row being read, an error, a question, a write in flight, the one-shot signals) and would
+ * make an untouched form look changed. [EventEditorUiState.isEditing] is kept: "Duplicate" turns it off,
+ * and a copy is unsaved work even under the same title.
+ *
+ * Written as the fields to leave out, not the ones to keep: a field added to the form later counts at once.
+ */
+internal fun EventEditorUiState.form(): EventEditorUiState = copy(
+    isLoaded = false,
+    calendars = emptyList(),
+    error = null,
+    scopePrompt = null,
+    deleteNeedsScope = false,
+    isSaved = false,
+    isDeleted = false,
+    busy = false,
+    openedForm = null,
+)

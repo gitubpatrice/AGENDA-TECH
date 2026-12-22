@@ -75,6 +75,9 @@
     <!-- Título atribuído à cópia não salva; %1$s representa o título original. -->
     <string name="editor_duplicate_title">%1$s (cópia)</string>
     <string name="editor_back">Voltar</string>
+    <string name="editor_discard_title">Descartar as alterações?</string>
+    <string name="editor_discard_keep">Continuar editando</string>
+    <string name="editor_discard_confirm">Descartar</string>
     <string name="editor_title_label">Título</string>
     <string name="editor_all_day">Dia inteiro</string>
     <string name="editor_calendar">Calendário</string>

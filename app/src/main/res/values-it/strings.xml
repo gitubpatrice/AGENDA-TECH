@@ -76,6 +76,9 @@
     <string name="editor_share_ics">Condividi .ics…</string>
     <string name="editor_duplicate_title">%1$s (copia)</string>
     <string name="editor_back">Indietro</string>
+    <string name="editor_discard_title">Scartare le modifiche?</string>
+    <string name="editor_discard_keep">Continua a modificare</string>
+    <string name="editor_discard_confirm">Scarta</string>
     <string name="editor_title_label">Titolo</string>
     <string name="editor_all_day">Tutto il giorno</string>
     <string name="editor_calendar">Calendario</string>

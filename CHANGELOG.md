@@ -34,6 +34,10 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 - **The automatic backup runs every day or every week** (Settings → Backup), as you pick; weekly stays the
   default. The files of the last four weeks are kept, and never fewer than four: a daily backup reaches as
   far back as a weekly one, instead of four days. Asked for by a user who keeps it on a server.
+- **Leaving the event editor with something typed asks first**: "Discard changes?" [Keep editing]
+  [Discard], by the back arrow and the back gesture alike. Back used to drop the form without a word.
+  Nothing is asked when nothing changed, nor for a field changed and changed back; a copy made by
+  "Duplicate" counts as unsaved.
 
 ### Fixed
 
