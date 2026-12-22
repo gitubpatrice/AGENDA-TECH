@@ -1,0 +1,16 @@
+v1.6.0 — Regionen, Polnisch, Widget nach Tagen
+
+• Feiertage nach Region: Bundesländer,
+  Kantone, Elsass-Mosel, französisches
+  Übersee, Vereinigtes Königreich
+  (Einstellungen → Feiertage).
+• Polnisch und die Feiertage Polens.
+• Das Widget ordnet Termine unter ihrem
+  Tag.
+• Sicherung täglich oder wöchentlich;
+  im Cloud-Ordner kommt sie nicht mehr
+  leer an.
+• Geänderten Termin ohne Speichern
+  verlassen? Die App fragt nach.
+• Neues Symbol; Korrekturen im
+  Querformat und bei großer Schrift.

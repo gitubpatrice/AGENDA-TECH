@@ -1,0 +1,16 @@
+v1.6.0 — Regioni, polacco, widget per giorno
+
+• Festività per regione: Länder,
+  cantoni svizzeri, Alsazia-Mosella,
+  Francia d'oltremare, Regno Unito
+  (Impostazioni → Giorni festivi).
+• Il polacco e le festività polacche.
+• Il widget mostra gli eventi sotto il
+  loro giorno.
+• Backup ogni giorno o ogni settimana;
+  in una cartella cloud non arriva più
+  vuoto.
+• Uscire da un evento modificato senza
+  salvare chiede conferma.
+• Nuova icona; correzioni in orizzontale
+  e con testo grande.

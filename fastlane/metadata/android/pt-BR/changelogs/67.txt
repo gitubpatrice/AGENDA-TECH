@@ -1,0 +1,15 @@
+v1.6.0 — Regiões, polonês, widget por dia
+
+• Feriados por região: Länder, cantões
+  suíços, Alsácia-Mosela, França
+  ultramarina, Reino Unido
+  (Configurações → Feriados).
+• O polonês e os feriados da Polônia.
+• O widget mostra os eventos sob o seu
+  dia.
+• Backup diário ou semanal; numa pasta
+  na nuvem, ele não chega mais vazio.
+• Sair de um evento alterado sem salvar
+  pede confirmação.
+• Novo ícone; correções na horizontal e
+  com texto grande.

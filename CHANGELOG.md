@@ -5,6 +5,10 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-22
+
+Holidays by region, Polish, a widget sorted by day, and automatic backups that reach a cloud folder whole.
+
 ### Added
 
 - **Regional public holidays** (Settings → Public holidays → Region): under the country, a region whose
@@ -93,7 +97,9 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   they showed a plain square.
 - **The folded hands of the thank-you note** (About) rest on a blue lotus, in natural colours, with cuffs
   in the checkerboard of the Files Tech logo; the same picture as in Notes Tech and SMS Tech.
-- **Libraries**: androidx.biometric 1.4.0, SQLCipher 4.21.0, Hilt 2.61.
+- **Libraries**: androidx.biometric 1.4.0, AppCompat 1.8.0 (already brought in by biometric, now
+  declared), core-ktx 1.20.0, SQLCipher 4.22.0, Hilt 2.61.
+- **Build chain**: Gradle 9.9.4, KSP 2.3.16.
 
 ## [1.5.1] — 2026-12-05
 

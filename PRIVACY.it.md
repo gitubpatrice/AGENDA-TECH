@@ -1,6 +1,6 @@
 # Informativa sulla privacy — Agenda Tech
 
-_Traduzione della versione del 5 dicembre 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Traduzione della versione del 22 dicembre 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇩🇪 [Deutsch](PRIVACY.de.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > Questa traduzione è stata prodotta dallo sviluppatore con l'aiuto di strumenti automatici e non è
 > ancora stata rivista da un madrelingua. **In caso di discordanza prevale la
@@ -105,7 +105,8 @@ dispositivo, da un'app all'altra:
   dall'app dipende interamente da lei.
 - **Backup automatico** (facoltativo, disattivato per impostazione predefinita): una volta attivato,
   l'app scrive lo stesso `.atbak` cifrato, ogni giorno o ogni settimana, in una cartella scelta da
-  lei, conservando quelli delle ultime quattro settimane. Anche così non invia nulla da nessuna parte — scrive in quella
+  lei, conservando quelli delle ultime quattro settimane — e, anche se più vecchi, quelli dei suoi ultimi
+  quattro giorni di backup, perché un telefono rimasto spento non li perda. Anche così non invia nulla da nessuna parte — scrive in quella
   cartella e non ha accesso alla rete. Poiché funziona senza di lei, è l'unico caso in cui **la sua
   password è conservata sul telefono**: cifrata da una chiave custodita nell'hardware sicuro del
   dispositivo, che non ne esce mai. Disattivare l'opzione cancella la password e quella chiave. Il

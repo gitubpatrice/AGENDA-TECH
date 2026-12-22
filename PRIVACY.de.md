@@ -1,6 +1,6 @@
 # Datenschutzerklärung — Agenda Tech
 
-_Übersetzung der Fassung vom 5. Dezember 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
+_Übersetzung der Fassung vom 22. Dezember 2026._ · 🇫🇷 [Français](PRIVACY.fr.md) · 🇬🇧 [English](PRIVACY.md) · 🇮🇹 [Italiano](PRIVACY.it.md) · 🇪🇸 [Español](PRIVACY.es.md)
 
 > Diese Übersetzung wurde vom Entwickler maschinengestützt erstellt und noch nicht von einer
 > Muttersprachlerin oder einem Muttersprachler geprüft. **Bei Abweichungen gilt die
@@ -108,7 +108,8 @@ von einer App zur anderen:
   nachdem sie die App verlassen hat, liegt ganz bei Ihnen.
 - **Automatische Sicherung** (optional, standardmäßig aus): Sobald Sie sie einschalten, schreibt die
   App täglich oder wöchentlich dieselbe verschlüsselte `.atbak`-Datei in einen von Ihnen gewählten
-  Ordner und behält die der letzten vier Wochen. Auch sie sendet nichts irgendwohin — sie schreibt in diesen Ordner
+  Ordner und behält die der letzten vier Wochen — ältere auch, wenn sie zu ihren vier letzten
+  Sicherungstagen gehören, damit ein ausgeschaltetes Telefon sie nicht verliert. Auch sie sendet nichts irgendwohin — sie schreibt in diesen Ordner
   und hat keinen Netzwerkzugriff. Weil sie ohne Sie läuft, ist sie die einzige Stelle, an der **Ihr
   Passwort auf dem Telefon aufbewahrt wird**: verschlüsselt mit einem Schlüssel in der sicheren
   Hardware des Geräts, der sie nie verlässt. Das Ausschalten der Option löscht das Passwort und

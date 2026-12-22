@@ -1,0 +1,16 @@
+v1.6.0 — Regions, Polish, widget by day
+
+• Holidays by region: German Länder,
+  Swiss cantons, Alsace-Moselle,
+  overseas France, the UK's nations
+  (Settings → Public holidays).
+• Polish, and Poland's holidays.
+• The widget shows events under their
+  day.
+• Backup every day or every week; to a
+  cloud folder, it no longer arrives
+  empty.
+• Leaving a changed event unsaved asks
+  first.
+• New icon; fixes in landscape and
+  large text.
