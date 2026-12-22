@@ -182,7 +182,8 @@ screen. That is what a calendar widget is expected to do (same as Google Calenda
 **does not apply** to widgets — their content is rendered by the launcher, outside the app's control.
 
 Two safeguards: the widget is **opt-in** (the user chooses to place it); a "hide titles" setting then
-shows only the time. **When the app lock is on, titles are hidden in the widget whatever that setting
+shows only when: the time of each event, under the heading of its day ("Today", "Tomorrow", a date)
+since the 1.6.0 — never what it is. **When the app lock is on, titles are hidden in the widget whatever that setting
 says (LOCK-3)** — turning the lock on therefore never leaves a readable title on the home screen.
 
 ### Reminder notification and app lock — accepted asymmetry (F9)

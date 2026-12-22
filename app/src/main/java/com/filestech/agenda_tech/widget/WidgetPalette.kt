@@ -59,4 +59,11 @@ internal object WidgetPalette {
      * a un changement de fond, ce que l'accent n'a pas fait.
      */
     val OnCard = ColorProvider(Color(0xFFFFFFFF))
+
+    /**
+     * Le trait entre deux jours de la liste : le blanc du texte, a 45 %. Clair, comme les traits des
+     * listes de l'application, et sans seuil de contraste a tenir : il ne porte aucun sens, le titre du
+     * jour qui le suit le porte.
+     */
+    val Separator = ColorProvider(Color(0x73FFFFFF))
 }

@@ -2,6 +2,9 @@ package com.filestech.agenda_tech.widget
 
 import android.content.Context
 import android.content.Intent
+import android.icu.text.RelativeDateTimeFormatter
+import android.icu.util.ULocale
+import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -17,10 +20,12 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
+import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
@@ -31,6 +36,7 @@ import com.filestech.agenda_tech.R
 import com.filestech.agenda_tech.domain.birthday.BirthdayAge
 import com.filestech.agenda_tech.domain.birthday.birthdayDisplayTitle
 import com.filestech.agenda_tech.domain.recurrence.EventOccurrence
+import com.filestech.agenda_tech.domain.recurrence.shownEndUtcMillis
 import com.filestech.agenda_tech.domain.recurrence.shownStartUtcMillis
 import com.filestech.agenda_tech.domain.repository.LockRepository
 import com.filestech.agenda_tech.domain.repository.SettingsRepository
@@ -77,6 +83,10 @@ class AgendaWidget : GlanceAppWidget() {
         // was what an update redrew while the session lived (about 45 s after each render): an event
         // saved then, or the lock turned on then, reached the home screen only at the next 30-minute
         // refresh — titles the lock was meant to hide included (measured on the S9, 2026-10-22).
+        //
+        // Its "today" is read once per render, so the next render is booked for midnight: without it the
+        // headings named yesterday's days for up to half an hour (see MidnightRefresh).
+        MidnightRefresh.schedule(context)
         val data = widgetData(context)
         val firstFrame = data.first()
         provideContent {
@@ -114,8 +124,8 @@ class AgendaWidget : GlanceAppWidget() {
             dayNumber = today.dayOfMonth.toString(),
             subtitle = today
                 .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
-                .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() },
-            rows = emptyList(),
+                .capitalized(locale),
+            days = emptyList(),
             emptyLabel = context.getString(R.string.widget_no_events),
         )
     }
@@ -139,15 +149,26 @@ class AgendaWidget : GlanceAppWidget() {
     ): WidgetData {
         val locale = Locale.getDefault()
         val timeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
+        val todayStart = today.atStartOfDay(zone).toInstant().toEpochMilli()
+        val tomorrowStart = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
 
         val rows = occurrences
             .sortedBy { it.shownStartUtcMillis(zone) }
             .take(MAX_ROWS)
             .map { occurrence ->
-                val time = if (occurrence.event.allDay) {
-                    context.getString(R.string.month_all_day)
-                } else {
-                    Instant.ofEpochMilli(occurrence.startUtcMillis).atZone(zone).format(timeFormatter)
+                val shownStart = occurrence.shownStartUtcMillis(zone)
+                val time = when (
+                    val lineTime = lineTime(
+                        allDay = occurrence.event.allDay,
+                        shownStart = shownStart,
+                        shownEnd = occurrence.shownEndUtcMillis(zone),
+                        todayStart = todayStart,
+                        tomorrowStart = tomorrowStart,
+                    )
+                ) {
+                    LineTime.AllDay -> context.getString(R.string.month_all_day)
+                    is LineTime.StartsAt -> Instant.ofEpochMilli(lineTime.utcMillis).atZone(zone).format(timeFormatter)
+                    is LineTime.EndsAt -> "→ " + Instant.ofEpochMilli(lineTime.utcMillis).atZone(zone).format(timeFormatter)
                 }
                 // SEC-W1 — respect the "hide titles in widget" privacy setting. The age rides with
                 // the title and is hidden with it: it is exactly the kind of thing the setting exists
@@ -157,23 +178,55 @@ class AgendaWidget : GlanceAppWidget() {
                     title = occurrence.event.title,
                     age = BirthdayAge.of(occurrence.event, occurrence.startUtcMillis, zone),
                 )
-                WidgetRow(time = time, title = if (hideTitles) "" else title)
+                WidgetRow(
+                    date = Instant.ofEpochMilli(shownStart).atZone(zone).toLocalDate(),
+                    time = time,
+                    title = if (hideTitles) "" else title,
+                )
             }
 
         val subtitle = today
             .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
-            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
+            .capitalized(locale)
 
         return WidgetData(
             dayNumber = today.dayOfMonth.toString(),
             subtitle = subtitle,
-            rows = rows,
+            days = dayHeadings(locale, today).let { heading ->
+                groupByDay(rows, today).map { day -> WidgetSection(heading(day.date), day.rows) }
+            },
             emptyLabel = context.getString(R.string.widget_no_events),
         )
     }
 
+    /**
+     * The heading of each day of the list. Today and tomorrow in words — "Aujourd'hui", "Demain", "Jutro"
+     * — from the platform's own CLDR data, so the eight languages need no string of ours. Later days in
+     * full, "Mercredi 24 décembre", in the language's own order: an abbreviated "mer. 24 déc." is what
+     * TalkBack would read out as words.
+     *
+     * The headings stay under the lock and the "hide titles" setting: those hide what an event is, and
+     * the widget already showed when — the time of each line.
+     */
+    private fun dayHeadings(locale: Locale, today: LocalDate): (LocalDate) -> String {
+        val relative = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale))
+        val later = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
+        return { date ->
+            when (date) {
+                today -> relative.format(RelativeDateTimeFormatter.Direction.THIS, RelativeDateTimeFormatter.AbsoluteUnit.DAY)
+                today.plusDays(1) -> relative.format(RelativeDateTimeFormatter.Direction.NEXT, RelativeDateTimeFormatter.AbsoluteUnit.DAY)
+                else -> date.format(later)
+            }.capitalized(locale)
+        }
+    }
+
     private companion object {
         const val UPCOMING_DAYS = 7L
+
+        /**
+         * At most 8: a Glance container keeps ten children, and a day of the list holds its separator,
+         * its heading and its lines. Beyond, the last lines of a busy day would vanish without a word.
+         */
         const val MAX_ROWS = 6
     }
 }
@@ -181,11 +234,15 @@ class AgendaWidget : GlanceAppWidget() {
 private data class WidgetData(
     val dayNumber: String,
     val subtitle: String,
-    val rows: List<WidgetRow>,
+    val days: List<WidgetSection>,
     val emptyLabel: String,
 )
 
-private data class WidgetRow(val time: String, val title: String)
+/** A day of the list as the widget draws it: its heading, then its lines. */
+private data class WidgetSection(val heading: String, val rows: List<WidgetRow>)
+
+private fun String.capitalized(locale: Locale): String =
+    replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
 
 // Fixed brand look (indigo card, light text) so the widget reads well on any launcher wallpaper.
 /**
@@ -252,28 +309,63 @@ private fun WidgetContent(data: WidgetData) {
                 .background(ImageProvider(R.drawable.widget_zone_red))
                 .padding(horizontal = 12.dp, vertical = 10.dp),
         ) {
-            if (data.rows.isEmpty()) {
+            if (data.days.isEmpty()) {
                 Text(
                     text = data.emptyLabel,
                     style = TextStyle(fontSize = 13.sp, color = WidgetPalette.OnCard),
                 )
             } else {
-                data.rows.forEach { row ->
-                    Row(modifier = GlanceModifier.padding(vertical = 2.dp)) {
+                // One Column per day, not the day's lines laid flat: a Glance container keeps its first
+                // ten children and drops the rest ("Truncated Column container from 13 to 10 elements",
+                // seen on the S9 with four days — the fourth was missing). A day holds at most a line,
+                // a heading and [MAX_ROWS] events, and there are at most [MAX_ROWS] days.
+                data.days.forEachIndexed { index, day ->
+                    Column(modifier = GlanceModifier.fillMaxWidth()) {
+                        if (index > 0) DaySeparator()
                         Text(
-                            text = row.time,
-                            style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, color = WidgetPalette.OnCard),
-                            modifier = GlanceModifier.width(58.dp),
-                        )
-                        Text(
-                            text = row.title,
+                            text = day.heading,
                             maxLines = 1,
-                            style = TextStyle(fontSize = 13.sp, color = WidgetPalette.OnCard),
+                            style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = WidgetPalette.OnCard),
+                            modifier = GlanceModifier.padding(bottom = 1.dp),
                         )
+                        day.rows.forEach { row ->
+                            Row(modifier = GlanceModifier.padding(vertical = 2.dp)) {
+                                Text(
+                                    text = row.time,
+                                    style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, color = WidgetPalette.OnCard),
+                                    modifier = GlanceModifier.width(58.dp),
+                                )
+                                Text(
+                                    text = row.title,
+                                    maxLines = 1,
+                                    style = TextStyle(fontSize = 13.sp, color = WidgetPalette.OnCard),
+                                )
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+/**
+ * The line between two days of the list. Light, as in the app's lists, and drawn rather than
+ * written: it carries no meaning a reader could miss, the heading below it does.
+ */
+@Composable
+private fun DaySeparator() {
+    Box(
+        modifier = GlanceModifier
+            .fillMaxWidth()
+            .padding(top = 5.dp, bottom = 4.dp),
+    ) {
+        Box(
+            modifier = GlanceModifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(WidgetPalette.Separator),
+        ) {}
     }
 }
 

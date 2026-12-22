@@ -196,7 +196,8 @@ directement sur l'écran d'accueil. C'est le comportement attendu d'un widget d'
 par le launcher, hors du contrôle de l'app.
 
 Deux garde-fous : le widget est **opt-in** (l'utilisateur choisit de le poser) ; un réglage
-« masquer les titres » n'affiche alors que l'heure. **Quand le verrou d'application est activé, les
+« masquer les titres » n'affiche alors que le moment : l'heure de chaque événement, sous le titre de
+son jour (« Aujourd'hui », « Demain », une date) depuis la 1.6.0 — jamais ce qu'il est. **Quand le verrou d'application est activé, les
 titres sont masqués d'office dans le widget (LOCK-3)** — activer le verrou ne laisse donc jamais de
 titre lisible sur l'écran d'accueil.
 
