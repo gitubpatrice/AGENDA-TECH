@@ -369,7 +369,7 @@
     <string name="settings_flag_secure">Bloquear capturas de tela</string>
     <string name="settings_flag_secure_sub">Ocultar o aplicativo da tela de aplicativos recentes e impedir capturas de tela</string>
     <string name="settings_widget_hide_titles">Ocultar títulos no widget</string>
-    <string name="settings_widget_hide_titles_sub">Mostrar somente os horários na tela inicial</string>
+    <string name="settings_widget_hide_titles_sub">Mostrar somente os dias e os horários na tela inicial</string>
     <string name="settings_about">Sobre</string>
     <string name="settings_calendars">Gerenciar calendários</string>
 

@@ -365,7 +365,7 @@
     <string name="settings_flag_secure">Blocca gli screenshot</string>
     <string name="settings_flag_secure_sub">Nasconde l\'app dalle app recenti e dalle registrazioni dello schermo</string>
     <string name="settings_widget_hide_titles">Nascondi i titoli nel widget</string>
-    <string name="settings_widget_hide_titles_sub">Mostra solo gli orari nella schermata Home</string>
+    <string name="settings_widget_hide_titles_sub">Mostra solo i giorni e gli orari nella schermata Home</string>
     <string name="settings_about">Informazioni</string>
     <string name="settings_calendars">Gestisci i calendari</string>
 

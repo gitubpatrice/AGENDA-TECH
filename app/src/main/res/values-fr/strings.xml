@@ -367,7 +367,7 @@
     <string name="settings_flag_secure">Bloquer les captures d\'écran</string>
     <string name="settings_flag_secure_sub">Masquer l\'app des Récents et de la capture d\'écran</string>
     <string name="settings_widget_hide_titles">Masquer les titres dans le widget</string>
-    <string name="settings_widget_hide_titles_sub">N\'afficher que les heures sur l\'écran d\'accueil</string>
+    <string name="settings_widget_hide_titles_sub">N\'afficher que les jours et les heures sur l\'écran d\'accueil</string>
     <string name="settings_about">À propos</string>
     <string name="settings_calendars">Gérer les calendriers</string>
 

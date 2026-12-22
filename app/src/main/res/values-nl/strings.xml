@@ -361,7 +361,7 @@
     <string name="settings_flag_secure">Screenshots blokkeren</string>
     <string name="settings_flag_secure_sub">De app verbergen in Recente apps en bij schermopnamen</string>
     <string name="settings_widget_hide_titles">Titels verbergen in de widget</string>
-    <string name="settings_widget_hide_titles_sub">Alleen tijden tonen op het startscherm</string>
+    <string name="settings_widget_hide_titles_sub">Alleen dagen en tijden tonen op het startscherm</string>
     <string name="settings_about">Over</string>
     <string name="settings_calendars">Kalenders beheren</string>
 
