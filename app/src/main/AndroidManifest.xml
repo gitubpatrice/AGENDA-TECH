@@ -144,6 +144,12 @@
             android:name=".system.alarm.ReminderReceiver"
             android:exported="false" />
 
+        <!-- Redraws the widgets at the phone's midnight. Reached only via the explicit PendingIntent of
+             MidnightRefresh (no intent-filter), so exported=false. -->
+        <receiver
+            android:name=".widget.DayChangeReceiver"
+            android:exported="false" />
+
         <!-- Reschedule reminder alarms after a reboot. BOOT_COMPLETED is a protected broadcast. -->
         <receiver
             android:name=".system.alarm.BootReceiver"

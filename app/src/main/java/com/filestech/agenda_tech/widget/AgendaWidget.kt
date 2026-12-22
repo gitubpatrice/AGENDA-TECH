@@ -36,6 +36,7 @@ import com.filestech.agenda_tech.R
 import com.filestech.agenda_tech.domain.birthday.BirthdayAge
 import com.filestech.agenda_tech.domain.birthday.birthdayDisplayTitle
 import com.filestech.agenda_tech.domain.recurrence.EventOccurrence
+import com.filestech.agenda_tech.domain.recurrence.shownEndUtcMillis
 import com.filestech.agenda_tech.domain.recurrence.shownStartUtcMillis
 import com.filestech.agenda_tech.domain.repository.LockRepository
 import com.filestech.agenda_tech.domain.repository.SettingsRepository
@@ -82,6 +83,10 @@ class AgendaWidget : GlanceAppWidget() {
         // was what an update redrew while the session lived (about 45 s after each render): an event
         // saved then, or the lock turned on then, reached the home screen only at the next 30-minute
         // refresh — titles the lock was meant to hide included (measured on the S9, 2026-10-22).
+        //
+        // Its "today" is read once per render, so the next render is booked for midnight: without it the
+        // headings named yesterday's days for up to half an hour (see MidnightRefresh).
+        MidnightRefresh.schedule(context)
         val data = widgetData(context)
         val firstFrame = data.first()
         provideContent {
@@ -144,15 +149,26 @@ class AgendaWidget : GlanceAppWidget() {
     ): WidgetData {
         val locale = Locale.getDefault()
         val timeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
+        val todayStart = today.atStartOfDay(zone).toInstant().toEpochMilli()
+        val tomorrowStart = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
 
         val rows = occurrences
             .sortedBy { it.shownStartUtcMillis(zone) }
             .take(MAX_ROWS)
             .map { occurrence ->
-                val time = if (occurrence.event.allDay) {
-                    context.getString(R.string.month_all_day)
-                } else {
-                    Instant.ofEpochMilli(occurrence.startUtcMillis).atZone(zone).format(timeFormatter)
+                val shownStart = occurrence.shownStartUtcMillis(zone)
+                val time = when (
+                    val lineTime = lineTime(
+                        allDay = occurrence.event.allDay,
+                        shownStart = shownStart,
+                        shownEnd = occurrence.shownEndUtcMillis(zone),
+                        todayStart = todayStart,
+                        tomorrowStart = tomorrowStart,
+                    )
+                ) {
+                    LineTime.AllDay -> context.getString(R.string.month_all_day)
+                    is LineTime.StartsAt -> Instant.ofEpochMilli(lineTime.utcMillis).atZone(zone).format(timeFormatter)
+                    is LineTime.EndsAt -> "→ " + Instant.ofEpochMilli(lineTime.utcMillis).atZone(zone).format(timeFormatter)
                 }
                 // SEC-W1 — respect the "hide titles in widget" privacy setting. The age rides with
                 // the title and is hidden with it: it is exactly the kind of thing the setting exists
@@ -163,7 +179,7 @@ class AgendaWidget : GlanceAppWidget() {
                     age = BirthdayAge.of(occurrence.event, occurrence.startUtcMillis, zone),
                 )
                 WidgetRow(
-                    date = Instant.ofEpochMilli(occurrence.shownStartUtcMillis(zone)).atZone(zone).toLocalDate(),
+                    date = Instant.ofEpochMilli(shownStart).atZone(zone).toLocalDate(),
                     time = time,
                     title = if (hideTitles) "" else title,
                 )

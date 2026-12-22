@@ -103,6 +103,16 @@ class AgendaChangeNotifier @Inject constructor(
         guarded("date widget refresh") { AgendaIconWidget().updateAll(context) }
     }
 
+    /**
+     * At the phone's midnight (`MidnightRefresh`): both widgets redrawn, since "today" is theirs to show —
+     * the date, and the "Today" and "Tomorrow" of the agenda's list. No reminder moves at midnight.
+     * Awaited, for the same reason as [onTimeZoneChanged]: the caller is a broadcast receiver.
+     */
+    suspend fun onDayChanged() {
+        applyChange(rearmReminders = false)
+        guarded("date widget refresh") { AgendaIconWidget().updateAll(context) }
+    }
+
     private suspend fun applyChange(rearmReminders: Boolean) {
         running.withLock {
             if (rearmReminders) {

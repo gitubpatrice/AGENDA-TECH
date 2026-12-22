@@ -58,4 +58,41 @@ class WidgetDaysTest {
     fun `no line, no day`() {
         assertThat(groupByDay(emptyList(), today)).isEmpty()
     }
+
+    // The time column. Hours as plain millis: the rule compares instants, it formats nothing.
+    private val hour = 3_600_000L
+    private val todayStart = 100 * 24 * hour
+    private val tomorrowStart = todayStart + 24 * hour
+
+    private fun timeOf(start: Long, end: Long, allDay: Boolean = false) =
+        lineTime(allDay, start, end, todayStart, tomorrowStart)
+
+    @Test
+    fun `a line that starts on its day shows its start`() {
+        assertThat(timeOf(todayStart + 9 * hour, todayStart + 10 * hour))
+            .isEqualTo(LineTime.StartsAt(todayStart + 9 * hour))
+        assertThat(timeOf(todayStart, todayStart + hour)).isEqualTo(LineTime.StartsAt(todayStart))
+        // A later day starts on its own day too.
+        assertThat(timeOf(tomorrowStart + 10 * hour, tomorrowStart + 11 * hour))
+            .isEqualTo(LineTime.StartsAt(tomorrowStart + 10 * hour))
+    }
+
+    @Test
+    fun `a night from yesterday shows when it ends, not its start of yesterday`() {
+        assertThat(timeOf(todayStart - 2 * hour, todayStart + 8 * hour))
+            .isEqualTo(LineTime.EndsAt(todayStart + 8 * hour))
+    }
+
+    @Test
+    fun `a timed occurrence that fills today reads as the whole day`() {
+        assertThat(timeOf(todayStart - 24 * hour, tomorrowStart + 9 * hour)).isEqualTo(LineTime.AllDay)
+        // Ending at midnight sharp fills it too: not "→ 00:00".
+        assertThat(timeOf(todayStart - hour, tomorrowStart)).isEqualTo(LineTime.AllDay)
+    }
+
+    @Test
+    fun `an all-day event is all day, whenever it began`() {
+        assertThat(timeOf(todayStart - 48 * hour, tomorrowStart + 48 * hour, allDay = true)).isEqualTo(LineTime.AllDay)
+        assertThat(timeOf(todayStart, tomorrowStart, allDay = true)).isEqualTo(LineTime.AllDay)
+    }
 }

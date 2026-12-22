@@ -37,6 +37,8 @@ import java.util.Locale
 class AgendaIconWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        // Its date is today's at this render: the next one is booked for midnight (see MidnightRefresh).
+        MidnightRefresh.schedule(context)
         val locale = Locale.getDefault()
         val today = LocalDate.now(ZoneId.systemDefault())
         val weekday = today.dayOfWeek.getDisplayName(JavaTextStyle.SHORT, locale).uppercase(locale)
