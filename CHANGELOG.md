@@ -77,6 +77,10 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ### Changed
 
+- **The widget shows its events under their day**: "Today", "Tomorrow", then the date ("Thursday,
+  December 24"), with a light line between two days. It reads the coming week, but a line gave only the
+  time, so an appointment tomorrow at 10:00 looked like one today at 10:00. Asked for by a user. Today and
+  tomorrow come from the phone's own language data, so the eight languages needed no new text.
 - **A new icon**: a white calendar on the blue and red checkerboard of the Files Tech logo, from the new
   Files Tech icon set — on the home screen, in themed icons (Android 13+, now the calendar itself), on the
   splash screen, the lock screen and in About. Reminders show the calendar in the status bar, at full size;
