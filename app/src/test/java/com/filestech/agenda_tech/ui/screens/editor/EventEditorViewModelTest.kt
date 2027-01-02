@@ -11,6 +11,7 @@ import com.filestech.agenda_tech.domain.recurrence.RecurrenceExpander
 import com.filestech.agenda_tech.domain.usecase.DeleteEventUseCase
 import com.filestech.agenda_tech.domain.usecase.FakeSettingsRepository
 import com.filestech.agenda_tech.domain.usecase.UpsertEventUseCase
+import com.filestech.agenda_tech.system.incoming.IncomingRequests
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -423,6 +424,7 @@ internal class EventEditorViewModelTest : EventEditorTestBase() {
             sharedFiles = sharedFiles,
             settingsRepository = settings,
             expander = RecurrenceExpander(),
+            incomingRequests = IncomingRequests(),
             savedStateHandle = SavedStateHandle(emptyMap()),
         )
         testScheduler.advanceUntilIdle()

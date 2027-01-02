@@ -4,12 +4,12 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.filestech.agenda_tech.core.io.BoundedRead
 import com.filestech.agenda_tech.core.io.ReadBack
 import com.filestech.agenda_tech.core.di.IoDispatcher
 import com.filestech.agenda_tech.domain.usecase.ExportEventsUseCase
 import com.filestech.agenda_tech.domain.usecase.ImportEventsUseCase
 import com.filestech.agenda_tech.system.AgendaChangeNotifier
+import com.filestech.agenda_tech.system.IcsFileReader
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
@@ -26,9 +26,15 @@ import javax.inject.Inject
 sealed interface IcsResult {
     data class Exported(val count: Int) : IcsResult
 
-    /** [firstDateOnly] of the [count]: repeating events taken as their first date only, to be said too. */
-    data class Imported(val count: Int, val firstDateOnly: Int = 0) : IcsResult
+    /**
+     * [firstDateOnly] of the [count]: repeating events taken as their first date only. [cancelled]: left out,
+     * beside the [count]. Both to be said too.
+     */
+    data class Imported(val count: Int, val firstDateOnly: Int = 0, val cancelled: Int = 0) : IcsResult
     data object Failed : IcsResult
+
+    /** Nothing was read, so [Failed]'s "couldn't read the file" would send the user looking the wrong way. */
+    data object ExportFailed : IcsResult
 
     /**
      * The file was readable but holds more events than the app accepts (audit S12).
@@ -37,17 +43,21 @@ sealed interface IcsResult {
      * the file, or pick another — and "import failed" would tell them nothing.
      */
     data object TooManyEvents : IcsResult
+
+    /** Nothing written: the agenda is no longer the one the preview was made from. A new one is on screen. */
+    data object AgendaChanged : IcsResult
 }
 
 /**
  * Drives `.ics` import/export against a user-picked document [Uri]. All file I/O runs off the main
- * thread; failures are logged (never crash) and surfaced as [IcsResult.Failed].
+ * thread; failures are logged (never crash) and surfaced as [IcsResult.Failed] or [IcsResult.ExportFailed].
  */
 @HiltViewModel
 class IcsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val exportEvents: ExportEventsUseCase,
     private val importEvents: ImportEventsUseCase,
+    private val reader: IcsFileReader,
     private val agendaChanged: AgendaChangeNotifier,
     @IoDispatcher private val io: CoroutineDispatcher,
 ) : ViewModel() {
@@ -100,36 +110,21 @@ class IcsViewModel @Inject constructor(
             // Only the failure TYPE, never the throwable: the same rule NoOpReleaseTree sets and that
             // the backup path already follows. What is being written here is the user's whole agenda,
             // and a serialization or SQLite error quotes the offending input in its message.
-            onFailure = { Timber.w("ICS export failed (%s)", it.javaClass.simpleName); IcsResult.Failed },
+            onFailure = { Timber.w("ICS export failed (%s)", it.javaClass.simpleName); IcsResult.ExportFailed },
         )
     }
 
-    /**
-     * Audit F4 — the ceiling now bounds the read itself ([BoundedRead]), instead of trusting the size
-     * the document provider declares. Asking first failed three ways: `openFileDescriptor` returning
-     * null skipped the check and read whatever came, a provider reporting a small size then serving
-     * gigabytes passed it, and a provider that honestly does not know reports `-1`, which the check
-     * refused — turning a legitimate file into "import failed". One correction covers all three,
-     * because none of them is about the size: they are about who is asked.
-     */
+    /** The file the user picked, read by [IcsFileReader], which bounds its size. */
     fun import(uri: Uri) = launchBusy {
         val outcome = withContext(io) {
-            runCatching {
-                val stream = context.contentResolver.openInputStream(uri) ?: error("no input stream")
-                // Two distinct refusals, kept distinct: an unreadable pick and a file over the ceiling
-                // are different things to diagnose, and folding them into one elvis would have made
-                // "too large" report itself as "no input stream".
-                val bytes = stream.use { BoundedRead.readAtMost(it, MAX_ICS_BYTES) }
-                    ?: error("ics file exceeds $MAX_ICS_BYTES bytes")
-                importEvents(bytes.toString(Charsets.UTF_8), ZoneId.systemDefault().id)
-            }
+            runCatching { importEvents(reader.read(uri), ZoneId.systemDefault().id) }
         }
         // Audit AG-8 — un evenement deja importe, deplace dans l'agenda source puis re-importe,
         // gardait son alarme a l'ANCIENNE heure : aucun des deux imports n'appelait le
         // planificateur. Et le widget ne voyait rien des lignes neuves pendant une demi-heure.
         if (outcome.isSuccess) agendaChanged.onAgendaChanged()
         _result.value = outcome.fold(
-            onSuccess = { IcsResult.Imported(it.imported, it.firstDateOnly) },
+            onSuccess = { IcsResult.Imported(it.imported, it.firstDateOnly, it.cancelled) },
             onFailure = { error ->
                 Timber.w("ICS import failed (%s)", error.javaClass.simpleName)
                 if (error is ImportEventsUseCase.TooManyEvents) IcsResult.TooManyEvents else IcsResult.Failed
@@ -161,10 +156,5 @@ class IcsViewModel @Inject constructor(
 
     fun consumeResult() {
         _result.value = null
-    }
-
-    private companion object {
-        // A personal agenda export is a few KB; 5 MB is a generous ceiling that blocks a DoS file.
-        const val MAX_ICS_BYTES = 5L * 1024 * 1024
     }
 }

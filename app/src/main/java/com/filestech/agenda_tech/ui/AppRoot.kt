@@ -1,10 +1,15 @@
 package com.filestech.agenda_tech.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
+import com.filestech.agenda_tech.system.incoming.IncomingRequest
+import com.filestech.agenda_tech.system.incoming.IncomingRequests
 import com.filestech.agenda_tech.ui.navigation.CalendarView
 import com.filestech.agenda_tech.ui.navigation.Routes
 import com.filestech.agenda_tech.ui.navigation.ScreenNavigation
@@ -16,6 +21,7 @@ import com.filestech.agenda_tech.ui.screens.bridges.BridgesScreen
 import com.filestech.agenda_tech.ui.deviceimport.DeviceImportScreen
 import com.filestech.agenda_tech.ui.screens.calendars.CalendarsScreen
 import com.filestech.agenda_tech.ui.screens.editor.EventEditorScreen
+import com.filestech.agenda_tech.ui.screens.incoming.IncomingFileScreen
 import com.filestech.agenda_tech.ui.screens.month.MonthScreen
 import com.filestech.agenda_tech.ui.screens.search.SearchScreen
 import com.filestech.agenda_tech.ui.screens.settings.SettingsScreen
@@ -29,10 +35,11 @@ import java.time.LocalDate
  * active.
  *
  * The [navController] is handed in by [LockedAppHost], not created here: it has to outlive the app lock,
- * which removes this composable while the lock screen is shown.
+ * which removes this composable while the lock screen is shown. For the same reason the requests of other
+ * apps are read here: one that arrives while the app is locked waits in [incomingRequests] until it is not.
  */
 @Composable
-fun AppRoot(navController: NavHostController) {
+fun AppRoot(navController: NavHostController, incomingRequests: IncomingRequests) {
     // Not a move of one screen: the views replace one another, and choosing one twice changes nothing.
     val onSelectView: (CalendarView) -> Unit = { view -> navController.switchCalendarView(view) }
 
@@ -73,6 +80,10 @@ fun AppRoot(navController: NavHostController) {
                     type = NavType.LongType
                     defaultValue = -1L
                 },
+                navArgument(Routes.ARG_REQUEST) {
+                    type = NavType.LongType
+                    defaultValue = -1L
+                },
             ),
         ) {
             EventEditorScreen(onDone = ::back)
@@ -108,6 +119,34 @@ fun AppRoot(navController: NavHostController) {
                 onOccurrenceClick = ::editEvent,
             )
         }
+        screen(
+            controller = navController,
+            route = Routes.INCOMING_FILE_PATTERN,
+            arguments = listOf(navArgument(Routes.ARG_REQUEST) { type = NavType.LongType }),
+        ) {
+            IncomingFileScreen(onBack = ::back)
+        }
+    }
+
+    OpenIncomingRequests(navController, incomingRequests)
+}
+
+/**
+ * Opens the screen of each request, over whatever the user was doing: an event being typed waits
+ * underneath and is found again on the way back. After the [NavHost], which gives the controller its graph.
+ */
+@Composable
+private fun OpenIncomingRequests(navController: NavHostController, incomingRequests: IncomingRequests) {
+    val pending by incomingRequests.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(pending) {
+        val waiting = pending ?: return@LaunchedEffect
+        incomingRequests.onOpened(waiting)
+        navController.navigate(
+            when (waiting.request) {
+                is IncomingRequest.CalendarFile -> Routes.incomingFile(waiting.id)
+                is IncomingRequest.NewEvent -> Routes.editorForRequest(waiting.id)
+            },
+        )
     }
 }
 

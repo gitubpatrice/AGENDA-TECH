@@ -271,6 +271,29 @@ passaient par aucun nettoyage : un `U+202E` dans un titre inversait sa lecture d
 timeline, **le widget de l'écran d'accueil** et la notification de rappel. Le nettoyage anti-Bidi et
 le plafond de longueur s'y appliquent désormais comme aux deux autres.
 
+- **Ce que toute application du téléphone peut envoyer (1.7.0).** Deux intentions atteignent l'activité
+  principale : `VIEW` sur un fichier agenda et `INSERT` d'un événement. Aucune ne demande de permission :
+  les deux sont donc lues comme hostiles (`IncomingIntents`), et **rien n'est écrit sans l'accord de
+  l'utilisateur** : un fichier est montré événement par événement avec un bouton « Ajouter », un événement
+  remplit l'éditeur et attend « Enregistrer ».
+  - Seul le `content://` d'une **autre** application est ouvert. Un chemin `file://` serait lu avec les
+    droits de cette application, fichiers privés compris ; son propre `FileProvider` aussi, sous tout
+    préfixe d'utilisateur (`0@…`).
+  - Le fichier est lu **après le déverrouillage**, une seule fois, jusqu'à 5 Mio, et le texte montré est
+    celui qui est importé : l'autre application ne peut pas servir un fichier à l'aperçu et un autre à
+    l'import.
+  - Les textes passent par le même nettoyage anti-Bidi et le même plafond que tout import ; une date hors
+    de 1900–2100 est ignorée, et une règle que l'application ne sait pas reproduire est écartée, et c'est
+    dit. Des extras illisibles font abandonner la demande, et l'intention de l'activité est remplacée avant
+    que quoi que ce soit d'autre puisse la lire.
+  - **Aucun événement de l'agenda n'est remplacé à l'insu de l'utilisateur** : le fichier choisit
+    l'identifiant qu'il nomme, donc l'aperçu montre ce que chaque événement remplacerait, et c'est ce plan
+    qui est écrit, ou rien — si l'agenda a changé entre-temps, il est montré de nouveau. Une occurrence
+    seule ne peut plus écraser sa série.
+  - Une source qui ne répond jamais, ou ne finit jamais, dispose de deux minutes, sur des fils d'exécution
+    dont la base de données n'a pas besoin.
+  - Une telle intention **verrouille** l'application si elle arrive pendant qu'un sélecteur est ouvert,
+    comme toute entrée de l'extérieur. L'application ne répond rien à l'expéditeur.
 - **Plafond sur le NOMBRE d'événements (audit S12, v0.5.5).** Les plafonds d'import étaient tous en
   **octets** — 5 Mio pour un `.ics`, 16 Mio pour un `.atbak` — ce qui borne la mémoire mais pas le
   nombre de lignes écrites : 5 Mio de blocs `VEVENT` minimaux font environ 87 000 événements.

@@ -11,6 +11,7 @@ import com.filestech.agenda_tech.domain.model.Calendar
 import com.filestech.agenda_tech.domain.model.DeviceCalendar
 import com.filestech.agenda_tech.domain.model.DeviceEvent
 import com.filestech.agenda_tech.domain.model.Event
+import com.filestech.agenda_tech.domain.model.ImportBatch
 import com.filestech.agenda_tech.domain.repository.BackupRepository
 import com.filestech.agenda_tech.domain.repository.CalendarRepository
 import com.filestech.agenda_tech.domain.repository.DeviceCalendarRepository
@@ -259,6 +260,19 @@ internal class FakeEventRepository : EventRepository {
                 )
             }
             upsert(merged)
+        }
+    }
+
+    /** Mirrors EventRepositoryImpl, bar the reminders, which this double does not hold. */
+    override suspend fun importAll(batch: ImportBatch) {
+        val idOf = batch.newSeriesOf.values.toSet().associateWith { upsert(batch.events[it]) }
+        batch.events.forEachIndexed { place, event ->
+            if (place in idOf) return@forEachIndexed
+            val series = batch.newSeriesOf[place]?.let(idOf::getValue) ?: event.recurrenceParentId
+            upsertAll(listOf(event.copy(recurrenceParentId = series)))
+        }
+        batch.excludedDates.forEach { (id, dates) ->
+            rows[id]?.let { row -> rows[id] = row.copy(recurrence = dates.fold(row.recurrence!!) { rule, date -> rule.excluding(date) }) }
         }
     }
 

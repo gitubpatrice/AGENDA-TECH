@@ -14,7 +14,7 @@ Seu propósito é manter seu calendário exclusivamente no celular. Afinal, ele 
 <li>Backup criptografado — todo o calendário em um arquivo .atbak protegido por senha, manual ou automático, todos os dias ou todas as semanas (PBKDF2-HMAC-SHA256 com 600.000 iterações + AES-256-GCM). Armazene-o onde quiser, inclusive na nuvem: sem sua senha, os dados permanecem ilegíveis</li>
 <li>Pesquisa — por título, descrição, local, endereço ou cidade; sem distinção entre maiúsculas, minúsculas ou acentos</li>
 <li>Importação do calendário do dispositivo — copia, em modo somente leitura e sem acesso à internet, os dados já sincronizados pelos aplicativos de calendário do celular</li>
-<li>Importação e exportação de arquivos .ics (RFC 5545) pelo seletor de arquivos do sistema</li>
+<li>Importação e exportação de arquivos .ics (RFC 5545) pelo seletor de arquivos do sistema, ou abertos a partir de um e-mail, com prévia</li>
 <li>Bloqueio opcional por PIN ou biometria</li>
 <li>Dois widgets para a tela inicial (próximos eventos, data de hoje), tema escuro e suporte a inglês, francês, alemão, italiano, espanhol, português brasileiro, holandês e polonês</li>
 </ul>

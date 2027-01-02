@@ -5,6 +5,14 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added
+
+- **Open a calendar file from another app.** Agenda Tech is now offered when an `.ics` is opened from a mail,
+  a browser or a file manager. Its events are shown first — when, where, what, and what each would replace
+  in the agenda — and nothing is added before the "Add" button. Behind the PIN when there is one.
+- **"Add to calendar" in another app fills in a new event** here: title, place, dates, repetition, notes. It is
+  saved only by you. No new permission for either, and still no Internet access.
+
 ### Changed
 
 - **"Today" looks like a button** in the month, week and day views, instead of plain blue text between the
@@ -17,6 +25,17 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ### Fixed
 
+- **A cancelled event is no longer imported as if it took place**, from an `.ics` (`STATUS:CANCELLED`,
+  `METHOD:CANCEL`) or from the device calendar: it is left out, and the import says how many were. An
+  occurrence deleted from a series in the phone's calendar came back beside it for the same reason.
+- **An occurrence moved in the calendar an `.ics` comes from is no longer shown twice**, at its new date and at
+  the old one: `RECURRENCE-ID` is now read, and the date it replaces leaves the series.
+- **A file that holds one occurrence of a series no longer overwrites the whole series.** "The meeting of the
+  11th moves to the 12th", sent by mail, turned the series of the agenda into that single event. The
+  occurrence now joins its series, with its reminders, and takes the place of that one date. The export
+  writes `RECURRENCE-ID` too, so a changed occurrence comes back as one.
+- **An occurrence deleted from an all-day series in the phone's calendar** is now deleted from the imported
+  one too.
 - **An imported event deleted in the app no longer comes back at the next import** from the device calendar
   (#110, reported by Zokii0). The import found no row under its identifier and added it again. It now
   remembers what was removed, identifier only. Two neighbours of the same defect, found on the way: an
@@ -28,6 +47,10 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   On a phone set to Serbian then English (US), Android hands the app the English it is translated into
   first, and the week started on Sunday. The phone's own locale is now read from Android's locale service,
   so a language chosen for the app alone (Android 13 and later) does not change the day either.
+- **Long messages are shown whole.** Since Android 12 a toast is cut after two lines: the end of "your data was
+  reset", "the app lock has been switched off", or of what an import left out was never seen. They now
+  stay on screen until they are closed.
+- An `.ics` export that fails no longer says that the file could not be **read**.
 - **Sunday can be picked on a narrow phone** in an event repeated every week: the days now wrap, where the
   last one was cut by the edge of the screen.
 - **The clock and the icons of the status bar stay readable** when the app's theme is not the phone's (#115, by

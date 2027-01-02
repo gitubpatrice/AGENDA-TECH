@@ -356,11 +356,5 @@ class DatabaseFactory @Inject constructor(
         /** The database file itself first, then the WAL sidecars Room may have left beside it. */
         private val SIDECAR_SUFFIXES = listOf("", "-wal", "-shm")
         private const val BACKUP_SUFFIX = ".prerekey"
-
-        /**
-         * Returns true once if the DB had to be reset after an unrecoverable key failure, clearing
-         * the flag. The UI reads this at startup to inform the user their data was reset.
-         */
-        fun consumeResetFlag(context: Context): Boolean = OneShotFlag.DATABASE_RESET.consume(context)
     }
 }

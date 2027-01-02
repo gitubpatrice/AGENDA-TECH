@@ -79,7 +79,7 @@ object DeviceEventMapper {
             if (end < start) return null
         }
 
-        val reading = device.rrule?.let { readRRule(it, device.exDate, start, zoneId) }
+        val reading = device.rrule?.let { readRRule(it, device.exDate, start, zoneId, device.allDay) }
         val event = Event(
             calendarId = calendarId,
             title = title,
@@ -94,6 +94,19 @@ object DeviceEventMapper {
         )
         return Mapped(event, firstDateOnly = reading == RRuleReading.FirstDateOnly)
     }
+
+    /**
+     * The start of an occurrence of [series], from the instant the provider names it by. For an all-day
+     * series that instant is a midnight UTC, like its start: re-anchored the same way as [map] does, or it
+     * names no occurrence at all, and the one deleted in the phone's calendar stays.
+     */
+    fun occurrenceStart(instanceTimeUtcMillis: Long, series: Event): Long =
+        if (!series.allDay) {
+            instanceTimeUtcMillis
+        } else {
+            Instant.ofEpochMilli(instanceTimeUtcMillis).atZone(ZoneOffset.UTC).toLocalDate()
+                .atStartOfDay(ZoneId.of(series.timeZoneId)).toInstant().toEpochMilli()
+        }
 
     /**
      * Fallback uid for an event with no sync id (local calendar, or created while offline and not yet
@@ -132,18 +145,26 @@ object DeviceEventMapper {
      * The rule's dates are counted on the start's date in [zone], the zone the series is stored and
      * expanded in.
      */
-    private fun readRRule(rrule: String, exDate: String?, startUtcMillis: Long, zone: ZoneId): RRuleReading? {
+    private fun readRRule(
+        rrule: String,
+        exDate: String?,
+        startUtcMillis: Long,
+        zone: ZoneId,
+        allDay: Boolean,
+    ): RRuleReading? {
         val value = rrule.substringAfter("RRULE:", rrule).takeIf { it.isNotBlank() } ?: return null
         val startDate = Instant.ofEpochMilli(startUtcMillis).atZone(zone).toLocalDate()
-        return RRuleReader.read(value, startDate, parseExDates(exDate, zone)) { parseStamp(it, zone) }
+        return RRuleReader.read(value, startDate, parseExDates(exDate, zone, allDay)) { parseStamp(it, zone) }
     }
 
-    private fun parseExDates(exDate: String?, zone: ZoneId): List<Long> {
+    private fun parseExDates(exDate: String?, zone: ZoneId, allDay: Boolean): List<Long> {
         if (exDate.isNullOrBlank()) return emptyList()
         // The EXDATE column may carry a `TZID=...:` prefix before a comma-separated stamp list.
         val payload = exDate.substringAfterLast(':')
         return payload.split(",")
-            .mapNotNull { runCatching { parseStamp(it.trim(), zone) }.getOrNull() }
+            // `20270111T000000Z` excludes the 11th from an all-day series: a day, not an instant.
+            .map { if (allDay) it.trim().substringBefore('T') else it.trim() }
+            .mapNotNull { runCatching { parseStamp(it, zone) }.getOrNull() }
     }
 
     /** Parses a compact iCalendar date/date-time (`…Z`, floating, or date-only) to epoch-millis. */

@@ -3,7 +3,6 @@ package com.filestech.agenda_tech.ui.util
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.widget.Toast
 import androidx.core.net.toUri
 import com.filestech.agenda_tech.R
 import timber.log.Timber
@@ -22,7 +21,7 @@ fun openMapLink(context: Context, uri: String) {
         .onFailure {
             Timber.w(it, "No maps app to open a geo: link")
             if (it is ActivityNotFoundException) {
-                Toast.makeText(context, R.string.map_no_app, Toast.LENGTH_SHORT).show()
+                showShortToast(context, R.string.map_no_app)
             }
         }
 }

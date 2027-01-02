@@ -37,8 +37,37 @@
         <item quantity="many">%1$d de eventos recorrentes seguem uma regra que o Agenda Tech não consegue reproduzir: só a primeira data de cada um foi importada, ou eles ficaram como estavam se já estavam na sua agenda.</item>
         <item quantity="other">%1$d eventos recorrentes seguem uma regra que o Agenda Tech não consegue reproduzir: só a primeira data de cada um foi importada, ou eles ficaram como estavam se já estavam na sua agenda.</item>
     </plurals>
+    <string name="ics_export_failed">Não foi possível salvar o arquivo de calendário</string>
     <string name="ics_error">Não foi possível ler o arquivo de calendário</string>
     <string name="ics_import_too_many">Este arquivo contém mais eventos do que o aplicativo permite (máximo de %1$d). Divida o arquivo e importe cada parte separadamente.</string>
+    <plurals name="import_cancelled">
+        <item quantity="one">%1$d evento cancelado fica de fora.</item>
+        <item quantity="many">%1$d de eventos cancelados ficam de fora.</item>
+        <item quantity="other">%1$d eventos cancelados ficam de fora.</item>
+    </plurals>
+
+    <string name="incoming_file_title">Arquivo de calendário</string>
+    <string name="incoming_file_target">Os novos eventos vão para o calendário: %1$s</string>
+    <string name="incoming_file_same">Já está na sua agenda, sem alterações.</string>
+    <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
+    <string name="incoming_file_replaces">Substitui: %1$s</string>
+    <string name="incoming_file_repeats">Evento recorrente</string>
+    <string name="incoming_file_empty">Este arquivo não contém nenhum evento para adicionar.</string>
+    <string name="incoming_file_add">Adicionar à agenda</string>
+    <string name="incoming_file_update">Atualizar a agenda</string>
+    <string name="incoming_file_add_and_update">Adicionar e atualizar</string>
+    <string name="incoming_file_agenda_changed">Sua agenda mudou desde que este arquivo foi aberto. Confira a lista de novo e confirme.</string>
+    <plurals name="incoming_file_updates">
+        <item quantity="one">%1$d evento da sua agenda será alterado.</item>
+        <item quantity="many">%1$d de eventos da sua agenda serão alterados.</item>
+        <item quantity="other">%1$d eventos da sua agenda serão alterados.</item>
+    </plurals>
+    <plurals name="incoming_file_first_date_only">
+        <item quantity="one">%1$d evento recorrente segue uma regra que o Agenda Tech não consegue reproduzir: só a primeira data dele será adicionada, ou ele ficará como está se já estiver na sua agenda.</item>
+        <item quantity="many">%1$d de eventos recorrentes seguem uma regra que o Agenda Tech não consegue reproduzir: só a primeira data de cada um será adicionada, ou eles ficarão como estão se já estiverem na sua agenda.</item>
+        <item quantity="other">%1$d eventos recorrentes seguem uma regra que o Agenda Tech não consegue reproduzir: só a primeira data de cada um será adicionada, ou eles ficarão como estão se já estiverem na sua agenda.</item>
+    </plurals>
+    <string name="incoming_event_rule">Este evento se repete segundo uma regra que o Agenda Tech não consegue reproduzir: só a primeira data foi preenchida. Escolha a repetição, se precisar.</string>
 
     <!-- Visualização mensal -->
     <string name="month_today">Hoje</string>
@@ -414,7 +443,7 @@
     <string name="about_feat_reminders_label">Lembretes</string>
     <string name="about_feat_reminders_desc">Alarmes exatos, horários personalizados e toque de sua preferência. Os lembretes são reativados após a reinicialização do dispositivo.</string>
     <string name="about_feat_import_label">Importação / exportação</string>
-    <string name="about_feat_import_desc">Copie os eventos já armazenados neste dispositivo (Google, Exchange…) ou troque arquivos .ics — tudo sem conexão com a Internet.</string>
+    <string name="about_feat_import_desc">Copie os eventos já armazenados neste dispositivo (Google, Exchange…) ou troque arquivos .ics, que também abrem a partir de um e-mail ou de outro aplicativo — tudo sem conexão com a Internet.</string>
     <string name="about_feat_widgets_label">Widgets da tela inicial</string>
     <string name="about_feat_widgets_desc">Exibe os próximos eventos e um ícone compacto com a data.</string>
     <string name="about_feat_lock_label">Bloqueio por PIN / biometria</string>

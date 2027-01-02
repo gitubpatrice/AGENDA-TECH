@@ -80,8 +80,11 @@ object EventShare {
     internal fun place(event: Event): String? =
         PlaceLabel.forSharing(event) ?: event.gpsCoordinates?.trim()?.takeIf(GeoLink::isUsable)
 
-    /** The day and the hours, read the way the editor reads them: an all-day event's dates in its own zone. */
-    private fun whenLine(source: ShareSource, deviceZone: ZoneId, locale: Locale, allDayLabel: String): String {
+    /**
+     * The day and the hours, read the way the editor reads them: an all-day event's dates in its own zone.
+     * Also how a file received from someone is shown before it is added (IncomingFileScreen).
+     */
+    internal fun whenLine(source: ShareSource, deviceZone: ZoneId, locale: Locale, allDayLabel: String): String {
         val zone = source.event.dateZone(deviceZone)
         val start = Instant.ofEpochMilli(source.startUtcMillis).atZone(zone)
         val end = Instant.ofEpochMilli(source.endUtcMillis).atZone(zone)

@@ -37,8 +37,37 @@
         <item quantity="many">%1$d d’événements récurrents suivent une règle qu’Agenda Tech ne sait pas reproduire : seule leur première date a été importée, ou ils sont restés tels quels s’ils figuraient déjà dans votre agenda.</item>
         <item quantity="other">%1$d événements récurrents suivent une règle qu’Agenda Tech ne sait pas reproduire : seule leur première date a été importée, ou ils sont restés tels quels s’ils figuraient déjà dans votre agenda.</item>
     </plurals>
+    <string name="ics_export_failed">Impossible d\'enregistrer le fichier agenda</string>
     <string name="ics_error">Impossible de lire le fichier agenda</string>
     <string name="ics_import_too_many">Ce fichier contient plus d’événements que l’application n’en accepte (%1$d au maximum). Divisez-le et importez les parties.</string>
+    <plurals name="import_cancelled">
+        <item quantity="one">%1$d événement annulé est laissé de côté.</item>
+        <item quantity="many">%1$d d’événements annulés sont laissés de côté.</item>
+        <item quantity="other">%1$d événements annulés sont laissés de côté.</item>
+    </plurals>
+
+    <string name="incoming_file_title">Fichier agenda</string>
+    <string name="incoming_file_target">Les nouveaux événements vont dans le calendrier : %1$s</string>
+    <string name="incoming_file_same">Déjà dans votre agenda, sans changement.</string>
+    <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
+    <string name="incoming_file_replaces">Remplace : %1$s</string>
+    <string name="incoming_file_repeats">Événement récurrent</string>
+    <string name="incoming_file_empty">Ce fichier ne contient aucun événement à ajouter.</string>
+    <string name="incoming_file_add">Ajouter à l’agenda</string>
+    <string name="incoming_file_update">Mettre à jour l’agenda</string>
+    <string name="incoming_file_add_and_update">Ajouter et mettre à jour</string>
+    <string name="incoming_file_agenda_changed">Votre agenda a changé depuis l’ouverture de ce fichier. Vérifiez de nouveau la liste, puis confirmez.</string>
+    <plurals name="incoming_file_updates">
+        <item quantity="one">%1$d événement de votre agenda sera modifié.</item>
+        <item quantity="many">%1$d d’événements de votre agenda seront modifiés.</item>
+        <item quantity="other">%1$d événements de votre agenda seront modifiés.</item>
+    </plurals>
+    <plurals name="incoming_file_first_date_only">
+        <item quantity="one">%1$d événement récurrent suit une règle qu’Agenda Tech ne sait pas reproduire : seule sa première date sera ajoutée, ou il restera tel quel s’il figure déjà dans votre agenda.</item>
+        <item quantity="many">%1$d d’événements récurrents suivent une règle qu’Agenda Tech ne sait pas reproduire : seule leur première date sera ajoutée, ou ils resteront tels quels s’ils figurent déjà dans votre agenda.</item>
+        <item quantity="other">%1$d événements récurrents suivent une règle qu’Agenda Tech ne sait pas reproduire : seule leur première date sera ajoutée, ou ils resteront tels quels s’ils figurent déjà dans votre agenda.</item>
+    </plurals>
+    <string name="incoming_event_rule">Cet événement suit une règle de répétition qu’Agenda Tech ne sait pas reproduire : seule sa première date est remplie. Choisissez vous-même la récurrence si besoin.</string>
 
     <!-- Vue Mois -->
     <string name="month_today">Aujourd\'hui</string>
@@ -412,7 +441,7 @@
     <string name="about_feat_reminders_label">Rappels</string>
     <string name="about_feat_reminders_desc">Alarmes exactes, délai personnalisé, votre propre sonnerie. Reprogrammés après un redémarrage.</string>
     <string name="about_feat_import_label">Import / export</string>
-    <string name="about_feat_import_desc">Copiez les événements déjà sur ce téléphone (Google, Exchange…) ou échangez des fichiers .ics — le tout hors ligne.</string>
+    <string name="about_feat_import_desc">Copiez les événements déjà sur ce téléphone (Google, Exchange…) ou échangez des fichiers .ics, qui s’ouvrent aussi depuis un courriel ou une autre application — le tout hors ligne.</string>
     <string name="about_feat_widgets_label">Widgets écran d\'accueil</string>
     <string name="about_feat_widgets_desc">Vos prochains événements, et une icône date compacte.</string>
     <string name="about_feat_lock_label">Verrou PIN / biométrie</string>

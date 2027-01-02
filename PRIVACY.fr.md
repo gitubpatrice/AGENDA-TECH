@@ -118,6 +118,11 @@ votre appareil, d'une application à l'autre :
   d'autre n'est transmis, et rien ne part si vous ne touchez rien. Ce que cette application de
   cartes fait ensuite de ces informations — une recherche d'adresse passe souvent par Internet —
   relève de sa propre politique de confidentialité.
+- **Ajouter depuis une autre application** : vous pouvez ouvrir un fichier agenda depuis une autre application
+  (un courriel, un gestionnaire de fichiers), ou y choisir « Ajouter au calendrier ». L'application lit
+  alors ce que l'autre lui remet, sur le téléphone, et vous le montre : les événements du fichier, ou un
+  nouvel événement prérempli. Rien n'entre dans votre agenda chiffré sans votre confirmation, et rien
+  n'est renvoyé à l'autre application.
 - **Partager un événement** : depuis l'éditeur (menu ⋮), « Partager en texte… » ou « Partager .ics… »
   remet l'événement **tel qu'il est enregistré** (titre, date et heures, lieu complet, description ;
   pour une série, la série entière) à l'application que **vous** choisissez dans le menu de partage

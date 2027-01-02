@@ -45,8 +45,40 @@
         <item quantity="many">%1$d wydarzeń cyklicznych używa reguły, której Agenda Tech nie potrafi odtworzyć: zaimportowano tylko ich pierwszą datę albo, jeśli były już w terminarzu, pozostawiono je bez zmian.</item>
         <item quantity="other">%1$d wydarzenia cyklicznego używa reguły, której Agenda Tech nie potrafi odtworzyć: zaimportowano tylko jego pierwszą datę albo, jeśli było już w terminarzu, pozostawiono je bez zmian.</item>
     </plurals>
+    <string name="ics_export_failed">Nie udało się zapisać pliku kalendarza</string>
     <string name="ics_error">Nie udało się odczytać pliku kalendarza</string>
     <string name="ics_import_too_many">Ten plik zawiera więcej wydarzeń, niż przyjmuje aplikacja (maksimum: %1$d). Podziel go i zaimportuj części osobno.</string>
+    <plurals name="import_cancelled">
+        <item quantity="one">%1$d odwołane wydarzenie zostaje pominięte.</item>
+        <item quantity="few">%1$d odwołane wydarzenia zostają pominięte.</item>
+        <item quantity="many">%1$d odwołanych wydarzeń zostaje pominiętych.</item>
+        <item quantity="other">%1$d odwołanego wydarzenia zostaje pominięte.</item>
+    </plurals>
+
+    <string name="incoming_file_title">Plik kalendarza</string>
+    <string name="incoming_file_target">Nowe wydarzenia trafią do kalendarza: %1$s</string>
+    <string name="incoming_file_same">Jest już w terminarzu, bez zmian.</string>
+    <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
+    <string name="incoming_file_replaces">Zastępuje: %1$s</string>
+    <string name="incoming_file_repeats">Wydarzenie cykliczne</string>
+    <string name="incoming_file_empty">Ten plik nie zawiera wydarzeń do dodania.</string>
+    <string name="incoming_file_add">Dodaj do terminarza</string>
+    <string name="incoming_file_update">Zaktualizuj terminarz</string>
+    <string name="incoming_file_add_and_update">Dodaj i zaktualizuj</string>
+    <string name="incoming_file_agenda_changed">Terminarz zmienił się od chwili otwarcia tego pliku. Sprawdź listę jeszcze raz, a potem potwierdź.</string>
+    <plurals name="incoming_file_updates">
+        <item quantity="one">%1$d wydarzenie w terminarzu zostanie zmienione.</item>
+        <item quantity="few">%1$d wydarzenia w terminarzu zostaną zmienione.</item>
+        <item quantity="many">%1$d wydarzeń w terminarzu zostanie zmienionych.</item>
+        <item quantity="other">%1$d wydarzenia w terminarzu zostanie zmienione.</item>
+    </plurals>
+    <plurals name="incoming_file_first_date_only">
+        <item quantity="one">%1$d wydarzenie cykliczne używa reguły, której Agenda Tech nie potrafi odtworzyć: zostanie dodana tylko jego pierwsza data albo, jeśli jest już w terminarzu, pozostanie ono bez zmian.</item>
+        <item quantity="few">%1$d wydarzenia cykliczne używają reguły, której Agenda Tech nie potrafi odtworzyć: zostanie dodana tylko ich pierwsza data albo, jeśli są już w terminarzu, pozostaną one bez zmian.</item>
+        <item quantity="many">%1$d wydarzeń cyklicznych używa reguły, której Agenda Tech nie potrafi odtworzyć: zostanie dodana tylko ich pierwsza data albo, jeśli są już w terminarzu, pozostaną one bez zmian.</item>
+        <item quantity="other">%1$d wydarzenia cyklicznego używa reguły, której Agenda Tech nie potrafi odtworzyć: zostanie dodana tylko jego pierwsza data albo, jeśli jest już w terminarzu, pozostanie ono bez zmian.</item>
+    </plurals>
+    <string name="incoming_event_rule">To wydarzenie powtarza się według reguły, której Agenda Tech nie potrafi odtworzyć: wpisano tylko pierwszą datę. W razie potrzeby wybierz powtarzanie samodzielnie.</string>
 
     <!-- Month view -->
     <string name="month_today">Dzisiaj</string>
@@ -430,7 +462,7 @@
     <string name="about_feat_reminders_label">Przypomnienia</string>
     <string name="about_feat_reminders_desc">Dokładne alarmy, własny czas, własny dzwonek. Ustawiane ponownie po restarcie telefonu.</string>
     <string name="about_feat_import_label">Import / eksport</string>
-    <string name="about_feat_import_desc">Kopiuj wydarzenia, które są już na tym telefonie (Google, Exchange…), albo wymieniaj pliki .ics – wszystko offline.</string>
+    <string name="about_feat_import_desc">Kopiuj wydarzenia, które są już na tym telefonie (Google, Exchange…), albo wymieniaj pliki .ics, które otworzysz też z e-maila lub innej aplikacji – wszystko offline.</string>
     <string name="about_feat_widgets_label">Widżety na ekran główny</string>
     <string name="about_feat_widgets_desc">Nadchodzące wydarzenia i mała ikona z datą.</string>
     <string name="about_feat_lock_label">Blokada: PIN / biometria</string>

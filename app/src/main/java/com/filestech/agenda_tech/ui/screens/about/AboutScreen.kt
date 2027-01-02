@@ -2,7 +2,7 @@ package com.filestech.agenda_tech.ui.screens.about
 
 import android.content.Context
 import android.content.Intent
-import android.widget.Toast
+import com.filestech.agenda_tech.ui.util.showShortToast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -545,7 +545,7 @@ private fun safeStartActivity(context: Context, intent: Intent) {
     runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         .onFailure {
             Timber.w(it, "AboutScreen: no handler for %s", intent.action)
-            Toast.makeText(context, R.string.no_app_for_this, Toast.LENGTH_LONG).show()
+            showShortToast(context, R.string.no_app_for_this)
         }
 }
 

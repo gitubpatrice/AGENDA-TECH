@@ -120,6 +120,10 @@ dispositivo, da un'app all'altra:
   nient'altro, e nulla esce se non tocca nulla. Ciò che l'app di mappe fa poi con queste
   informazioni — una ricerca di indirizzo passa spesso da Internet — è regolato dalla propria
   informativa sulla privacy.
+- **Aggiungere da un'altra app**: può aprire un file di calendario da un'altra app (un'e-mail, un gestore di
+  file) o scegliere lì «Aggiungi al calendario». L'app legge allora, sul telefono, ciò che l'altra le
+  consegna e glielo mostra: gli eventi del file, o un nuovo evento già compilato. Entra nella sua agenda
+  cifrata solo se lei conferma, e nulla viene rimandato all'altra app.
 - **Condividere un evento**: dall'editor (menu ⋮), «Condividi come testo…» o «Condividi .ics…»
   passa l'evento **così come è salvato** (titolo, data e orari, luogo completo, descrizione;
   per una serie, l'intera serie) all'app che **lei** sceglie nel menu di condivisione di Android.

@@ -40,8 +40,37 @@
         <item quantity="one">%1$d repeating event uses a rule Agenda Tech cannot reproduce: only its first date was imported, or it was left as it was if your agenda already held it.</item>
         <item quantity="other">%1$d repeating events use a rule Agenda Tech cannot reproduce: only their first date was imported, or they were left as they were if your agenda already held them.</item>
     </plurals>
+    <string name="ics_export_failed">Couldn\'t write the calendar file</string>
     <string name="ics_error">Couldn\'t read the calendar file</string>
     <string name="ics_import_too_many">This file holds more events than the app accepts (maximum: %1$d). Split it and import the parts.</string>
+    <!-- Added after the result of an import, and above the events of a file about to be added. -->
+    <plurals name="import_cancelled">
+        <item quantity="one">%1$d cancelled event is left out.</item>
+        <item quantity="other">%1$d cancelled events are left out.</item>
+    </plurals>
+
+    <!-- A calendar file opened from another app, shown before anything is added -->
+    <string name="incoming_file_title">Calendar file</string>
+    <string name="incoming_file_target">New events go to the calendar: %1$s</string>
+    <string name="incoming_file_same">Already in your agenda, unchanged.</string>
+    <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
+    <string name="incoming_file_replaces">Replaces: %1$s</string>
+    <string name="incoming_file_repeats">Repeating event</string>
+    <string name="incoming_file_empty">This file has no event to add.</string>
+    <string name="incoming_file_add">Add to the agenda</string>
+    <string name="incoming_file_update">Update the agenda</string>
+    <string name="incoming_file_add_and_update">Add and update</string>
+    <string name="incoming_file_agenda_changed">Your agenda has changed since this file was opened. Check the list again, then confirm.</string>
+    <plurals name="incoming_file_updates">
+        <item quantity="one">%1$d event of your agenda will be changed.</item>
+        <item quantity="other">%1$d events of your agenda will be changed.</item>
+    </plurals>
+    <plurals name="incoming_file_first_date_only">
+        <item quantity="one">%1$d repeating event uses a rule Agenda Tech cannot reproduce: only its first date will be added, or it will stay as it is if your agenda already holds it.</item>
+        <item quantity="other">%1$d repeating events use a rule Agenda Tech cannot reproduce: only their first date will be added, or they will stay as they are if your agenda already holds them.</item>
+    </plurals>
+    <!-- "Add to calendar" in another app, with a repetition this one cannot follow -->
+    <string name="incoming_event_rule">This event repeats by a rule Agenda Tech cannot reproduce: only its first date is filled in. Choose the repetition yourself if you need it.</string>
 
     <!-- Month view -->
     <string name="month_today">Today</string>
@@ -410,7 +439,7 @@
     <string name="about_feat_reminders_label">Reminders</string>
     <string name="about_feat_reminders_desc">Exact alarms, custom time, your own ringtone. Re-armed after a reboot.</string>
     <string name="about_feat_import_label">Import / export</string>
-    <string name="about_feat_import_desc">Copy the events already on this phone (Google, Exchange…) or exchange .ics files — all offline.</string>
+    <string name="about_feat_import_desc">Copy the events already on this phone (Google, Exchange…) or exchange .ics files, which also open from a mail or another app — all offline.</string>
     <string name="about_feat_widgets_label">Home-screen widgets</string>
     <string name="about_feat_widgets_desc">Upcoming events, and a compact date icon.</string>
     <string name="about_feat_lock_label">PIN / biometric lock</string>

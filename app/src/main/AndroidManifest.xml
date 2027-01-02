@@ -136,6 +136,28 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+
+            <!-- Opened from another app: a calendar file (a mail's attachment, a file manager) is shown
+                 first, and "add to calendar" fills the editor. ANY app can send both, with anything inside:
+                 IncomingIntents reads them, and nothing is written before the user agrees.
+
+                 `content` only: `file` would be opened with this app's own rights, its private files
+                 included. BROWSABLE lets a browser hand over the file it has just downloaded; it opens no
+                 web address, since neither http nor https is declared. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/calendar" />
+                <data android:mimeType="application/ics" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.INSERT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/event" />
+                <data android:mimeType="vnd.android.cursor.item/event" />
+            </intent-filter>
         </activity>
 
         <!-- Reminder alarm delivery. Reached only via an explicit PendingIntent from

@@ -32,18 +32,20 @@ import androidx.compose.ui.unit.dp
  *
  * Only the frame is shared. What goes in [details] is each screen's business: Agenda shows a time
  * range, Search shows a full date plus the calendar the hit lives in.
+ *
+ * [onClick] is null for an event that is not in the agenda yet, and so has nothing to open.
  */
 @Composable
 fun EventRow(
     title: String,
     colorArgb: Int,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     details: @Composable ColumnScope.() -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -69,12 +71,12 @@ fun EventRow(
 
 /** A secondary line under an event's title — the shared look for every detail line. */
 @Composable
-fun EventRowDetail(text: String, small: Boolean = false) {
+fun EventRowDetail(text: String, small: Boolean = false, maxLines: Int = 1) {
     Text(
         text = text,
         style = if (small) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 1,
+        maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
 }

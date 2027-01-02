@@ -14,7 +14,7 @@ Sie existiert, damit Ihr Kalender nirgendwo anders leben muss als auf Ihrem Tele
 <li>Verschlüsselte Sicherung — der ganze Kalender in einer .atbak-Datei mit Passwort, von Hand oder automatisch, täglich oder wöchentlich (PBKDF2 mit 600.000 Iterationen + AES-256-GCM). Auch in der Cloud bleibt sie ohne Ihr Passwort unlesbar</li>
 <li>Suche — nach Titel, Beschreibung, Ort, Adresse oder Stadt; Akzente und Groß-/Kleinschreibung spielen keine Rolle</li>
 <li>Import aus dem Gerätekalender — kopiert, was die Kalender-Apps des Telefons bereits darauf synchronisiert haben, nur lesend, ohne jedes Netzwerk</li>
-<li>.ics-Import / -Export (RFC 5545) über die Dateiauswahl des Systems</li>
+<li>.ics-Import / -Export (RFC 5545) über die Dateiauswahl, oder aus einer E-Mail geöffnet, mit Vorschau</li>
 <li>Optionale Sperre per PIN und Biometrie</li>
 <li>Zwei Widgets für den Startbildschirm (nächste Termine, heutiges Datum), dunkles Design, auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, brasilianischem Portugiesisch, Niederländisch und Polnisch</li>
 </ul>

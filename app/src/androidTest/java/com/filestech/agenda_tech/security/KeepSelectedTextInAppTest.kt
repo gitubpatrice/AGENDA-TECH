@@ -1,6 +1,8 @@
 package com.filestech.agenda_tech.security
 
+import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.view.ContextThemeWrapper
 import android.view.textclassifier.TextClassification
 import android.view.textclassifier.TextClassificationContext
@@ -30,7 +32,8 @@ import org.junit.runner.RunWith
  *
  * ⚠️ The activity is launched ONCE, in one test. Each `@HiltAndroidTest` builds its own component,
  * hence its own settings DataStore on `agenda_settings`; a second launch in the same process opens a
- * second live DataStore on that file, which DataStore refuses by crashing the process.
+ * second live DataStore on that file, which DataStore refuses by crashing the process. Hence, in the
+ * same launch, what has nothing to do with text: the extras sent with the intent are out of reach.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @SdkSuppress(minSdkVersion = 28)
@@ -45,10 +48,13 @@ class KeepSelectedTextInAppTest {
     @Test
     fun theActivityKeepsSelectedTextInTheAppForEveryWindow() {
         hilt.inject()
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val launch = Intent.makeMainActivity(ComponentName(context, MainActivity::class.java)).putExtra("sent", WORD)
+        ActivityScenario.launch<MainActivity>(launch).use { scenario ->
             var ofTheActivity: TextClassificationManager? = null
             var ofTheWindow: TextClassificationManager? = null
             scenario.onActivity { activity ->
+                assertThat(activity.intent.extras).isNull()
                 ofTheActivity = activity.getSystemService(TextClassificationManager::class.java)
                 // A Compose dialog or bottom sheet wraps the activity's context.
                 ofTheWindow = ContextThemeWrapper(activity, android.R.style.Theme_DeviceDefault_Dialog)

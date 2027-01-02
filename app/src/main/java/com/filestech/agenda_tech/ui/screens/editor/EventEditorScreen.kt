@@ -485,6 +485,14 @@ private fun EventEditorContent(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // First, above everything: seen before the event is saved as one that happens once.
+            if (state.repetitionLeftOut && state.recurrenceFreq == null) {
+                Text(
+                    text = stringResource(R.string.incoming_event_rule),
+                    style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                )
+            }
+
             OutlinedTextField(
                 value = state.title,
                 onValueChange = onTitleChange,

@@ -1,7 +1,7 @@
 package com.filestech.agenda_tech.ui.screens.month
 
-import android.widget.Toast
 import com.filestech.agenda_tech.ui.util.AddFab
+import com.filestech.agenda_tech.ui.util.LocalAppNotices
 import com.filestech.agenda_tech.ui.util.rememberAppResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -90,13 +90,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.filestech.agenda_tech.R
-import com.filestech.agenda_tech.domain.ImportLimits
 import com.filestech.agenda_tech.domain.birthday.displayTitle
 import com.filestech.agenda_tech.domain.holiday.Holiday
 import com.filestech.agenda_tech.domain.settings.MonthDisplay
 import com.filestech.agenda_tech.ui.CalendarScaffold
-import com.filestech.agenda_tech.ui.ics.IcsResult
 import com.filestech.agenda_tech.ui.ics.IcsViewModel
+import com.filestech.agenda_tech.ui.ics.icsMessage
 import com.filestech.agenda_tech.ui.navigation.CalendarView
 import com.filestech.agenda_tech.ui.theme.LogoShape
 import com.filestech.agenda_tech.ui.theme.BrandDanger
@@ -108,7 +107,6 @@ import com.filestech.agenda_tech.ui.util.lightLineColor
 import com.filestech.agenda_tech.ui.util.openMapLink
 import com.filestech.agenda_tech.ui.util.rememberAppLocale
 import com.filestech.agenda_tech.ui.util.rememberSystemLocale
-import com.filestech.agenda_tech.ui.util.withFirstDateOnly
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -157,24 +155,12 @@ fun MonthScreen(
     ) { uri -> uri?.let(icsViewModel::import) }
 
     // Resources rather than LocalContext: reading through the context does not observe a
-    // configuration change, so after a language switch the toast would still be in the old one.
+    // configuration change, so after a language switch the message would still be in the old one.
     val resources = LocalResources.current
+    val notices = LocalAppNotices.current
     LaunchedEffect(icsResult, resources) {
-        val message = when (val result = icsResult) {
-            // <plurals> depuis l'audit : « 1 events » s'affichait dans le cas le plus courant.
-            is IcsResult.Exported ->
-                resources.getQuantityString(R.plurals.ics_export_ok, result.count, result.count)
-            is IcsResult.Imported -> resources.withFirstDateOnly(
-                resources.getQuantityString(R.plurals.ics_import_ok, result.count, result.count),
-                result.firstDateOnly,
-            )
-            IcsResult.TooManyEvents ->
-                resources.getString(R.string.ics_import_too_many, ImportLimits.MAX_EVENTS)
-            IcsResult.Failed -> resources.getString(R.string.ics_error)
-            null -> null
-        }
-        if (message != null) {
-            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        icsResult?.let {
+            notices.show(context, resources.icsMessage(it))
             icsViewModel.consumeResult()
         }
     }

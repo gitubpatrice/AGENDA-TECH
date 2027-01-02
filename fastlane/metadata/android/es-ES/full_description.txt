@@ -14,7 +14,7 @@ Existe para que su calendario no tenga que vivir en ningún otro sitio que su te
 <li>Copia de seguridad cifrada — todo su calendario en un archivo .atbak protegido con contraseña, a mano o por sí sola, cada día o cada semana (PBKDF2 con 600.000 iteraciones + AES-256-GCM). Guárdelo donde quiera, nube incluida: sin su contraseña sigue siendo ilegible</li>
 <li>Búsqueda — por título, descripción, lugar, dirección o ciudad; los acentos y las mayúsculas no importan</li>
 <li>Importación desde el calendario del dispositivo — copia lo que las apps de calendario del teléfono ya han sincronizado en él, solo lectura, sin ninguna red</li>
-<li>Importación / exportación .ics (RFC 5545) mediante el selector de archivos del sistema</li>
+<li>Importación / exportación .ics (RFC 5545) mediante el selector de archivos del sistema, o abierto desde un correo, con vista previa</li>
 <li>Bloqueo opcional con PIN y biometría</li>
 <li>Dos widgets de pantalla de inicio (próximos eventos, fecha de hoy), tema oscuro, en español, inglés, francés, alemán, italiano, portugués de Brasil, neerlandés y polaco</li>
 </ul>

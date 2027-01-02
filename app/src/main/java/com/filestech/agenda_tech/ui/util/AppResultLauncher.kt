@@ -2,7 +2,6 @@ package com.filestech.agenda_tech.ui.util
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.widget.Toast
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContract
@@ -94,7 +93,7 @@ fun <I, O> rememberAppResultLauncher(
     val currentOnResult by rememberUpdatedState(onResult)
     return remember(launcher, guard, context) {
         AppResultLauncher(launcher, guard, contract.sparesRelock()) {
-            Toast.makeText(context, R.string.no_app_for_this, Toast.LENGTH_LONG).show()
+            showShortToast(context, R.string.no_app_for_this)
             currentOnResult(contract.parseResult(Activity.RESULT_CANCELED, null))
         }
     }
