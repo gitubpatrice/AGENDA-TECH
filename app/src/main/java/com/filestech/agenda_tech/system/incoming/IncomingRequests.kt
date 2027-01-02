@@ -5,17 +5,21 @@ import com.filestech.agenda_tech.domain.incoming.EventDraft
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.random.Random
 
-/** What another app asks this one to add. Shown to the user first, always: never written on arrival. */
+/** What the app is asked from outside. Shown to the user first, always: nothing is written on arrival. */
 sealed interface IncomingRequest {
     /** A calendar file to open. */
     data class CalendarFile(val uri: Uri) : IncomingRequest
 
     /** An event to fill the editor with. */
     data class NewEvent(val draft: EventDraft) : IncomingRequest
+
+    /** A day to look at: one tapped in the month widget. */
+    data class OpenDay(val date: LocalDate) : IncomingRequest
 }
 
 /**

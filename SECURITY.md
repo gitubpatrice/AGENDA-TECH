@@ -186,6 +186,9 @@ shows only when: the time of each event, under the heading of its day ("Today", 
 since the 1.6.0 — never what it is. **When the app lock is on, titles are hidden in the widget whatever that setting
 says (LOCK-3)** — turning the lock on therefore never leaves a readable title on the home screen.
 
+The **month widget** (1.7.0) never shows a title: up to three dots say that a day holds events, lock or not.
+A tap on a day opens it in the app, behind the PIN.
+
 ### Reminder notification and app lock — accepted asymmetry (F9)
 
 The app lock hides titles in the **widget**, but **not** in the **reminder notification**, which keeps
@@ -266,6 +269,7 @@ apply to it as to the other two.
     preview shows what each event would take the place of, and writes that plan or none — if the agenda
     changed in between, it is shown again. A single occurrence can no longer overwrite its series.
   - A source that never answers, or never ends, is given two minutes, on threads the database does not need.
+  - The month widget opens a day by an intent of its own. Sent by another app, it shows a day, and nothing more.
   - Such an intent **locks** the app if it arrives while a picker is open, like any other entry from
     outside. The app answers nothing to the sender.
 - **A cap on the NUMBER of events (audit S12, v0.5.5).** The import caps were all in **bytes** —

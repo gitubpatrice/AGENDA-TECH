@@ -264,6 +264,7 @@
     <!-- Home-screen widget -->
     <string name="widget_description">Today\'s date and upcoming events</string>
     <string name="widget_icon_description">Compact date icon: weekday, day and month</string>
+    <string name="widget_month_description">The month, with a dot for each event, up to three</string>
     <string name="widget_no_events">No upcoming events</string>
 
     <!-- Settings -->
@@ -441,7 +442,7 @@
     <string name="about_feat_import_label">Import / export</string>
     <string name="about_feat_import_desc">Copy the events already on this phone (Google, Exchange…) or exchange .ics files, which also open from a mail or another app — all offline.</string>
     <string name="about_feat_widgets_label">Home-screen widgets</string>
-    <string name="about_feat_widgets_desc">Upcoming events, and a compact date icon.</string>
+    <string name="about_feat_widgets_desc">Upcoming events, the month, and a compact date icon.</string>
     <string name="about_feat_lock_label">PIN / biometric lock</string>
     <string name="about_feat_lock_desc">Optional lock on the whole app, with brute-force protection.</string>
     <string name="about_feat_encryption_label">Encrypted storage</string>

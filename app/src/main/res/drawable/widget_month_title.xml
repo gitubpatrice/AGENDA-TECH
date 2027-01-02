@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Title of the month widget: the red of the logo's checkerboard, rounded at the top only. A shape, for the
+     reason told in widget_zone_blue.xml: Glance's corner radius does nothing before Android 12. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:topLeftRadius="13dp" android:topRightRadius="13dp" />
+    <solid android:color="@color/widget_events_background" />
+</shape>

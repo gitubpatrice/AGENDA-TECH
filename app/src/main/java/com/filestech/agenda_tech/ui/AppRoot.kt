@@ -13,7 +13,9 @@ import com.filestech.agenda_tech.system.incoming.IncomingRequests
 import com.filestech.agenda_tech.ui.navigation.CalendarView
 import com.filestech.agenda_tech.ui.navigation.Routes
 import com.filestech.agenda_tech.ui.navigation.ScreenNavigation
+import com.filestech.agenda_tech.ui.navigation.openDay
 import com.filestech.agenda_tech.ui.navigation.screen
+import com.filestech.agenda_tech.ui.navigation.switchCalendarView
 import com.filestech.agenda_tech.ui.screens.about.AboutScreen
 import com.filestech.agenda_tech.ui.screens.agenda.AgendaScreen
 import com.filestech.agenda_tech.ui.screens.backup.BackupScreen
@@ -26,6 +28,7 @@ import com.filestech.agenda_tech.ui.screens.month.MonthScreen
 import com.filestech.agenda_tech.ui.screens.search.SearchScreen
 import com.filestech.agenda_tech.ui.screens.settings.SettingsScreen
 import com.filestech.agenda_tech.ui.screens.timeline.DayScreen
+import com.filestech.agenda_tech.ui.screens.timeline.DayViewModel
 import com.filestech.agenda_tech.ui.screens.timeline.WeekScreen
 import java.time.LocalDate
 
@@ -58,7 +61,16 @@ fun AppRoot(navController: NavHostController, incomingRequests: IncomingRequests
         screen(navController, Routes.WEEK) {
             WeekScreen(onSelectView = onSelectView, onAddEvent = ::addEvent, onOccurrenceClick = ::editEvent)
         }
-        screen(navController, Routes.DAY) {
+        screen(
+            controller = navController,
+            route = Routes.DAY_PATTERN,
+            arguments = listOf(
+                navArgument(Routes.ARG_DATE) {
+                    type = NavType.LongType
+                    defaultValue = DayViewModel.NO_DATE
+                },
+            ),
+        ) {
             DayScreen(onSelectView = onSelectView, onAddEvent = ::addEvent, onOccurrenceClick = ::editEvent)
         }
         screen(navController, Routes.AGENDA) {
@@ -141,12 +153,11 @@ private fun OpenIncomingRequests(navController: NavHostController, incomingReque
     LaunchedEffect(pending) {
         val waiting = pending ?: return@LaunchedEffect
         incomingRequests.onOpened(waiting)
-        navController.navigate(
-            when (waiting.request) {
-                is IncomingRequest.CalendarFile -> Routes.incomingFile(waiting.id)
-                is IncomingRequest.NewEvent -> Routes.editorForRequest(waiting.id)
-            },
-        )
+        when (val request = waiting.request) {
+            is IncomingRequest.CalendarFile -> navController.navigate(Routes.incomingFile(waiting.id))
+            is IncomingRequest.NewEvent -> navController.navigate(Routes.editorForRequest(waiting.id))
+            is IncomingRequest.OpenDay -> navController.openDay(request.date)
+        }
     }
 }
 
@@ -154,11 +165,3 @@ private fun ScreenNavigation.addEvent(day: LocalDate) = open(Routes.editorForNew
 
 private fun ScreenNavigation.editEvent(eventId: Long, occurrenceStartUtcMillis: Long) =
     open(Routes.editorForEdit(eventId, occurrenceStartUtcMillis))
-
-/** Switch between the sibling calendar views, keeping Month as the single back-stack base. */
-private fun NavHostController.switchCalendarView(view: CalendarView) {
-    navigate(view.route) {
-        popUpTo(Routes.MONTH) { inclusive = false }
-        launchSingleTop = true
-    }
-}

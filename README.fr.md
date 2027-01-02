@@ -109,7 +109,7 @@ data/      entités Room, DAOs, AppDatabase (SQLCipher), mappers, repository imp
 di/        modules Hilt
 ui/        thème, navigation, écrans (Mois/Semaine/Jour/Agenda, éditeur, réglages, verrou…)
 system/    alarmes exactes des rappels · notifications
-widget/    widgets Glance (agenda + icône date)
+widget/    widgets Glance (agenda, mois, icône date)
 ```
 
 Le domaine est **100 % pur** ; le seul point de traversée domaine↔Room est

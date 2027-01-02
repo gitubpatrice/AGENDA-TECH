@@ -272,6 +272,7 @@
     <!-- Widget da tela inicial -->
     <string name="widget_description">Data de hoje e próximos eventos</string>
     <string name="widget_icon_description">Ícone compacto de data: dia da semana, dia e mês</string>
+    <string name="widget_month_description">O mês, com um ponto por evento, até três</string>
     <string name="widget_no_events">Nenhum evento futuro</string>
 
     <!-- Configurações -->
@@ -445,7 +446,7 @@
     <string name="about_feat_import_label">Importação / exportação</string>
     <string name="about_feat_import_desc">Copie os eventos já armazenados neste dispositivo (Google, Exchange…) ou troque arquivos .ics, que também abrem a partir de um e-mail ou de outro aplicativo — tudo sem conexão com a Internet.</string>
     <string name="about_feat_widgets_label">Widgets da tela inicial</string>
-    <string name="about_feat_widgets_desc">Exibe os próximos eventos e um ícone compacto com a data.</string>
+    <string name="about_feat_widgets_desc">Exibe os próximos eventos, o mês e um ícone compacto com a data.</string>
     <string name="about_feat_lock_label">Bloqueio por PIN / biometria</string>
     <string name="about_feat_lock_desc">Bloqueio opcional de todo o aplicativo, com proteção contra tentativas de força bruta.</string>
     <string name="about_feat_encryption_label">Armazenamento criptografado</string>

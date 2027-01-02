@@ -16,7 +16,7 @@ Ze bestaat zodat je agenda nergens anders hoeft te staan dan op je telefoon. Een
 <li>Importeren uit de apparaatkalender — kopieert wat de eigen agenda-apps van de telefoon er al op hebben gesynchroniseerd, alleen lezen, zonder enig netwerk</li>
 <li>.ics importeren / exporteren (RFC 5545) via de bestandskiezer, of geopend vanuit een e-mail, met voorbeeld</li>
 <li>Optionele vergrendeling met pincode en biometrie</li>
-<li>Twee widgets voor het startscherm (afspraken, datum van vandaag), donker thema, in het Nederlands, Engels, Frans, Duits, Italiaans, Spaans, Braziliaans Portugees en Pools</li>
+<li>Drie widgets voor het startscherm (afspraken, maand, datum van vandaag), donker thema, in het Nederlands, Engels, Frans, Duits, Italiaans, Spaans, Braziliaans Portugees en Pools</li>
 </ul>
 
 <b>Privacy</b>

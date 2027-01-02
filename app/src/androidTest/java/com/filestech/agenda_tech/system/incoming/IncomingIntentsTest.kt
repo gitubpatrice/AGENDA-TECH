@@ -124,6 +124,18 @@ class IncomingIntentsTest {
     }
 
     @Test
+    fun aDayTappedInTheMonthWidgetIsOpened() {
+        val day = LocalDate.of(2027, 1, 31)
+        assertThat(read(IncomingIntents.openDay(context, day))).isEqualTo(IncomingRequest.OpenDay(day))
+
+        // The same action sent by anyone else, with a number no calendar has.
+        listOf(Long.MAX_VALUE, Long.MIN_VALUE, -1_000_000L).forEach {
+            assertThat(read(IncomingIntents.openDay(context, day).putExtra("day", it))).isNull()
+        }
+        assertThat(read(IncomingIntents.openDay(context, day).putExtra("day", "tomorrow"))).isNull()
+    }
+
+    @Test
     fun anOrdinaryLaunchIsNoRequest() {
         assertThat(read(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER))).isNull()
         assertThat(read(Intent(context, MainActivity::class.java))).isNull()

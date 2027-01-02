@@ -201,6 +201,9 @@ son jour (« Aujourd'hui », « Demain », une date) depuis la 1.6.0 — jamais 
 titres sont masqués d'office dans le widget (LOCK-3)** — activer le verrou ne laisse donc jamais de
 titre lisible sur l'écran d'accueil.
 
+Le **widget du mois** (1.7.0) n'affiche jamais de titre : jusqu'à trois points disent qu'un jour porte des
+événements, verrou ou non. Toucher un jour l'ouvre dans l'application, derrière le code PIN.
+
 ### Notification de rappel et verrou d'application — asymétrie assumée (F9)
 
 Le verrou d'application masque les titres dans le **widget**, mais **pas** dans la **notification de
@@ -292,6 +295,8 @@ le plafond de longueur s'y appliquent désormais comme aux deux autres.
     seule ne peut plus écraser sa série.
   - Une source qui ne répond jamais, ou ne finit jamais, dispose de deux minutes, sur des fils d'exécution
     dont la base de données n'a pas besoin.
+  - Le widget du mois ouvre un jour par une intention à lui. Envoyée par une autre application, elle montre un
+    jour, et rien de plus.
   - Une telle intention **verrouille** l'application si elle arrive pendant qu'un sélecteur est ouvert,
     comme toute entrée de l'extérieur. L'application ne répond rien à l'expéditeur.
 - **Plafond sur le NOMBRE d'événements (audit S12, v0.5.5).** Les plafonds d'import étaient tous en

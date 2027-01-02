@@ -7,6 +7,7 @@ import com.filestech.agenda_tech.core.di.IoDispatcher
 import com.filestech.agenda_tech.system.alarm.ReminderScheduler
 import com.filestech.agenda_tech.widget.AgendaIconWidget
 import com.filestech.agenda_tech.widget.AgendaWidget
+import com.filestech.agenda_tech.widget.MonthWidget
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -91,7 +92,7 @@ class AgendaChangeNotifier @Inject constructor(
 
     /**
      * After a change of the phone's time zone: every reminder re-armed (an all-day one rings at the
-     * phone's midnight), and both widgets redrawn — the agenda's days and the icon's date are the
+     * phone's midnight), and the widgets redrawn — their days and the icon's date are the
      * phone's, and they otherwise waited up to half an hour for their next scheduled update.
      *
      * Awaited rather than launched: the caller is a broadcast receiver, which holds `goAsync()` until
@@ -104,8 +105,8 @@ class AgendaChangeNotifier @Inject constructor(
     }
 
     /**
-     * At the phone's midnight (`MidnightRefresh`): both widgets redrawn, since "today" is theirs to show —
-     * the date, and the "Today" and "Tomorrow" of the agenda's list. No reminder moves at midnight.
+     * At the phone's midnight (`MidnightRefresh`): the widgets redrawn, since "today" is theirs to show —
+     * the date, the "Today" and "Tomorrow" of the agenda's list, the day marked in the month. No reminder moves at midnight.
      * Awaited, for the same reason as [onTimeZoneChanged]: the caller is a broadcast receiver.
      */
     suspend fun onDayChanged() {
@@ -121,6 +122,7 @@ class AgendaChangeNotifier @Inject constructor(
                 }
             }
             guarded("widget refresh") { AgendaWidget().updateAll(context) }
+            guarded("month widget refresh") { MonthWidget().updateAll(context) }
         }
     }
 

@@ -1,10 +1,12 @@
 package com.filestech.agenda_tech.ui.screens.timeline
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.filestech.agenda_tech.core.time.FakeDeviceZone
 import com.filestech.agenda_tech.domain.model.Calendar
 import com.filestech.agenda_tech.domain.model.Event
 import com.filestech.agenda_tech.domain.recurrence.RecurrenceExpander
+import com.filestech.agenda_tech.ui.navigation.Routes
 import com.filestech.agenda_tech.domain.usecase.FakeCalendarRepository
 import com.filestech.agenda_tech.domain.usecase.FakeEventRepository
 import com.filestech.agenda_tech.domain.usecase.FakeSettingsRepository
@@ -48,6 +50,26 @@ class TimelineWindowTest {
     @AfterEach
     fun tearDown() = Dispatchers.resetMain()
 
+    @Test
+    fun `the day view opens on the day of its route, and on today without one`() = runTest(dispatcher) {
+        val day = LocalDate.of(2027, 1, 31)
+        listOf(day.toEpochDay() to day, DayViewModel.NO_DATE to today).forEach { (argument, expected) ->
+            val vm = DayViewModel(
+                occurrences,
+                ObserveHolidaysUseCase(FakeSettingsRepository()),
+                calendarRepo,
+                deviceZone,
+                SavedStateHandle(mapOf(Routes.ARG_DATE to argument)),
+            )
+            // From the first frame: the wrong day must not show while the database opens.
+            assertThat(vm.uiState.value.day.date).isEqualTo(expected)
+            vm.uiState.test {
+                testScheduler.advanceUntilIdle()
+                assertThat(expectMostRecentItem().day.date).isEqualTo(expected)
+            }
+        }
+    }
+
     private fun seed(id: Long, title: String, date: LocalDate) {
         val start = date.atTime(9, 0).atZone(paris).toInstant().toEpochMilli()
         eventRepo.rows[id] = Event(
@@ -66,7 +88,7 @@ class TimelineWindowTest {
     fun `the next day shows once its own events are read, not before`() = runTest(dispatcher) {
         seed(1, "Today", today)
         seed(2, "Tomorrow", today.plusDays(1))
-        val vm = DayViewModel(occurrences, ObserveHolidaysUseCase(FakeSettingsRepository()), calendarRepo, deviceZone)
+        val vm = DayViewModel(occurrences, ObserveHolidaysUseCase(FakeSettingsRepository()), calendarRepo, deviceZone, SavedStateHandle())
 
         vm.uiState.test {
             testScheduler.advanceUntilIdle()

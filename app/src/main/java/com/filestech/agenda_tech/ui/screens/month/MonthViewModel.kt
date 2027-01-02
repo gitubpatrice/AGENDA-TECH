@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.filestech.agenda_tech.core.time.DeviceZone
 import com.filestech.agenda_tech.domain.model.Calendar
 import com.filestech.agenda_tech.domain.model.CalendarColor
+import com.filestech.agenda_tech.domain.recurrence.DayWindow
 import com.filestech.agenda_tech.domain.recurrence.EventOccurrence
 import com.filestech.agenda_tech.domain.recurrence.shownEndUtcMillis
 import com.filestech.agenda_tech.domain.recurrence.shownStartUtcMillis
@@ -362,14 +363,9 @@ class MonthViewModel @Inject constructor(
         )
     }
 
-    /**
-     * FIAB-2 — every occurrence that overlaps [date], not only those starting on it, so a multi-day or
-     * all-day-span event (a 2-day holiday) shows on each day it covers.
-     */
     private fun List<OccurrenceData>.overlapping(date: LocalDate, zone: ZoneId): List<OccurrenceData> {
-        val dayStart = date.atStartOfDay(zone).toInstant().toEpochMilli()
-        val dayEnd = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
-        return filter { it.startUtcMillis < dayEnd && it.endUtcMillis > dayStart }
+        val day = DayWindow.of(date, zone)
+        return filter { day.overlaps(it.startUtcMillis, it.endUtcMillis) }
     }
 
     private fun colorOf(occurrence: EventOccurrence, colorByCalendarId: Map<Long, Int>): Int =

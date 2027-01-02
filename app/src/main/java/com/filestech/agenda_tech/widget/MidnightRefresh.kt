@@ -17,14 +17,14 @@ import kotlinx.coroutines.CoroutineScope
 import timber.log.Timber
 
 /**
- * Redraws both widgets when the phone's day changes.
+ * Redraws the widgets when the phone's day changes.
  *
  * A widget is redrawn when the agenda changes and every 30 minutes (`updatePeriodMillis`, the floor
  * Android allows). The day was left to the second: up to half an hour after midnight, the date widget
  * and the big one still showed yesterday — and since the 1.6.0 the big one says "Today" and "Tomorrow",
  * which then named the wrong days (pre-release audit of the 1.6.0).
  *
- * Every render of either widget sets ONE alarm at the next midnight, replacing the one before (same
+ * Every render of any widget sets ONE alarm at the next midnight, replacing the one before (same
  * request code), within the quarter of an hour after it. It is not exact and does not wake the phone: a
  * phone asleep at midnight redraws when it wakes, which is when someone can look. No permission is
  * needed for it. With no widget on the home

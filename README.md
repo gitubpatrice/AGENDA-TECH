@@ -103,7 +103,7 @@ data/      Room entities, DAOs, AppDatabase (SQLCipher), mappers, repository imp
 di/        Hilt modules
 ui/        theme, navigation, screens (Month/Week/Day/Agenda, editor, settings, lock…)
 system/    exact alarms for reminders · notifications
-widget/    Glance widgets (agenda + date icon)
+widget/    Glance widgets (agenda, month, date icon)
 ```
 
 The domain is **100% pure**; the only domain↔Room crossing point is

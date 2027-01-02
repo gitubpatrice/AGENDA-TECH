@@ -17,7 +17,7 @@ It exists so that your calendar never has to live anywhere but on your phone. A 
 <li>.ics import / export (RFC 5545) through the system file picker, or opened from a mail or another app: you see the events before adding them</li>
 <li>“Add to calendar” in another app opens a new event, already filled in</li>
 <li>Optional PIN and biometric lock</li>
-<li>Two home-screen widgets (upcoming events, today's date), dark theme, in English, French, German, Italian, Spanish, Brazilian Portuguese, Dutch and Polish</li>
+<li>Three home-screen widgets (upcoming events, the month, today's date), dark theme, in English, French, German, Italian, Spanish, Brazilian Portuguese, Dutch and Polish</li>
 </ul>
 
 <b>Privacy</b>
