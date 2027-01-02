@@ -1,5 +1,6 @@
 package com.filestech.agenda_tech.ui.screens.backup
 
+import com.filestech.agenda_tech.ui.util.ChoiceChip
 import com.filestech.agenda_tech.ui.util.rememberAppResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -28,7 +29,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -344,20 +344,16 @@ private fun AutoBackupFrequencyChoice(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         AutoBackupFrequency.entries.forEach { frequency ->
-            FilterChip(
+            ChoiceChip(
+                label = stringResource(
+                    when (frequency) {
+                        AutoBackupFrequency.DAILY -> R.string.recurrence_daily
+                        AutoBackupFrequency.WEEKLY -> R.string.recurrence_weekly
+                    },
+                ),
                 selected = frequency == picked,
                 onClick = { onPick(frequency) },
                 enabled = enabled,
-                label = {
-                    Text(
-                        stringResource(
-                            when (frequency) {
-                                AutoBackupFrequency.DAILY -> R.string.recurrence_daily
-                                AutoBackupFrequency.WEEKLY -> R.string.recurrence_weekly
-                            },
-                        ),
-                    )
-                },
                 // One of the two, always: a chip would otherwise be read out as a checkbox.
                 modifier = Modifier.semantics { role = Role.RadioButton },
             )
