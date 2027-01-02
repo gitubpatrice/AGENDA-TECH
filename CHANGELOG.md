@@ -26,6 +26,9 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   On a phone set to Serbian then English (US), Android hands the app the English it is translated into
   first, and the week started on Sunday. The phone's own locale is now read from Android's locale service,
   so a language chosen for the app alone (Android 13 and later) does not change the day either.
+- **The clock and the icons of the status bar stay readable** when the app's theme is not the phone's (#115, by
+  Zokii0): they followed the phone's theme, and were dark on dark with the app set to "Dark" on a light phone.
+  They keep following the app when the phone turns dark or light while it is open.
 - **Switches that are off are visible in the dark theme** (#108, by Zokii0): their outline stood at 1.55:1
   against the page, where 3:1 is the minimum for a control; it is now 6.15:1.
 
