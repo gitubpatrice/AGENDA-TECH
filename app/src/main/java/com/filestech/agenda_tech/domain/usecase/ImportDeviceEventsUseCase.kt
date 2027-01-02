@@ -58,6 +58,11 @@ class ImportDeviceEventsUseCase @Inject constructor(
          * above, which it qualifies rather than replaces: such an import neither failed nor stopped short.
          */
         val firstDateOnly: Int = 0,
+        /**
+         * How many events were left out because they are cancelled at the source. An occurrence taken out of
+         * a series is not one of them: the series is imported without that date, which is the whole story.
+         */
+        val cancelled: Int = 0,
     )
 
     /**
@@ -112,6 +117,7 @@ class ImportDeviceEventsUseCase @Inject constructor(
         var remaining = ImportLimits.MAX_EVENTS
         var truncated = false
         var firstDateOnly = 0
+        var cancelled = 0
         for (deviceId in selectedCalendarIds.distinct()) {
             val deviceCal = byId[deviceId]
             // One guard, two reasons to skip, and they are NOT the same thing: a calendar that has
@@ -166,7 +172,10 @@ class ImportDeviceEventsUseCase @Inject constructor(
                     .mapValues { (_, ids) -> ids.first() }
                 val removed = eventRepository.removedImportUids(targetCalendarId)
                 var firstDatesOnly = 0
-                val mapped = deviceEvents.mapNotNull { de ->
+                // Left out: a cancelled event was imported like any other, and an occurrence deleted in the
+                // phone's calendar — a cancelled copy of its series there — came back beside it.
+                val (calledOff, kept) = deviceEvents.partition { it.cancelled }
+                val mapped = kept.mapNotNull { de ->
                     // Match the already-imported row by source uid, falling back to the local row-id
                     // form: an event first imported before its account synced was stored under
                     // `rowid:<id>`, and now carries a real `_SYNC_ID` — without this second key it
@@ -182,6 +191,7 @@ class ImportDeviceEventsUseCase @Inject constructor(
                     val rule = ev.recurrence
                     val withEx = if (rule != null) {
                         val extra = exByMasterDeviceId[de.deviceId].orEmpty()
+                            .map { DeviceEventMapper.occurrenceStart(it, ev) }
                         if (extra.isEmpty()) {
                             ev
                         } else {
@@ -210,12 +220,14 @@ class ImportDeviceEventsUseCase @Inject constructor(
                     read = deviceEvents.size,
                     truncated = read.truncated,
                     firstDateOnly = firstDatesOnly,
+                    cancelled = calledOff.count { it.originalInstanceTime == null },
                 )
             }.onSuccess { outcome ->
                 calendars++
                 events += outcome.imported
                 // Counted on success only, like `events`: a calendar whose write failed imported none.
                 firstDateOnly += outcome.firstDateOnly
+                cancelled += outcome.cancelled
                 // Allowance and truncation are both recorded at the read, above — on every path,
                 // including the one that ends in `onFailure`.
             }.onFailure {
@@ -229,6 +241,7 @@ class ImportDeviceEventsUseCase @Inject constructor(
             failedCalendars = failed,
             truncated = truncated,
             firstDateOnly = firstDateOnly,
+            cancelled = cancelled,
         )
     }
 
@@ -238,6 +251,7 @@ class ImportDeviceEventsUseCase @Inject constructor(
         val read: Int,
         val truncated: Boolean,
         val firstDateOnly: Int,
+        val cancelled: Int,
     )
 
     private companion object {

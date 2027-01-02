@@ -54,6 +54,8 @@ data class EventEditorUiState(
     /** Per-event colour; null inherits the calendar's colour. Seeded from the default-colour setting. */
     val colorOverride: CalendarColor? = null,
     val recurrenceFreq: RecurrenceFreq? = null,
+    /** Another app asked for a repetition this one cannot reproduce: said until the user chooses one. */
+    val repetitionLeftOut: Boolean = false,
     val recurrenceInterval: Int = 1,
     /** Weekly BYDAY selection (only meaningful when [recurrenceFreq] is WEEKLY). */
     val recurrenceByWeekdays: Set<Weekday> = emptySet(),

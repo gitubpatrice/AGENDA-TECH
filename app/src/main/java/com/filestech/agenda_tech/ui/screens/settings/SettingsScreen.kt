@@ -46,7 +46,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -55,6 +54,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.filestech.agenda_tech.ui.util.LocalAppNotices
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.filestech.agenda_tech.R
 import com.filestech.agenda_tech.domain.holiday.HolidayCountry
@@ -303,13 +303,12 @@ fun SettingsScreen(
         }
     }
 
-    // Audit AG-10 — l'echec d'enregistrement du PIN etait muet. Toast plutot que Snackbar :
-    // cet ecran n'a pas de Scaffold porteur de SnackbarHost, et les trois autres avis de cette
-    // application (base reinitialisee, reglages reinitialises, rappels incomplets) sont des
-    // Toasts pour la meme raison.
+    // Audit AG-10 — l'echec d'enregistrement du PIN etait muet. Par [AppNotices], comme tous les avis
+    // de l'application : en Toast, la phrase perdait sa fin sous Android 12.
+    val notices = LocalAppNotices.current
     LaunchedEffect(Unit) {
         viewModel.pinSaveFailed.collect {
-            Toast.makeText(context, R.string.settings_lock_pin_save_failed, Toast.LENGTH_LONG).show()
+            notices.show(context, R.string.settings_lock_pin_save_failed)
         }
     }
 

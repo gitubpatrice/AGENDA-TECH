@@ -60,6 +60,8 @@ The APK is **universal** (works on every device, no variant to pick) and **signe
   [SECURITY.md](SECURITY.md).
 - **`.ics` import / export** (RFC 5545) through the system file picker — an interchange format,
   which does not replace the backup (it loses reminders, colours and the calendar structure).
+- **Add from another app**: open a calendar file from a mail or a file manager and see its events before
+  adding them, or let "Add to calendar" in another app fill in a new event. Nothing is added without you.
 - **Import from the device calendar** (Google, Exchange, local calendars), **read-only** — the app
   copies what is already synced onto the phone, **with no network**. With either import, a repeating
   event whose rule the app cannot reproduce (by week number, hourly…) arrives as its first date only,

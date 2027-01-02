@@ -30,6 +30,10 @@ value class OneShotFlag(private val key: String) {
             .edit(commit = true) { putBoolean(key, true) }
     }
 
+    /** Whether it is raised, left as it is: for a notice that only counts as said once it has been read. */
+    fun isRaised(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(key, false)
+
     /** True once per raise, then false — so the notice is shown exactly once. */
     fun consume(context: Context): Boolean {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

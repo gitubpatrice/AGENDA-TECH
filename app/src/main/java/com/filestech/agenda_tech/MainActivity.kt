@@ -10,7 +10,6 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.PowerManager
 import android.view.WindowManager
-import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -34,7 +33,6 @@ import com.filestech.agenda_tech.data.local.db.AppDatabase
 import com.filestech.agenda_tech.core.di.ApplicationScope
 import com.filestech.agenda_tech.core.prefs.OneShotFlag
 import com.filestech.agenda_tech.core.time.DeviceZone
-import com.filestech.agenda_tech.data.local.db.DatabaseFactory
 import com.filestech.agenda_tech.domain.repository.LockRepository
 import com.filestech.agenda_tech.domain.repository.SettingsRepository
 import com.filestech.agenda_tech.domain.settings.AppSettings
@@ -45,12 +43,17 @@ import com.filestech.agenda_tech.security.LockState
 import com.filestech.agenda_tech.security.StrongBiometrics
 import com.filestech.agenda_tech.security.keepSelectedTextInApp
 import com.filestech.agenda_tech.system.alarm.ReminderScheduler
+import com.filestech.agenda_tech.system.incoming.IncomingIntents
+import com.filestech.agenda_tech.system.incoming.IncomingRequests
 import com.filestech.agenda_tech.security.PickerRelockPolicy
 import com.filestech.agenda_tech.ui.AppRoot
 import com.filestech.agenda_tech.ui.LockedAppHost
 import com.filestech.agenda_tech.ui.StartupFailureScreen
 import com.filestech.agenda_tech.ui.lock.LockScreen
+import com.filestech.agenda_tech.ui.util.AppNoticeDialog
+import com.filestech.agenda_tech.ui.util.AppNotices
 import com.filestech.agenda_tech.ui.util.ExternalActivityGuard
+import com.filestech.agenda_tech.ui.util.LocalAppNotices
 import com.filestech.agenda_tech.ui.util.LocalDeviceZone
 import com.filestech.agenda_tech.ui.util.LocalExternalActivityGuard
 import androidx.compose.runtime.CompositionLocalProvider
@@ -62,6 +65,8 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.time.LocalDate
+import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Provider
 
@@ -81,13 +86,19 @@ class MainActivity : FragmentActivity() {
     @Inject lateinit var appLock: AppLockManager
     @Inject lateinit var biometricGate: BiometricGate
 
+    /** What other apps ask to add, waiting for the app to be unlocked — see [receive]. */
+    @Inject lateinit var incomingRequests: IncomingRequests
+
+    /** Every message said once, whole even when it is long. */
+    @Inject lateinit var notices: AppNotices
+
     /** Cf. [rearmRemindersOnce] — la passe doit survivre au cycle de vie de l'Activity. */
     @Inject @ApplicationScope lateinit var appScope: CoroutineScope
 
     /** Provider : le resoudre ouvrirait la base chiffree sur le thread principal. */
     @Inject lateinit var reminderScheduler: Provider<ReminderScheduler>
 
-    // ROB-NEW-1 — the DB must be built before consumeResetFlag() is read, so a reset is reported on
+    // ROB-NEW-1 — the DB must be built before the reset flag is read, so a reset is reported on
     // THIS launch and not the next one. A Provider (not a direct field) keeps that ordering without
     // paying for it on the Main thread: building it opens the Keystore (IPC, slow on StrongBox),
     // reads the wrapped key off disk and decrypts it — all of which onCreate resolves on IO below.
@@ -223,7 +234,15 @@ class MainActivity : FragmentActivity() {
         installSplashScreen().setKeepOnScreenCondition {
             appLock.state.value == LockState.UNKNOWN && !startupFailure
         }
+        // Taken, then put out of reach of everything else: what is left is a plain launch. The first view model
+        // created on the activity — the lock screen's — copies every extra of its intent, and one of a class
+        // this app does not have would crash it there; the navigation would take its data for the address of a
+        // screen (security review, 2027-01-02).
+        val received = intent
+        setIntent(plainLaunch())
         super.onCreate(savedInstanceState)
+        // Recreated, the activity is handed the intent it was first started with: already answered.
+        if (savedInstanceState == null) receive(received)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         // Before the first field exists: the selection toolbar's "Translate" would hand the selected
@@ -268,23 +287,17 @@ class MainActivity : FragmentActivity() {
             }
             // SEC/ROB-1 — if an unrecoverable Keystore failure forced a DB reset, tell the user (once)
             // rather than losing their data silently. Read only after the DB was actually built.
-            if (DatabaseFactory.consumeResetFlag(this@MainActivity)) {
-                Toast.makeText(this@MainActivity, R.string.db_reset_notice, Toast.LENGTH_LONG).show()
-            }
+            notices.showOnce(this@MainActivity, OneShotFlag.DATABASE_RESET, R.string.db_reset_notice)
             // Audit S15 — same rule, other file: a corrupted settings store is replaced with defaults,
             // and since it carries `lock_enabled` that silently switches the app lock off. The lock
             // cannot be restored (the PIN wrap died with the file, and locking someone out of their
             // own agenda with nothing to type would be worse), so the least we owe them is to say it.
-            if (OneShotFlag.SETTINGS_RESET.consume(this@MainActivity)) {
-                Toast.makeText(this@MainActivity, R.string.settings_reset_notice, Toast.LENGTH_LONG).show()
-            }
+            notices.showOnce(this@MainActivity, OneShotFlag.SETTINGS_RESET, R.string.settings_reset_notice)
             // Same rule, third file: a reboot pass that ran out of expansion allowance leaves some
             // recurring reminders unarmed until their event is saved again. Said out loud, for the
             // reason the two notices above exist — the app must not know something is wrong with the
             // user's reminders and keep it to itself.
-            if (OneShotFlag.REMINDERS_INCOMPLETE.consume(this@MainActivity)) {
-                Toast.makeText(this@MainActivity, R.string.reminders_incomplete_notice, Toast.LENGTH_LONG).show()
-            }
+            notices.showOnce(this@MainActivity, OneShotFlag.REMINDERS_INCOMPLETE, R.string.reminders_incomplete_notice)
             val enabled = lockRepository.isLockEnabled()
             // Settles [lockConfigured] on the very first pass, so the window where onStop knows
             // nothing is as short as the splash — see the field's KDoc.
@@ -342,6 +355,7 @@ class MainActivity : FragmentActivity() {
                 CompositionLocalProvider(
                     LocalExternalActivityGuard provides externalActivityGuard,
                     LocalDeviceZone provides zone,
+                    LocalAppNotices provides notices,
                 ) {
                     Surface(modifier = Modifier.fillMaxSize()) {
                         when {
@@ -350,9 +364,10 @@ class MainActivity : FragmentActivity() {
                             else -> LockedAppHost(
                                 locked = lockState == LockState.LOCKED,
                                 lockScreen = { LockScreen(onRequestBiometric = ::showBiometricPrompt) },
-                            ) { navController -> AppRoot(navController) }
+                            ) { navController -> AppRoot(navController, incomingRequests) }
                         }
                     }
+                    AppNoticeDialog(notices, locked = lockState != LockState.UNLOCKED)
                 }
             }
         }
@@ -419,11 +434,24 @@ class MainActivity : FragmentActivity() {
      * audit of v1.1.1). Entering the app from outside locks, as `SECURITY.md` states.
      */
     override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
+        // Not the intent itself, for the reason told in [onCreate]: what listens here would read its extras.
+        super.onNewIntent(plainLaunch())
         if (pickerRelock.onExternalIntent()) {
             unregisterScreenOffReceiver()
             if (lockConfigured == true) appLock.lock()
         }
+        receive(intent)
+    }
+
+    private fun plainLaunch(): Intent = Intent.makeMainActivity(componentName)
+
+    /**
+     * Keeps what another app asks to add — a calendar file, or a new event — for the screens to open once
+     * the lock lets them. Nothing is read from the file here, and nothing is ever written without the user.
+     */
+    private fun receive(intent: Intent?) {
+        val zone = ZoneId.systemDefault()
+        intent?.let { IncomingIntents.read(it, packageName, zone, LocalDate.now(zone)) }?.let(incomingRequests::offer)
     }
 
     override fun onStop() {
@@ -549,8 +577,7 @@ class MainActivity : FragmentActivity() {
                     BiometricGate.Preparation.Unavailable -> {
                         // The button is drawn from canAuthenticate(), which says nothing about whether
                         // the Keystore can actually produce a cipher. Say so instead of doing nothing.
-                        Toast.makeText(this@MainActivity, R.string.lock_biometric_failed, Toast.LENGTH_LONG)
-                            .show()
+                        notices.show(this@MainActivity, R.string.lock_biometric_failed, whileLocked = true)
                         return@launch
                     }
                 }
@@ -573,11 +600,11 @@ class MainActivity : FragmentActivity() {
                                 } else {
                                     // The prompt said yes but the crypto could not run: precisely the
                                     // case the CryptoObject exists to catch. Stay locked; PIN is on screen.
-                                    Toast.makeText(
+                                    notices.show(
                                         this@MainActivity,
                                         R.string.lock_biometric_failed,
-                                        Toast.LENGTH_LONG,
-                                    ).show()
+                                        whileLocked = true,
+                                    )
                                 }
                             }
                         }
@@ -607,11 +634,7 @@ class MainActivity : FragmentActivity() {
     private fun onBiometricKeyInvalidated() {
         lifecycleScope.launch {
             lockRepository.setBiometricEnabled(false)
-            Toast.makeText(
-                this@MainActivity,
-                R.string.lock_biometric_enrollment_changed,
-                Toast.LENGTH_LONG,
-            ).show()
+            notices.show(this@MainActivity, R.string.lock_biometric_enrollment_changed, whileLocked = true)
         }
     }
 }

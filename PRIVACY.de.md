@@ -123,6 +123,11 @@ von einer App zur anderen:
   Namen des Orts. Sonst wird nichts übergeben, und nichts verlässt die App, wenn Sie nichts
   antippen. Was diese Karten-App dann mit den Informationen macht — eine Adresssuche läuft oft über
   das Internet —, regelt ihre eigene Datenschutzerklärung.
+- **Aus einer anderen App hinzufügen**: Sie können eine Kalenderdatei aus einer anderen App (E-Mail,
+  Dateimanager) öffnen oder dort „Zum Kalender hinzufügen“ wählen. Die App liest dann auf dem Telefon, was
+  die andere App übergibt, und zeigt es Ihnen: die Termine der Datei oder einen vorausgefüllten neuen
+  Termin. In Ihre verschlüsselte Agenda gelangt es nur, wenn Sie bestätigen, und an die andere App wird
+  nichts zurückgesendet.
 - **Einen Termin teilen**: Im Editor (Menü ⋮) übergibt „Als Text teilen…“ oder „.ics teilen…“ den
   Termin **so, wie er gespeichert ist** (Titel, Datum und Uhrzeiten, vollständiger Ort,
   Beschreibung; bei einer Serie die ganze Serie) an die App, die **Sie** im Teilen-Menü von Android

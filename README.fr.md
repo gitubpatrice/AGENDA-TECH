@@ -64,6 +64,9 @@ L'APK est **universel** (fonctionne sur tous les appareils, pas de variante à c
   désactivez l'option ; l'arbitrage est expliqué dans [SECURITY.fr.md](SECURITY.fr.md).
 - **Import / export `.ics`** (RFC 5545) via le sélecteur de fichiers système — format d'échange,
   qui ne remplace pas la sauvegarde (il perd rappels, couleurs et structure des calendriers).
+- **Ajouter depuis une autre application** : ouvrez un fichier agenda depuis un courriel ou un gestionnaire de
+  fichiers et voyez ses événements avant de les ajouter, ou laissez « Ajouter au calendrier » d'une autre
+  application remplir un nouvel événement. Rien n'est ajouté sans vous.
 - **Import depuis le calendrier de l'appareil** (Google, Exchange, calendriers locaux) en
   **lecture seule** — l'app copie ce qui est déjà synchronisé sur le téléphone, **sans réseau**.
   Par l'un ou l'autre import, un événement récurrent dont l'app ne sait pas reproduire la règle (par

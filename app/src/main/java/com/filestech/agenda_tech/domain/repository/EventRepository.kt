@@ -2,6 +2,7 @@ package com.filestech.agenda_tech.domain.repository
 
 import com.filestech.agenda_tech.domain.model.AgendaStats
 import com.filestech.agenda_tech.domain.model.Event
+import com.filestech.agenda_tech.domain.model.ImportBatch
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -80,6 +81,13 @@ interface EventRepository {
 
     /** Atomically inserts/updates a batch of events (import). All or nothing — no half-populated import. */
     suspend fun upsertAll(events: List<Event>)
+
+    /**
+     * [upsertAll] for an `.ics` file, whose events may belong together: a changed occurrence is written naming
+     * its series, and the series leaves that date out. An occurrence new to a series the agenda already held
+     * takes its reminders — they are the user's, and a meeting moved by a mail has to ring like the others.
+     */
+    suspend fun importAll(batch: ImportBatch)
 
     /**
      * Gives each of [events] that has no [Event.sourceUid] one of its own

@@ -90,9 +90,11 @@ class DeviceCalendarRepositoryImpl @Inject constructor(
             // instant of the occurrence this row replaces (folded into the master's EXDATE on import).
             CalendarContract.Events.ORIGINAL_ID,
             CalendarContract.Events.ORIGINAL_INSTANCE_TIME,
+            CalendarContract.Events.STATUS,
         )
         // Everything the user can see: masters, standalone AND moved occurrences (ORIGINAL_ID set).
-        // Skip only deleted tombstones — `DELETED` may be NULL on some providers, so guard for it.
+        // Skip only deleted tombstones — `DELETED` may be NULL on some providers, so guard for it. The
+        // cancelled ones are read too: one may be the occurrence a series has to leave out.
         val selection = "${CalendarContract.Events.CALENDAR_ID} = ? " +
             "AND (${CalendarContract.Events.DELETED} IS NULL OR ${CalendarContract.Events.DELETED} != 1) " +
             "AND ${CalendarContract.Events.DTSTART} IS NOT NULL"
@@ -127,6 +129,8 @@ class DeviceCalendarRepositoryImpl @Inject constructor(
                                 deviceId = deviceId,
                                 originalId = c.getStringOrNull(12)?.toLongOrNull(),
                                 originalInstanceTime = if (c.isNull(13)) null else c.getLong(13),
+                                // Null is "no status", which the calendar apps show like any other event.
+                                cancelled = !c.isNull(14) && c.getInt(14) == CalendarContract.Events.STATUS_CANCELED,
                             ),
                         )
                     }

@@ -9,6 +9,7 @@ import com.filestech.agenda_tech.domain.model.Calendar
 import com.filestech.agenda_tech.domain.model.CalendarColor
 import com.filestech.agenda_tech.domain.model.DeletedEvents
 import com.filestech.agenda_tech.core.time.TimeZones
+import com.filestech.agenda_tech.domain.incoming.EventDraft
 import com.filestech.agenda_tech.domain.model.Event
 import com.filestech.agenda_tech.domain.model.EventKind
 import com.filestech.agenda_tech.domain.model.MonthlyRule
@@ -32,6 +33,8 @@ import com.filestech.agenda_tech.system.AgendaChangeNotifier
 import com.filestech.agenda_tech.system.DeletionUndo
 import com.filestech.agenda_tech.system.SharedFiles
 import com.filestech.agenda_tech.system.alarm.ReminderScheduler
+import com.filestech.agenda_tech.system.incoming.IncomingRequest
+import com.filestech.agenda_tech.system.incoming.IncomingRequests
 import com.filestech.agenda_tech.ui.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,6 +70,7 @@ class EventEditorViewModel @Inject constructor(
     private val sharedFiles: SharedFiles,
     private val settingsRepository: SettingsRepository,
     private val expander: RecurrenceExpander,
+    incomingRequests: IncomingRequests,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -76,6 +80,12 @@ class EventEditorViewModel @Inject constructor(
 
     /** The start of the specific occurrence tapped in a view (-1 when N/A); drives the scope prompt. */
     private val occurrenceStart: Long = savedStateHandle.get<Long>(Routes.ARG_OCCURRENCE_START) ?: NO_OCCURRENCE
+
+    /** What another app asks to add, when that is what opened the editor. */
+    private val draft: EventDraft? = savedStateHandle.get<Long>(Routes.ARG_REQUEST)
+        ?.let(incomingRequests::claim)
+        ?.let { it as? IncomingRequest.NewEvent }
+        ?.draft
 
     // Populated when editing an existing event so save/delete can preserve override links or
     // decide whether a scope prompt (this occurrence / whole series) is needed.
@@ -193,13 +203,17 @@ class EventEditorViewModel @Inject constructor(
                 } else {
                     emptyList()
                 },
-            ).opened()
+            )
+                // Recorded before the draft goes in: an event sent by another app exists nowhere but in this
+                // form, so leaving it asks first, as for a copy.
+                .opened()
+                .let { form -> draft?.let { form.withDraft(it, defaultDuration, zone) } ?: form }
         }
     }
 
     private fun initialState(): EventEditorUiState {
         val date = if (initialDateEpochDay >= 0) LocalDate.ofEpochDay(initialDateEpochDay) else LocalDate.now(zone)
-        val start = date.atTime(DEFAULT_HOUR, 0)
+        val start = date.atTime(EventDraft.DEFAULT_HOUR, 0)
         return EventEditorUiState(
             isEditing = eventId > 0L,
             // A new event has nothing to read, so it is "loaded" from the start.
@@ -231,16 +245,6 @@ class EventEditorViewModel @Inject constructor(
         // All-day end is stored as the exclusive next-midnight boundary — show the inclusive last day.
         val displayEnd = if (event.allDay) storedEnd.minusDays(1) else storedEnd
         val reminderMinutes = reminderRepository.getForEvent(id).map { it.minutesBefore }.sorted()
-        val rule = event.recurrence
-        val defaultUntil = start.toLocalDate().plusMonths(1)
-        val recurrenceEnd = when {
-            rule?.count != null -> RecurrenceEnd.AFTER_COUNT
-            rule?.untilUtcMillis != null -> RecurrenceEnd.ON_DATE
-            else -> RecurrenceEnd.NEVER
-        }
-        val untilDate = rule?.untilUtcMillis
-            ?.let { Instant.ofEpochMilli(it).atZone(dateZone).toLocalDate() }
-            ?: defaultUntil
         _state.update {
             it.copy(
                 title = event.title,
@@ -249,15 +253,6 @@ class EventEditorViewModel @Inject constructor(
                 endDateTime = displayEnd,
                 selectedCalendarId = event.calendarId,
                 colorOverride = event.colorOverride,
-                recurrenceFreq = rule?.freq,
-                recurrenceInterval = rule?.interval ?: 1,
-                recurrenceByWeekdays = rule?.byWeekdays ?: emptySet(),
-                // The kind of choice only: its weekday and rank are worked out again from the start,
-                // which the rule passes through — an imported fifth Tuesday shows as "the fifth Tuesday".
-                recurrenceMonthlyMode = rule?.monthly?.let(MonthlyMode::of) ?: MonthlyMode.DAY_OF_MONTH,
-                recurrenceEnd = recurrenceEnd,
-                recurrenceCount = rule?.count ?: it.recurrenceCount,
-                recurrenceUntilDate = untilDate,
                 reminderMinutes = reminderMinutes,
                 description = event.description.orEmpty(),
                 location = event.location.orEmpty(),
@@ -268,7 +263,7 @@ class EventEditorViewModel @Inject constructor(
                 kind = event.kind,
                 deleteNeedsScope = editingOccurrence,
                 isLoaded = true,
-            ).opened()
+            ).withRule(event.recurrence, dateZone).opened()
         }
     }
 
@@ -833,7 +828,6 @@ class EventEditorViewModel @Inject constructor(
         const val NEW = -1L
         const val NO_DATE = -1L
         const val NO_OCCURRENCE = -1L
-        const val DEFAULT_HOUR = 9
 
         /** Single source of truth: the editor must never let through what the domain would reject. */
         const val MAX_INTERVAL = RecurrenceRule.MAX_INTERVAL

@@ -23,6 +23,9 @@ data class DeviceCalendar(
  * duplicating it; [deviceId] is the local row id, the fallback identity before the account syncs.
  * [originalId] / [originalInstanceTime] are set only on a moved occurrence and point at the master
  * series and the instant it replaces.
+ *
+ * [cancelled] is the provider's `STATUS_CANCELED`: a meeting its organiser called off, or — with
+ * [originalInstanceTime] — one occurrence deleted from a series.
  */
 data class DeviceEvent(
     val uid: String,
@@ -39,4 +42,5 @@ data class DeviceEvent(
     val deviceId: Long,
     val originalId: Long?,
     val originalInstanceTime: Long?,
+    val cancelled: Boolean = false,
 )

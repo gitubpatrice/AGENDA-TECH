@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.filestech.agenda_tech.core.crypto.AeadCipher
 import com.filestech.agenda_tech.core.crypto.KeystoreManager
+import com.filestech.agenda_tech.core.prefs.OneShotFlag
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Before
@@ -126,7 +127,7 @@ class TransientKeyFailureTest {
             close()
         }
         // Drain any flag left by an earlier run so the assertion below is about this one.
-        DatabaseFactory.consumeResetFlag(context)
+        OneShotFlag.DATABASE_RESET.consume(context)
 
         // The last byte belongs to the 128-bit GCM tag (AeadCipher: version | iv(12) | ct | tag).
         val blob = keyFile().readBytes()
@@ -142,7 +143,7 @@ class TransientKeyFailureTest {
             close()
         }
         // The user has to be told their data was reset — silence here is what the flag exists to prevent.
-        assertThat(DatabaseFactory.consumeResetFlag(context)).isTrue()
+        assertThat(OneShotFlag.DATABASE_RESET.consume(context)).isTrue()
     }
 
     /**
@@ -164,7 +165,7 @@ class TransientKeyFailureTest {
             openHelper.writableDatabase.execSQL(INSERT_CALENDAR)
             close()
         }
-        DatabaseFactory.consumeResetFlag(context)
+        OneShotFlag.DATABASE_RESET.consume(context)
         val dbFile = context.getDatabasePath(AppDatabase.DATABASE_NAME)
         val sizeBefore = dbFile.length()
 
@@ -173,7 +174,7 @@ class TransientKeyFailureTest {
         val outcome = runCatching { factory.build(context) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             outcome.getOrThrow().close()
-            assertThat(DatabaseFactory.consumeResetFlag(context)).isTrue()
+            assertThat(OneShotFlag.DATABASE_RESET.consume(context)).isTrue()
         } else {
             val failure = outcome.exceptionOrNull()
             assertThat(failure).isInstanceOf(DatabaseKeyManager.Failure::class.java)
@@ -181,7 +182,7 @@ class TransientKeyFailureTest {
             assertThat(dbFile.exists()).isTrue()
             assertThat(dbFile.length()).isEqualTo(sizeBefore)
             assertThat(KeystoreManager().containsAlias(KeystoreManager.ALIAS_DB_MASTER)).isFalse()
-            assertThat(DatabaseFactory.consumeResetFlag(context)).isFalse()
+            assertThat(OneShotFlag.DATABASE_RESET.consume(context)).isFalse()
         }
     }
 

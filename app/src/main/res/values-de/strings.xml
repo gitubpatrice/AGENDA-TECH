@@ -36,8 +36,34 @@
         <item quantity="one">%1$d wiederkehrender Termin folgt einer Regel, die Agenda Tech nicht nachbilden kann: Nur sein erstes Datum wurde importiert — oder er blieb unverändert, wenn Ihre Agenda ihn schon enthielt.</item>
         <item quantity="other">%1$d wiederkehrende Termine folgen einer Regel, die Agenda Tech nicht nachbilden kann: Nur ihr erstes Datum wurde importiert — oder sie blieben unverändert, wenn Ihre Agenda sie schon enthielt.</item>
     </plurals>
+    <string name="ics_export_failed">Die Kalenderdatei konnte nicht gespeichert werden</string>
     <string name="ics_error">Die Kalenderdatei konnte nicht gelesen werden</string>
     <string name="ics_import_too_many">Diese Datei enthält mehr Termine, als die App annimmt (höchstens %1$d). Teilen Sie sie auf und importieren Sie die Teile.</string>
+    <plurals name="import_cancelled">
+        <item quantity="one">%1$d abgesagter Termin wird ausgelassen.</item>
+        <item quantity="other">%1$d abgesagte Termine werden ausgelassen.</item>
+    </plurals>
+
+    <string name="incoming_file_title">Kalenderdatei</string>
+    <string name="incoming_file_target">Neue Termine kommen in den Kalender: %1$s</string>
+    <string name="incoming_file_same">Schon in Ihrer Agenda, unverändert.</string>
+    <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
+    <string name="incoming_file_replaces">Ersetzt: %1$s</string>
+    <string name="incoming_file_repeats">Wiederkehrender Termin</string>
+    <string name="incoming_file_empty">Diese Datei enthält keinen Termin zum Hinzufügen.</string>
+    <string name="incoming_file_add">Zur Agenda hinzufügen</string>
+    <string name="incoming_file_update">Agenda aktualisieren</string>
+    <string name="incoming_file_add_and_update">Hinzufügen und aktualisieren</string>
+    <string name="incoming_file_agenda_changed">Ihre Agenda hat sich geändert, seit diese Datei geöffnet wurde. Prüfen Sie die Liste noch einmal und bestätigen Sie dann.</string>
+    <plurals name="incoming_file_updates">
+        <item quantity="one">%1$d Termin Ihrer Agenda wird geändert.</item>
+        <item quantity="other">%1$d Termine Ihrer Agenda werden geändert.</item>
+    </plurals>
+    <plurals name="incoming_file_first_date_only">
+        <item quantity="one">%1$d wiederkehrender Termin folgt einer Regel, die Agenda Tech nicht nachbilden kann: Nur sein erstes Datum wird hinzugefügt — oder er bleibt unverändert, wenn Ihre Agenda ihn schon enthält.</item>
+        <item quantity="other">%1$d wiederkehrende Termine folgen einer Regel, die Agenda Tech nicht nachbilden kann: Nur ihr erstes Datum wird hinzugefügt — oder sie bleiben unverändert, wenn Ihre Agenda sie schon enthält.</item>
+    </plurals>
+    <string name="incoming_event_rule">Dieser Termin wiederholt sich nach einer Regel, die Agenda Tech nicht nachbilden kann: Nur das erste Datum ist eingetragen. Wählen Sie die Wiederholung bei Bedarf selbst.</string>
 
     <!-- Month view -->
     <string name="month_today">Heute</string>
@@ -397,7 +423,7 @@
     <string name="about_feat_reminders_label">Erinnerungen</string>
     <string name="about_feat_reminders_desc">Exakte Wecker, eigene Vorlaufzeit, Ihr eigener Klingelton. Nach einem Neustart wieder eingeplant.</string>
     <string name="about_feat_import_label">Import / Export</string>
-    <string name="about_feat_import_desc">Die Termine übernehmen, die schon auf diesem Telefon sind (Google, Exchange…), oder .ics-Dateien austauschen — alles offline.</string>
+    <string name="about_feat_import_desc">Die Termine übernehmen, die schon auf diesem Telefon sind (Google, Exchange…), oder .ics-Dateien austauschen, die sich auch aus einer E-Mail oder einer anderen App öffnen lassen — alles offline.</string>
     <string name="about_feat_widgets_label">Widgets für den Startbildschirm</string>
     <string name="about_feat_widgets_desc">Anstehende Termine und ein kompaktes Datumssymbol.</string>
     <string name="about_feat_lock_label">Sperre per PIN / Biometrie</string>

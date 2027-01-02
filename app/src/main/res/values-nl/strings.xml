@@ -40,8 +40,34 @@
         <item quantity="one">%1$d terugkerende afspraak volgt een regel die Agenda Tech niet kan toepassen: alleen de eerste datum is geïmporteerd, of de afspraak is ongewijzigd gebleven als die al in je agenda stond.</item>
         <item quantity="other">%1$d terugkerende afspraken volgen een regel die Agenda Tech niet kan toepassen: alleen hun eerste datum is geïmporteerd, of ze zijn ongewijzigd gebleven als ze al in je agenda stonden.</item>
     </plurals>
+    <string name="ics_export_failed">Het kalenderbestand kon niet worden opgeslagen</string>
     <string name="ics_error">Het kalenderbestand kon niet worden gelezen</string>
     <string name="ics_import_too_many">Dit bestand bevat meer afspraken dan de app accepteert (maximaal %1$d). Splits het en importeer de delen afzonderlijk.</string>
+    <plurals name="import_cancelled">
+        <item quantity="one">%1$d geannuleerde afspraak wordt weggelaten.</item>
+        <item quantity="other">%1$d geannuleerde afspraken worden weggelaten.</item>
+    </plurals>
+
+    <string name="incoming_file_title">Kalenderbestand</string>
+    <string name="incoming_file_target">Nieuwe afspraken komen in de kalender: %1$s</string>
+    <string name="incoming_file_same">Staat al in je agenda, ongewijzigd.</string>
+    <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
+    <string name="incoming_file_replaces">Vervangt: %1$s</string>
+    <string name="incoming_file_repeats">Terugkerende afspraak</string>
+    <string name="incoming_file_empty">Dit bestand bevat geen afspraak om toe te voegen.</string>
+    <string name="incoming_file_add">Aan de agenda toevoegen</string>
+    <string name="incoming_file_update">Agenda bijwerken</string>
+    <string name="incoming_file_add_and_update">Toevoegen en bijwerken</string>
+    <string name="incoming_file_agenda_changed">Je agenda is gewijzigd sinds dit bestand werd geopend. Controleer de lijst opnieuw en bevestig dan.</string>
+    <plurals name="incoming_file_updates">
+        <item quantity="one">%1$d afspraak in je agenda wordt gewijzigd.</item>
+        <item quantity="other">%1$d afspraken in je agenda worden gewijzigd.</item>
+    </plurals>
+    <plurals name="incoming_file_first_date_only">
+        <item quantity="one">%1$d terugkerende afspraak volgt een regel die Agenda Tech niet kan toepassen: alleen de eerste datum wordt toegevoegd, of de afspraak blijft ongewijzigd als die al in je agenda staat.</item>
+        <item quantity="other">%1$d terugkerende afspraken volgen een regel die Agenda Tech niet kan toepassen: alleen hun eerste datum wordt toegevoegd, of ze blijven ongewijzigd als ze al in je agenda staan.</item>
+    </plurals>
+    <string name="incoming_event_rule">Deze afspraak herhaalt zich volgens een regel die Agenda Tech niet kan toepassen: alleen de eerste datum is ingevuld. Kies zelf de herhaling als je die nodig hebt.</string>
 
     <!-- Month view -->
     <string name="month_today">Vandaag</string>
@@ -406,7 +432,7 @@
     <string name="about_feat_reminders_label">Herinneringen</string>
     <string name="about_feat_reminders_desc">Exacte alarmen, eigen tijdstip, je eigen beltoon. Opnieuw ingesteld na een herstart.</string>
     <string name="about_feat_import_label">Importeren / exporteren</string>
-    <string name="about_feat_import_desc">Kopieer de afspraken die al op deze telefoon staan (Google, Exchange…) of wissel .ics-bestanden uit — alles offline.</string>
+    <string name="about_feat_import_desc">Kopieer de afspraken die al op deze telefoon staan (Google, Exchange…) of wissel .ics-bestanden uit, die je ook vanuit een e-mail of een andere app opent — alles offline.</string>
     <string name="about_feat_widgets_label">Widgets voor het startscherm</string>
     <string name="about_feat_widgets_desc">Komende afspraken, en een compact datumicoon.</string>
     <string name="about_feat_lock_label">Vergrendeling met pincode / biometrie</string>

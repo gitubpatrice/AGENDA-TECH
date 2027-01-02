@@ -26,13 +26,14 @@ import java.time.format.DateTimeFormatter
  * not exported. Import is tolerant: unknown properties are ignored, lines are unfolded, and both
  * UTC (`…Z`), zoned (`TZID=`) and floating date-times are accepted.
  *
- * **`RECURRENCE-ID` n'est pas lu** (audit AG-14). Cette limite manquait à la liste ci-dessus, et son
- * absence coûtait plus qu'elle-même : en RFC 5545, un maître récurrent et chacune de ses occurrences
- * modifiées partagent leur `UID` et ne se distinguent QUE par cette propriété. Un fichier qui en
- * contient est donc lu comme N événements de même UID — ce que [ImportEventsUseCase] sait désormais
- * traiter sans écraser N-1 lignes, mais sans reconstituer la relation maître/dérogation pour autant.
- * Les occurrences modifiées arrivent comme des événements ordinaires. C'est visible et corrigeable à
- * la main ; le dire ici évite qu'on le redécouvre en croyant à un bug de l'import.
+ * **`RECURRENCE-ID`**: in RFC 5545 a series and each of its changed occurrences share their `UID`, and
+ * only this property tells them apart. The date it names is taken out of the series when the file holds
+ * it ([withoutReplacedDates]), so a moved occurrence is no longer shown twice, nor a cancelled one shown
+ * at all. Which row each of them updates, and the link between the two, is the import's business
+ * (`IcsImportPlanner`). `RANGE=THISANDFUTURE` is read as that one date.
+ *
+ * **Cancelled events** (`STATUS:CANCELLED`, `METHOD:CANCEL`) are marked, not dropped
+ * ([IcsEvent.cancelled]): the import has to say it left them out.
  *
  * The **line syntax** it is written in — folding, unfolding, TEXT escaping, parameter quoting,
  * splitting a content line — lives in [IcsLines]. This object owns only what a calendar means.
@@ -47,6 +48,8 @@ object IcsCodec {
      * Google or Thunderbird simply arrives as the yearly all-day event it already is.
      */
     private const val PROP_KIND = "X-AGENDA-TECH-KIND"
+
+    private const val PROP_METHOD = "METHOD"
 
     /** Durée d'un VEVENT horodaté dépourvu de DTEND et de DURATION (audit AG-1). */
     private const val DEFAULT_DURATION_MILLIS = 60L * 60 * 1000
@@ -89,7 +92,10 @@ object IcsCodec {
         out.appendContentLine("VERSION:2.0")
         out.appendContentLine("PRODID:$PRODID")
         out.appendContentLine("CALSCALE:GREGORIAN")
-        events.forEachIndexed { index, event -> appendVEvent(out, event, index, nowUtcMillis) }
+        val seriesByUid = events.filter { it.recurrence != null && it.replacesUtcMillis == null }.associateBy { it.uid }
+        events.forEachIndexed { index, event ->
+            appendVEvent(out, event, index, nowUtcMillis, seriesByUid[event.uid]?.takeIf { it !== event })
+        }
         out.append("END:VCALENDAR").append(IcsLines.CRLF)
         return out.toString()
     }
@@ -107,7 +113,8 @@ object IcsCodec {
         append(IcsLines.fold(line)).append(IcsLines.CRLF)
     }
 
-    private fun appendVEvent(out: StringBuilder, event: IcsEvent, index: Int, nowUtcMillis: Long) {
+    /** [series]: the one of the file that goes by the same UID, if any — then `RECURRENCE-ID` tells the two apart. */
+    private fun appendVEvent(out: StringBuilder, event: IcsEvent, index: Int, nowUtcMillis: Long, series: IcsEvent?) {
         out.appendContentLine("BEGIN:VEVENT")
         // Stable UID (FIAB-NEW-2): from the event's identity, not its position — so re-exporting an
         // evolving agenda keeps each event's UID and a later re-import updates instead of duplicating.
@@ -118,6 +125,10 @@ object IcsCodec {
         // carry whole VEVENTs the attacker wrote, under the user's name.
         out.appendContentLine("UID:${IcsLines.escapeText(uid)}")
         out.appendContentLine("DTSTAMP:${utcStamp(nowUtcMillis)}")
+        // Written the way the series writes its own dates, which is how a reader matches the two.
+        if (series != null) {
+            event.replacesUtcMillis?.let { out.appendContentLine(dateProperty("RECURRENCE-ID", it, series)) }
+        }
         out.appendContentLine(dateProperty("DTSTART", event.startUtcMillis, event))
         out.appendContentLine(dateProperty("DTEND", event.endUtcMillis, event))
         out.appendContentLine("SUMMARY:${IcsLines.escapeText(event.title)}")
@@ -205,25 +216,79 @@ object IcsCodec {
         val lines = IcsLines.unfold(text)
         val events = ArrayList<IcsEvent>()
         var current: MutableMap<String, MutableList<IcsProperty>>? = null
+        // `METHOD:CANCEL`, above the events, is how a mail says "this meeting is off" — often without
+        // repeating it on each of them. It holds for its own VCALENDAR: a file may chain several.
+        var callsOff = false
         for (line in lines) {
             when {
+                line == "BEGIN:VCALENDAR" -> callsOff = false
                 line == "BEGIN:VEVENT" -> current = LinkedHashMap()
                 line == "END:VEVENT" -> {
-                    current?.let { parseVEvent(it, defaultZone)?.let(events::add) }
+                    current?.let { parseVEvent(it, defaultZone, callsOff)?.let(events::add) }
                     current = null
                 }
                 current != null -> {
                     val property = IcsLines.parse(line) ?: continue
                     current.getOrPut(property.name) { ArrayList() } += property
                 }
+                line.startsWith(PROP_METHOD, ignoreCase = true) ->
+                    callsOff = IcsLines.parse(line)?.isSetTo(PROP_METHOD, "CANCEL") ?: callsOff
             }
         }
-        return events
+        return withoutReplacedDates(events)
     }
+
+    private fun IcsProperty.isSetTo(name: String, value: String): Boolean =
+        this.name == name && this.value.trim().equals(value, ignoreCase = true)
+
+    /**
+     * Takes out of each series the dates its changed occurrences stand for, as `EXDATE`s would, and drops
+     * the cancelled ones among them: they have said all they had to say. One whose series is not in the
+     * file is kept — moved, it is an event; cancelled, something the import leaves out and counts.
+     *
+     * A series pushed over [RecurrenceRule.MAX_EXDATES] is refused as [RRuleReader] refuses it.
+     */
+    private fun withoutReplacedDates(events: List<IcsEvent>): List<IcsEvent> {
+        val replaced = events.filter { it.uid != null && it.replacesUtcMillis != null }
+            .groupBy({ it.uid }, { it.replacesUtcMillis!! })
+        if (replaced.isEmpty()) return events
+        // One series per UID, the first: given to every one of thousands that share it, a few dates would fill
+        // the memory and the database from a small file (security review, 2027-01-02).
+        val series = events.filter { it.replacesUtcMillis == null && it.recurrence != null && it.uid != null }
+            .reversed().associateBy { it.uid }
+        return events.mapNotNull { event ->
+            val rule = event.recurrence
+            val dates = replaced[event.uid].orEmpty()
+            when {
+                event.replacesUtcMillis != null -> event.takeUnless { it.cancelled && it.uid in series }
+                rule == null || dates.isEmpty() || series[event.uid] !== event -> event
+                else -> {
+                    val exDates = (rule.exDatesUtcMillis + dates).distinct()
+                    if (exDates.size <= RecurrenceRule.MAX_EXDATES) {
+                        event.copy(recurrence = rule.copy(exDatesUtcMillis = exDates))
+                    } else {
+                        event.copy(recurrence = null, firstDateOnly = true)
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * An `RRULE` value received on its own, with no file around it: what another app sends with "add to
+     * calendar". Same reader, hence same answers, as an imported event that starts on [startDate].
+     */
+    internal fun readRule(value: String, startDate: LocalDate, zone: ZoneId): RRuleReading =
+        readRRule(value, startDate, exDateLines = emptyList(), defaultZone = zone)
 
     private fun Map<String, List<IcsProperty>>.first(name: String): IcsProperty? = this[name]?.firstOrNull()
 
-    private fun parseVEvent(props: Map<String, List<IcsProperty>>, defaultZone: ZoneId): IcsEvent? {
+    private fun parseVEvent(
+        props: Map<String, List<IcsProperty>>,
+        defaultZone: ZoneId,
+        callsOff: Boolean,
+    ): IcsEvent? {
+        val cancelled = callsOff || props.first("STATUS")?.isSetTo("STATUS", "CANCELLED") == true
         // SEC-ICS3 — an event with no usable title is dropped (matches the editor's non-blank rule).
         //
         // The FIRST USABLE line, not simply the first: external review pointed out that plain
@@ -234,7 +299,9 @@ object IcsCodec {
         val summary = props["SUMMARY"].orEmpty()
             .firstNotNullOfOrNull { property ->
                 sanitizeText(IcsLines.unescapeText(property.value)).takeIf { it.isNotBlank() }
-            } ?: return null
+            }
+            // A cancellation needs no title: what matters is which date it takes away.
+            ?: if (cancelled) "" else return null
         val dtStart = props.first("DTSTART") ?: return null
         val start = parseDateTime(dtStart, defaultZone) ?: return null
         val allDay = dtStart.params["VALUE"] == "DATE"
@@ -308,6 +375,8 @@ object IcsCodec {
             allDay = allDay,
             recurrence = (reading as? RRuleReading.Reproduced)?.rule,
             firstDateOnly = reading == RRuleReading.FirstDateOnly,
+            cancelled = cancelled,
+            replacesUtcMillis = props.first("RECURRENCE-ID")?.let { parseDateTime(it, defaultZone) },
             // Audit F2/F4 - UID bypassed the sanitiser every other imported string goes through.
             // Line breaks and control characters are dropped outright: never legitimate in a UID,
             // and they are the injection primitive.

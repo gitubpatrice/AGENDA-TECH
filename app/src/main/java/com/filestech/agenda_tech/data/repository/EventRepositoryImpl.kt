@@ -2,11 +2,14 @@ package com.filestech.agenda_tech.data.repository
 
 import androidx.room.withTransaction
 import com.filestech.agenda_tech.data.local.db.dao.EventDao
+import com.filestech.agenda_tech.data.local.db.entity.EventEntity
 import com.filestech.agenda_tech.core.di.IoDispatcher
 import com.filestech.agenda_tech.data.local.db.AppDatabase
 import com.filestech.agenda_tech.domain.ics.newIcsSourceUid
 import com.filestech.agenda_tech.domain.model.AgendaStats
 import com.filestech.agenda_tech.domain.model.Event
+import com.filestech.agenda_tech.domain.model.ImportBatch
+import com.filestech.agenda_tech.domain.model.RecurrenceRule
 import com.filestech.agenda_tech.domain.repository.EventRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -143,9 +146,50 @@ class EventRepositoryImpl @Inject constructor(
     }
 
     override suspend fun upsertAll(events: List<Event>) = withContext(io) {
+        dao.upsertAll(importedRows(events, System.currentTimeMillis()))
+    }
+
+    override suspend fun importAll(batch: ImportBatch) = withContext(io) {
+        val now = System.currentTimeMillis()
+        db.withTransaction {
+            val rows = importedRows(batch.events, now)
+            // The series first: an occurrence names its own by an id, which a new one has only once written.
+            val idOf = HashMap<Int, Long>()
+            batch.newSeriesOf.values.toSet().forEach { place -> idOf[place] = dao.upsert(rows[place]) }
+            rows.forEachIndexed { place, row ->
+                val newSeries = batch.newSeriesOf[place]?.let(idOf::getValue)
+                when {
+                    place in idOf -> Unit
+                    newSeries != null -> dao.upsert(row.copy(recurrenceParentId = newSeries))
+                    row.id == 0L && row.recurrenceParentId != null -> {
+                        val id = dao.upsert(row)
+                        db.reminderDao().getForEvent(row.recurrenceParentId).forEach {
+                            db.reminderDao().upsert(it.copy(id = 0L, eventId = id))
+                        }
+                    }
+                    else -> dao.upsert(row)
+                }
+            }
+            batch.excludedDates.forEach { (seriesId, dates) -> leaveOut(seriesId, dates, now) }
+        }
+    }
+
+    /**
+     * Read inside the transaction, like the other writes of a series. Past the most dates a rule may hold, the
+     * series is left as it is: its occurrence names the date it replaces, which is enough not to draw it twice.
+     */
+    private suspend fun leaveOut(seriesId: Long, dates: List<Long>, now: Long) {
+        val row = dao.getById(seriesId) ?: return
+        val series = row.toDomain()
+        val rule = series.recurrence ?: return
+        val excluded = (rule.exDatesUtcMillis + dates).distinct()
+        if (excluded.size == rule.exDatesUtcMillis.size || excluded.size > RecurrenceRule.MAX_EXDATES) return
+        dao.upsert(series.copy(recurrence = rule.copy(exDatesUtcMillis = excluded)).toEntity(row.createdAt, now))
+    }
+
+    private suspend fun importedRows(events: List<Event>, now: Long): List<EventEntity> {
         // Import path: write atomically. Events carrying an existing id (matched by source uid) are
         // updated in place — preserve their original createdAt; new rows get `now`. updatedAt is now.
-        val now = System.currentTimeMillis()
         val existingIds = events.mapNotNull { it.id.takeIf { id -> id != 0L } }
         val createdAtById = if (existingIds.isEmpty()) {
             emptyMap()
@@ -160,7 +204,7 @@ class EventRepositoryImpl @Inject constructor(
         } else {
             dao.placeDetailsByIds(existingIds).associateBy { it.id }
         }
-        val entities = events.map { event ->
+        return events.map { event ->
             val kept = placeById[event.id]
             val merged = if (kept == null) {
                 event
@@ -174,7 +218,6 @@ class EventRepositoryImpl @Inject constructor(
             }
             merged.toEntity(createdAt = createdAtById[event.id] ?: now, updatedAt = now)
         }
-        dao.upsertAll(entities)
     }
 
     override suspend fun withIcsIdentities(events: List<Event>): List<Event> = withContext(io) {

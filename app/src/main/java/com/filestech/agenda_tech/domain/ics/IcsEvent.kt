@@ -34,6 +34,17 @@ data class IcsEvent(
      * The import counts these to tell the user; the encoder ignores the field.
      */
     val firstDateOnly: Boolean = false,
+    /**
+     * Set by the decoder only: its author called the event off (`STATUS:CANCELLED`, or a file whose
+     * `METHOD` is `CANCEL`). Its [title] may be blank. The import leaves it out and says so.
+     */
+    val cancelled: Boolean = false,
+    /**
+     * The `RECURRENCE-ID`: the occurrence of the series of the same [uid] that this event stands for. The
+     * decoder has already taken that date out of the series, when the file holds it; the encoder writes it
+     * only beside that series.
+     */
+    val replacesUtcMillis: Long? = null,
 )
 
 /**
@@ -76,6 +87,7 @@ fun Event.toIcsEvent(): IcsEvent {
         recurrence = recurrence,
         uid = uid.removePrefix(ICS_SOURCE_PREFIX),
         kind = kind,
+        replacesUtcMillis = originalStartUtcMillis,
     )
 }
 

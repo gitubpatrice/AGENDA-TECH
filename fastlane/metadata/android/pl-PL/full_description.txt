@@ -14,7 +14,7 @@ Powstał po to, by twój kalendarz nie musiał istnieć nigdzie poza twoim telef
 <li>Zaszyfrowana kopia zapasowa – cały terminarz w pliku .atbak chronionym hasłem, tworzona ręcznie lub automatycznie, codziennie albo co tydzień (PBKDF2-HMAC-SHA256 z 600 000 iteracji + AES-256-GCM). Przechowuj ją gdziekolwiek, także w chmurze: bez twojego hasła pozostaje nieczytelna</li>
 <li>Wyszukiwanie – według tytułu, opisu, miejsca, adresu lub miasta; znaki diakrytyczne i wielkość liter nie mają znaczenia</li>
 <li>Import z kalendarza urządzenia – kopiuje to, co aplikacje kalendarza zsynchronizowały już na telefonie, korzystając wyłącznie z uprawnienia do odczytu i bez sieci</li>
-<li>Import / eksport .ics (RFC 5545) przez systemowy wybór plików</li>
+<li>Import / eksport .ics (RFC 5545) przez systemowy wybór plików lub z e-maila, z podglądem</li>
 <li>Opcjonalna blokada kodem PIN i biometrią</li>
 <li>Dwa widżety na ekran główny (nadchodzące wydarzenia, dzisiejsza data), ciemny motyw, po polsku, angielsku, francusku, niemiecku, włosku, hiszpańsku, portugalsku (Brazylia) i niderlandzku</li>
 </ul>

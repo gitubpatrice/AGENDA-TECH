@@ -7,9 +7,10 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.filestech.agenda_tech.ui.util.LocalAppNotices
 import com.filestech.agenda_tech.ui.util.openAppDetails
 import com.filestech.agenda_tech.ui.util.rememberAppResultLauncher
-import com.filestech.agenda_tech.ui.util.withFirstDateOnly
+import com.filestech.agenda_tech.ui.util.withImportNotes
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Box
@@ -118,8 +119,9 @@ fun DeviceImportScreen(
     // Import finished → report the outcome and return to Settings. A calendar that could not be read
     // or written is surfaced explicitly (audit C5) rather than being reported as "0 events imported".
     // Resources rather than LocalContext: a context read does not observe a configuration change,
-    // so after a language switch the toast would still be in the old one.
+    // so after a language switch the message would still be in the old one.
     val resources = LocalResources.current
+    val notices = LocalAppNotices.current
     LaunchedEffect(result, resources) {
         result?.let {
             // Audit SEC-6 — trois issues distinctes, trois messages. La troncature n'est ni un échec
@@ -136,11 +138,7 @@ fun DeviceImportScreen(
                 else -> resources.getQuantityString(R.plurals.device_import_done, it.events, it.events, it.calendars)
             }
 
-            android.widget.Toast.makeText(
-                context,
-                resources.withFirstDateOnly(message, it.firstDateOnly),
-                android.widget.Toast.LENGTH_LONG,
-            ).show()
+            notices.show(context, resources.withImportNotes(message, it.firstDateOnly, it.cancelled))
             viewModel.consumeResult()
             onBack()
         }
@@ -150,22 +148,14 @@ fun DeviceImportScreen(
     // echec muet laissait l'utilisateur devant un ecran qui ne repond plus et ne dit rien.
     LaunchedEffect(failed, resources) {
         if (failed) {
-            android.widget.Toast.makeText(
-                context,
-                resources.getString(R.string.device_import_failed),
-                android.widget.Toast.LENGTH_LONG,
-            ).show()
+            notices.show(context, resources.getString(R.string.device_import_failed))
             viewModel.consumeFailed()
         }
     }
 
     LaunchedEffect(cleared, resources) {
         if (cleared) {
-            android.widget.Toast.makeText(
-                context,
-                resources.getString(R.string.device_import_cleared),
-                android.widget.Toast.LENGTH_SHORT,
-            ).show()
+            notices.show(context, resources.getString(R.string.device_import_cleared))
             viewModel.consumeCleared()
         }
     }

@@ -112,6 +112,10 @@ from one app to another:
   sent, and nothing leaves if you don't tap
   anything. What that maps app then does with the information — an address search often goes over
   the internet — is governed by its own privacy policy.
+- **Adding from another app**: you can open a calendar file from another app (a mail, a file manager), or
+  choose "Add to calendar" there. The app then reads what that app hands over, on the phone, and shows
+  it to you: the events of the file, or a new event filled in. It is stored in your encrypted agenda only
+  if you confirm, and nothing is sent back to the other app.
 - **Sharing an event**: from the editor (⋮ menu), "Share as text…" or "Share .ics…" hands over the
   event **as it is saved** (title, date and times, the place in full, description; for a series, the
   whole series) to the app **you** pick in Android's share sheet. The app itself sends nothing. For

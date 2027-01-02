@@ -1,6 +1,7 @@
 package com.filestech.agenda_tech.ui.screens.editor
 
 import androidx.lifecycle.SavedStateHandle
+import com.filestech.agenda_tech.domain.incoming.EventDraft
 import com.filestech.agenda_tech.domain.model.Calendar
 import com.filestech.agenda_tech.domain.model.Event
 import com.filestech.agenda_tech.domain.model.RecurrenceRule
@@ -15,6 +16,8 @@ import com.filestech.agenda_tech.system.AgendaChangeNotifier
 import com.filestech.agenda_tech.system.DeletionUndo
 import com.filestech.agenda_tech.system.SharedFiles
 import com.filestech.agenda_tech.system.alarm.ReminderScheduler
+import com.filestech.agenda_tech.system.incoming.IncomingRequest
+import com.filestech.agenda_tech.system.incoming.IncomingRequests
 import com.filestech.agenda_tech.ui.navigation.Routes
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
@@ -75,8 +78,13 @@ internal abstract class EventEditorTestBase {
     protected fun viewModel(
         eventId: Long? = null,
         occurrenceStart: Long? = null,
+        draft: EventDraft? = null,
     ): EventEditorViewModel {
+        val requests = IncomingRequests()
+        draft?.let { requests.offer(IncomingRequest.NewEvent(it)) }
+        val request = requests.pending.value?.also(requests::onOpened)
         val args = buildMap<String, Any> {
+            request?.let { put(Routes.ARG_REQUEST, it.id) }
             eventId?.let { put(Routes.ARG_EVENT_ID, it) }
             occurrenceStart?.let { put(Routes.ARG_OCCURRENCE_START, it) }
         }
@@ -92,6 +100,7 @@ internal abstract class EventEditorTestBase {
             sharedFiles = sharedFiles,
             settingsRepository = settingsRepo,
             expander = RecurrenceExpander(),
+            incomingRequests = requests,
             savedStateHandle = SavedStateHandle(args),
         )
     }

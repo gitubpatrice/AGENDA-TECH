@@ -251,6 +251,23 @@ through no cleaning: a `U+202E` in a title reversed its reading in the month vie
 home-screen widget** and the reminder notification. The anti-Bidi cleaning and the length cap now
 apply to it as to the other two.
 
+- **What any app on the phone can send (1.7.0).** Two intents reach the main activity: `VIEW` on a calendar
+  file and `INSERT` of an event. Neither needs a permission, so both are read as hostile
+  (`IncomingIntents`), and **nothing is written before the user agrees**: a file is shown event by event
+  with an "Add" button, an event fills the editor and waits for "Save".
+  - Only `content://` of **another** app is opened. A `file://` path would be read with this app's own
+    rights, its private files included; so would its own `FileProvider`, under any user prefix (`0@…`).
+  - The file is read **after unlocking**, once, up to 5 MiB, and the text shown is the very text imported:
+    the other app cannot serve one file to the preview and another to the import.
+  - Texts go through the same anti-Bidi cleaning and length cap as any import; a date outside
+    1900–2100 is ignored, and a rule the app cannot reproduce is dropped and said. Extras that cannot be
+    unpacked drop the request, and the activity's intent is replaced before anything else can read it.
+  - **An event of the agenda is never replaced unseen**: the file chooses the identifier it names, so the
+    preview shows what each event would take the place of, and writes that plan or none — if the agenda
+    changed in between, it is shown again. A single occurrence can no longer overwrite its series.
+  - A source that never answers, or never ends, is given two minutes, on threads the database does not need.
+  - Such an intent **locks** the app if it arrives while a picker is open, like any other entry from
+    outside. The app answers nothing to the sender.
 - **A cap on the NUMBER of events (audit S12, v0.5.5).** The import caps were all in **bytes** —
   5 MiB for an `.ics`, 16 MiB for an `.atbak` — which bounds memory but not the number of rows written:
   5 MiB of minimal `VEVENT` blocks make about 87,000 events. `ImportLimits.MAX_EVENTS` gives one
