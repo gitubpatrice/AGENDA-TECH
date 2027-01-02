@@ -35,13 +35,11 @@ import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -89,8 +87,10 @@ import com.filestech.agenda_tech.domain.location.PlaceLabel
 import com.filestech.agenda_tech.domain.model.Weekday
 import com.filestech.agenda_tech.domain.share.EventShare
 import com.filestech.agenda_tech.ui.theme.BrandDanger
+import com.filestech.agenda_tech.ui.util.ChoiceChip
 import com.filestech.agenda_tech.ui.util.DatePickerModal
 import com.filestech.agenda_tech.ui.util.ColorSwatches
+import com.filestech.agenda_tech.ui.util.ValueButton
 import com.filestech.agenda_tech.ui.util.openMapLink
 import com.filestech.agenda_tech.ui.util.ReminderNotificationsBlockedNotice
 import com.filestech.agenda_tech.ui.util.SwitchLine
@@ -502,15 +502,15 @@ private fun EventEditorContent(
             val isBirthday = state.kind == EventKind.BIRTHDAY
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                FilterChip(
+                ChoiceChip(
+                    label = stringResource(R.string.editor_kind_event),
                     selected = !isBirthday,
                     onClick = { onKindChange(EventKind.NORMAL) },
-                    label = { Text(stringResource(R.string.editor_kind_event)) },
                 )
-                FilterChip(
+                ChoiceChip(
+                    label = stringResource(R.string.editor_kind_birthday),
                     selected = isBirthday,
                     onClick = { onKindChange(EventKind.BIRTHDAY) },
-                    label = { Text(stringResource(R.string.editor_kind_birthday)) },
                 )
             }
 
@@ -731,9 +731,9 @@ private fun DateTimeRow(
         Text(label, modifier = Modifier.weight(1f))
         // Together, so the time goes under the label with its date rather than alone.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onDateClick) { Text(dateText) }
+            ValueButton(text = dateText, onClick = onDateClick)
             if (showTime) {
-                OutlinedButton(onClick = onTimeClick) { Text(timeText) }
+                ValueButton(text = timeText, onClick = onTimeClick)
             }
         }
     }
@@ -908,14 +908,15 @@ private fun AdvancedRecurrenceSection(
             Text(intervalUnitLabel(context, freq, interval))
         }
 
-        // Weekly BYDAY chips.
+        // Weekly BYDAY chips. They wrap: on a phone 360 dp wide the seven do not fit, and Sunday was cut by
+        // the edge of the screen (seen on the S9, 2027-01-02).
         if (freq == RecurrenceFreq.WEEKLY) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Weekday.entries.forEach { weekday ->
-                    FilterChip(
+                    ChoiceChip(
+                        label = weekdayNarrow(weekday, locale),
                         selected = weekday in byWeekdays,
                         onClick = { onToggleWeekday(weekday) },
-                        label = { Text(weekdayNarrow(weekday, locale)) },
                     )
                 }
             }
@@ -973,9 +974,11 @@ private fun AdvancedRecurrenceSection(
                     label = stringResource(R.string.recurrence_end_on),
                     onSelect = { onEndChange(RecurrenceEnd.ON_DATE) },
                 )
-                OutlinedButton(onClick = onPickUntilDate, enabled = end == RecurrenceEnd.ON_DATE) {
-                    Text(formatDate(untilDate, locale))
-                }
+                ValueButton(
+                    text = formatDate(untilDate, locale),
+                    onClick = onPickUntilDate,
+                    enabled = end == RecurrenceEnd.ON_DATE,
+                )
             }
         }
     }
@@ -1164,10 +1167,10 @@ private fun CustomReminderDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     ReminderUnit.entries.forEach { entry ->
-                        FilterChip(
+                        ChoiceChip(
+                            label = stringResource(entry.labelRes),
                             selected = unit == entry,
                             onClick = { unit = entry },
-                            label = { Text(stringResource(entry.labelRes)) },
                         )
                     }
                 }

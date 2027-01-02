@@ -11,6 +11,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   arrows (#111, suggested by Zokii0).
 - **Text fields are outlined visibly in the dark theme**: 4.1:1 against the page instead of 1.55:1, the cause
   behind #108. The line between two weeks, in the month shown one row per day, takes the same grey.
+- **Date and time buttons, and the choices drawn as chips**, are outlined like the text fields, in both
+  themes: 4.1:1 instead of 1.2:1 in the dark one. The choice made is ringed in blue.
 - The store listing says what the two widgets show: upcoming events, and today's date the size of an icon.
 
 ### Fixed
@@ -26,6 +28,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   On a phone set to Serbian then English (US), Android hands the app the English it is translated into
   first, and the week started on Sunday. The phone's own locale is now read from Android's locale service,
   so a language chosen for the app alone (Android 13 and later) does not change the day either.
+- **Sunday can be picked on a narrow phone** in an event repeated every week: the days now wrap, where the
+  last one was cut by the edge of the screen.
 - **The clock and the icons of the status bar stay readable** when the app's theme is not the phone's (#115, by
   Zokii0): they followed the phone's theme, and were dark on dark with the app set to "Dark" on a light phone.
   They keep following the app when the phone turns dark or light while it is open.
