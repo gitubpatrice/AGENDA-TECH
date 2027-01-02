@@ -12,6 +12,7 @@
     android:targetCellHeight="4"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_loading"
+    android:previewImage="@drawable/widget_preview_month"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
     android:description="@string/widget_month_description" />

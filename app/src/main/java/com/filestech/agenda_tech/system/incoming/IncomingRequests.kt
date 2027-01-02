@@ -15,8 +15,8 @@ sealed interface IncomingRequest {
     /** A calendar file to open. */
     data class CalendarFile(val uri: Uri) : IncomingRequest
 
-    /** An event to fill the editor with. */
-    data class NewEvent(val draft: EventDraft) : IncomingRequest
+    /** An event to fill the editor with, as it was sent: the editor keeps it, to fill its form again after the process died. */
+    data class NewEvent(val sent: EventDraft.Raw) : IncomingRequest
 
     /** A day to look at: one tapped in the month widget. */
     data class OpenDay(val date: LocalDate) : IncomingRequest

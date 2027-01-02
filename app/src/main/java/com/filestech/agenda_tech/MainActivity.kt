@@ -65,8 +65,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import java.time.LocalDate
-import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Provider
 
@@ -450,8 +448,7 @@ class MainActivity : FragmentActivity() {
      * the lock lets them. Nothing is read from the file here, and nothing is ever written without the user.
      */
     private fun receive(intent: Intent?) {
-        val zone = ZoneId.systemDefault()
-        intent?.let { IncomingIntents.read(it, packageName, zone, LocalDate.now(zone)) }?.let(incomingRequests::offer)
+        intent?.let { IncomingIntents.read(it, packageName) }?.let(incomingRequests::offer)
     }
 
     override fun onStop() {

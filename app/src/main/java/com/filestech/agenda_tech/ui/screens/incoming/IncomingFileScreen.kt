@@ -199,7 +199,7 @@ private fun IncomingEventRow(item: ImportEventsUseCase.Item, calendar: Calendar?
 
 /**
  * What the agenda shows today in the place of [item]: its title, its day and hours, its place when the file
- * changes it — and that it repeats, when the file makes one event of a whole series.
+ * changes it — and that it repeats, when the file makes one event of a whole series or changes its dates.
  */
 @Composable
 private fun beforeLine(item: ImportEventsUseCase.Item, before: ShareSource): String = buildList {
@@ -209,6 +209,7 @@ private fun beforeLine(item: ImportEventsUseCase.Item, before: ShareSource): Str
     if (before.event.isRecurring && before.event.id == item.event.id && !item.event.isRecurring) {
         add(stringResource(R.string.incoming_file_repeats))
     }
+    if (item.repeatsDifferently) add(stringResource(R.string.incoming_file_other_dates))
 }.joinToString(" · ")
 
 @Composable

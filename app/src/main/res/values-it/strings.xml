@@ -54,6 +54,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Sostituisce: %1$s</string>
     <string name="incoming_file_repeats">Evento ricorrente</string>
+    <string name="incoming_file_other_dates">si ripete in altre date</string>
     <string name="incoming_file_empty">Questo file non contiene eventi da aggiungere.</string>
     <string name="incoming_file_add">Aggiungi all\'agenda</string>
     <string name="incoming_file_update">Aggiorna l\'agenda</string>

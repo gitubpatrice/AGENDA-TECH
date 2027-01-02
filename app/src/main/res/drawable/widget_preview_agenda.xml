@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget of the next events, in the list of widgets: without it the three of them are the
+     same icon under the same name, and nothing tells which is which (seen on Android 10). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="120dp"
+    android:viewportWidth="180"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="@color/widget_background"
+        android:pathData="M0,50V13a13,13 0,0 1,13 -13H167a13,13 0,0 1,13 13V50z" />
+    <path
+        android:fillColor="@color/widget_events_background"
+        android:pathData="M0,50H180V107a13,13 0,0 1,-13 13H13a13,13 0,0 1,-13 -13z" />
+    <path
+        android:pathData="M16,15.2L20,12V28M24.8,12h8L27.52,28"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16.5,36h65a2.5,2.5 0,0 1,0 5h-65a2.5,2.5 0,0 1,0 -5z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16.5,60h41a2.5,2.5 0,0 1,0 5h-41a2.5,2.5 0,0 1,0 -5z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.8"
+        android:pathData="M16.5,74h19a2.5,2.5 0,0 1,0 5h-19a2.5,2.5 0,0 1,0 -5zM52.5,74h83a2.5,2.5 0,0 1,0 5h-83a2.5,2.5 0,0 1,0 -5zM16.5,88h19a2.5,2.5 0,0 1,0 5h-19a2.5,2.5 0,0 1,0 -5zM52.5,88h59a2.5,2.5 0,0 1,0 5h-59a2.5,2.5 0,0 1,0 -5zM16.5,102h19a2.5,2.5 0,0 1,0 5h-19a2.5,2.5 0,0 1,0 -5zM52.5,102h95a2.5,2.5 0,0 1,0 5h-95a2.5,2.5 0,0 1,0 -5z" />
+</vector>

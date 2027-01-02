@@ -9,6 +9,7 @@ import android.text.SpannableString
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.filestech.agenda_tech.MainActivity
+import com.filestech.agenda_tech.domain.incoming.EventDraft
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,13 +26,13 @@ class IncomingIntentsTest {
     private val zone = ZoneId.of("UTC")
     private val today = LocalDate.of(2027, 1, 10)
 
-    private fun read(intent: Intent) = IncomingIntents.read(intent, context.packageName, zone, today)
+    private fun read(intent: Intent) = IncomingIntents.read(intent, context.packageName)
 
     private fun view(uri: String) = Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(uri), "text/calendar")
 
     private fun insert() = Intent(Intent.ACTION_INSERT).setType("vnd.android.cursor.item/event")
 
-    private fun draftOf(intent: Intent) = (read(intent) as IncomingRequest.NewEvent).draft
+    private fun draftOf(intent: Intent) = EventDraft.of((read(intent) as IncomingRequest.NewEvent).sent, zone, today)
 
     @Test
     fun aFileOfAnotherAppIsARequest() {
@@ -114,7 +115,7 @@ class IncomingIntentsTest {
 
         // Dropped or read without the culprit, depending on the Android version: both are fine, a throw is not.
         val request = read(received)
-        assertThat(request == null || (request as IncomingRequest.NewEvent).draft.title == "Concert").isTrue()
+        assertThat(request == null || (request as IncomingRequest.NewEvent).sent.title == "Concert").isTrue()
     }
 
     @Test

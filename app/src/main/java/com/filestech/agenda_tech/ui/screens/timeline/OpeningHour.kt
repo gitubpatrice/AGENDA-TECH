@@ -41,7 +41,12 @@ internal fun rememberHoursScroll(days: List<DayTimelineData>): ScrollState {
     val hourHeight = with(LocalDensity.current) { HOUR_HEIGHT.toPx() }
     val target = openingMinute(days)
     val known = days.any { it.positioned.isNotEmpty() } || days.singleOrNull()?.isToday == true
-    LaunchedEffect(target, known) {
+    // By its middle: the first day of the week can still shift by one once the settings are read.
+    val shown = days[days.size / 2].date.toEpochDay()
+    val opened = rememberSaveable { shown }
+    LaunchedEffect(target, known, shown) {
+        // Another day or week, with nothing on the first one to place the hours on: they stay all the same.
+        if (days.none { it.date.toEpochDay() == opened }) placed = true
         if (!placed) {
             scroll.scrollTo((hourHeight * target / 60).toInt())
             placed = known

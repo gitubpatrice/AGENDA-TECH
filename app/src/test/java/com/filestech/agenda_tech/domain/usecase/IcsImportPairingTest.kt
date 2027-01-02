@@ -1,7 +1,7 @@
 package com.filestech.agenda_tech.domain.usecase
 
 import com.filestech.agenda_tech.domain.ics.IcsCodec
-import com.filestech.agenda_tech.domain.ics.toIcsEvent
+import com.filestech.agenda_tech.domain.ics.toIcsEvents
 import com.filestech.agenda_tech.domain.model.Calendar
 import com.filestech.agenda_tech.domain.model.CalendarColor
 import com.filestech.agenda_tech.domain.model.Event
@@ -269,11 +269,58 @@ class IcsImportPairingTest {
         assertThat(shown()).containsExactly("01-03T23 Garde", "01-05T23 Garde", "01-09T23 Garde, moved").inOrder()
     }
 
+    /** The mail comes once the phone has left the zone the series was made in: a date is a date. */
+    @Test
+    fun `an all-day occurrence finds its series from another zone`() = runTest {
+        val montreal = "America/Montreal"
+        import(vevent("UID:s", "SUMMARY:Garde", "DTSTART;VALUE=DATE:20270104", "RRULE:FREQ=DAILY;COUNT=3"))
+        val mail = file(vevent("UID:s", "RECURRENCE-ID;VALUE=DATE:20270105", "SUMMARY:Garde, moved", "DTSTART;VALUE=DATE:20270110"))
+
+        val item = importFile.preview(mail, montreal).items.single()
+        importFile(mail, montreal)
+
+        // Midnight in Paris, where the series is counted: the 5th.
+        assertThat(item.before?.startUtcMillis).isEqualTo(at("2027-01-04T23:00:00Z"))
+        assertThat(shown()).containsExactly("01-03T23 Garde", "01-05T23 Garde", "01-10T05 Garde, moved").inOrder()
+        // The second time it is that occurrence, not one more.
+        assertThat(importFile.preview(mail, montreal).items.single().isUnchanged).isTrue()
+    }
+
+    @Test
+    fun `a whole all-day series read again from another zone keeps one of each`() = runTest {
+        val whole = arrayOf(
+            vevent("UID:s", "SUMMARY:Garde", "DTSTART;VALUE=DATE:20270104", "RRULE:FREQ=DAILY;COUNT=3"),
+            vevent("UID:s", "RECURRENCE-ID;VALUE=DATE:20270105", "SUMMARY:Garde, moved", "DTSTART;VALUE=DATE:20270110"),
+        )
+        import(*whole)
+
+        importFile(file(*whole), "America/Montreal")
+
+        assertThat(events.rows).hasSize(2)
+        assertThat(shown()).containsExactly("01-04T05 Garde", "01-06T05 Garde", "01-10T05 Garde, moved").inOrder()
+    }
+
+    @Test
+    fun `a series that changes dates says so, and only then`() = runTest {
+        import(series(rule = "FREQ=WEEKLY"))
+        suspend fun differs(vararg parts: String) = importFile.preview(file(*parts), ZONE).items.first().repeatsDifferently
+
+        assertThat(differs(series(rule = "FREQ=WEEKLY"))).isFalse()
+        assertThat(differs(series(title = "Cours de yoga", rule = "FREQ=WEEKLY"))).isFalse()
+        assertThat(differs(series(rule = "FREQ=WEEKLY;COUNT=1"))).isTrue()
+        assertThat(differs(series(rule = "FREQ=WEEKLY;UNTIL=20270118T090000Z"))).isTrue()
+        assertThat(differs(series(rule = "FREQ=MONTHLY"))).isTrue()
+        // One date called off, in the file that holds the series: the count of cancelled events leaves it out.
+        assertThat(differs(series(rule = "FREQ=WEEKLY"), moved("20270111", "20270111T09", extra = arrayOf("STATUS:CANCELLED")))).isTrue()
+        // An occurrence alone is not its series.
+        assertThat(differs(moved("20270111", "20270112T14"))).isFalse()
+    }
+
     @Test
     fun `an occurrence exported beside its series comes back as one`() = runTest {
         import(series(), moved("20270111", "20270112T14"))
         val before = events.rows.toMap()
-        val exported = IcsCodec.encode(events.getAll().map { it.toIcsEvent() }, nowUtcMillis = 0)
+        val exported = IcsCodec.encode(events.getAll().toIcsEvents(), nowUtcMillis = 0)
 
         assertThat(exported).contains("RECURRENCE-ID")
         val preview = importFile.preview(exported, ZONE)

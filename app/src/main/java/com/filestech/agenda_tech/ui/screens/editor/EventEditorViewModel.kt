@@ -82,10 +82,8 @@ class EventEditorViewModel @Inject constructor(
     private val occurrenceStart: Long = savedStateHandle.get<Long>(Routes.ARG_OCCURRENCE_START) ?: NO_OCCURRENCE
 
     /** What another app asks to add, when that is what opened the editor. */
-    private val draft: EventDraft? = savedStateHandle.get<Long>(Routes.ARG_REQUEST)
-        ?.let(incomingRequests::claim)
-        ?.let { it as? IncomingRequest.NewEvent }
-        ?.draft
+    private val draft: EventDraft? = sentEvent(incomingRequests, savedStateHandle)
+        ?.let { EventDraft.of(it, zone, LocalDate.now(zone)) }
 
     // Populated when editing an existing event so save/delete can preserve override links or
     // decide whether a scope prompt (this occurrence / whole series) is needed.
@@ -836,8 +834,21 @@ class EventEditorViewModel @Inject constructor(
     }
 }
 
-// Two helpers that need nothing of the ViewModel's own, kept beside it rather than in it: the class sits
+// Helpers that need nothing of the ViewModel's own, kept beside it rather than in it: the class sits
 // at the size detekt allows (TooManyFunctions), and a pure function of the form reads as one here.
+
+/**
+ * A request is given once, and does not survive the process; the form it filled came back empty, dated
+ * today, when Android closed the app behind a look at the mail. So what was sent is kept with the screen.
+ */
+private fun sentEvent(requests: IncomingRequests, saved: SavedStateHandle): EventDraft.Raw? {
+    val request = saved.get<Long>(Routes.ARG_REQUEST)?.let(requests::claim) as? IncomingRequest.NewEvent
+    request?.let { saved[KEY_SENT_EVENT] = it.sent.toSaved() }
+    return request?.sent ?: saved.get<ArrayList<String?>>(KEY_SENT_EVENT)?.let(EventDraft.Raw::ofSaved)
+}
+
+/** What another app sent, in the saved state of the screen it opened. */
+private const val KEY_SENT_EVENT = "sentEvent"
 
 private fun defaultCalendarId(calendars: List<Calendar>): Long =
     (calendars.firstOrNull { it.isDefault } ?: calendars.firstOrNull())?.id ?: 0L

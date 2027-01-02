@@ -54,6 +54,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Vervangt: %1$s</string>
     <string name="incoming_file_repeats">Terugkerende afspraak</string>
+    <string name="incoming_file_other_dates">herhaalt zich op andere data</string>
     <string name="incoming_file_empty">Dit bestand bevat geen afspraak om toe te voegen.</string>
     <string name="incoming_file_add">Aan de agenda toevoegen</string>
     <string name="incoming_file_update">Agenda bijwerken</string>

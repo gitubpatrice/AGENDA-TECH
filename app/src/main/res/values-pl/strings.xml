@@ -61,6 +61,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Zastępuje: %1$s</string>
     <string name="incoming_file_repeats">Wydarzenie cykliczne</string>
+    <string name="incoming_file_other_dates">powtarza się w innych dniach</string>
     <string name="incoming_file_empty">Ten plik nie zawiera wydarzeń do dodania.</string>
     <string name="incoming_file_add">Dodaj do terminarza</string>
     <string name="incoming_file_update">Zaktualizuj terminarz</string>

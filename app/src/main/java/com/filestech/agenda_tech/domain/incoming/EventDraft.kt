@@ -39,7 +39,24 @@ data class EventDraft(
         val endMillis: Long? = null,
         val allDay: Boolean = false,
         val rrule: String? = null,
-    )
+    ) {
+        /** As plain texts, the one shape a saved state gives back whatever became of this class since. */
+        fun toSaved(): ArrayList<String?> = arrayListOf(
+            title, description, location, beginMillis?.toString(), endMillis?.toString(), allDay.toString(), rrule,
+        )
+
+        companion object {
+            fun ofSaved(saved: List<String?>): Raw = Raw(
+                title = saved.getOrNull(0),
+                description = saved.getOrNull(1),
+                location = saved.getOrNull(2),
+                beginMillis = saved.getOrNull(3)?.toLongOrNull(),
+                endMillis = saved.getOrNull(4)?.toLongOrNull(),
+                allDay = saved.getOrNull(5).toBoolean(),
+                rrule = saved.getOrNull(6),
+            )
+        }
+    }
 
     companion object {
         /** A new event with no time of its own starts at 9. */

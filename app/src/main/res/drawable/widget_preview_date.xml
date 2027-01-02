@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The date widget, in the list of widgets: without it the three of them are the
+     same icon under the same name, and nothing tells which is which (seen on Android 10). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+    <path
+        android:fillColor="@color/widget_background"
+        android:pathData="M8,0H52a8,8 0,0 1,8 8V52a8,8 0,0 1,-8 8H8a8,8 0,0 1,-8 -8V8a8,8 0,0 1,8 -8z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M22,9h16a2,2 0,0 1,0 4h-16a2,2 0,0 1,0 -4zM22,47h16a2,2 0,0 1,0 4h-16a2,2 0,0 1,0 -4z" />
+    <path
+        android:pathData="M20,24L25,20V40M31,20h10L34.4,40"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

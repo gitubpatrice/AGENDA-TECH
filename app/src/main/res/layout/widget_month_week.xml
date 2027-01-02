@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A week of the month widget: a number and its dots, seven times. Filled by weekViews (MonthWidget.kt).
+     What lint is told to leave: the day says what its dots mean, and dots drawn by the number itself would be
+     inside today's disc. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    tools:ignore="ContentDescription,UseCompoundDrawables">
+
+    <LinearLayout
+        android:id="@+id/widget_month_day_1"
+        style="@style/Widget.AgendaTech.MonthDay">
+
+        <TextView
+            android:id="@+id/widget_month_number_1"
+            style="@style/Widget.AgendaTech.MonthDay.Number" />
+
+        <ImageView
+            android:id="@+id/widget_month_dots_1"
+            style="@style/Widget.AgendaTech.MonthDay.Dots" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_month_day_2"
+        style="@style/Widget.AgendaTech.MonthDay">
+
+        <TextView
+            android:id="@+id/widget_month_number_2"
+            style="@style/Widget.AgendaTech.MonthDay.Number" />
+
+        <ImageView
+            android:id="@+id/widget_month_dots_2"
+            style="@style/Widget.AgendaTech.MonthDay.Dots" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_month_day_3"
+        style="@style/Widget.AgendaTech.MonthDay">
+
+        <TextView
+            android:id="@+id/widget_month_number_3"
+            style="@style/Widget.AgendaTech.MonthDay.Number" />
+
+        <ImageView
+            android:id="@+id/widget_month_dots_3"
+            style="@style/Widget.AgendaTech.MonthDay.Dots" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_month_day_4"
+        style="@style/Widget.AgendaTech.MonthDay">
+
+        <TextView
+            android:id="@+id/widget_month_number_4"
+            style="@style/Widget.AgendaTech.MonthDay.Number" />
+
+        <ImageView
+            android:id="@+id/widget_month_dots_4"
+            style="@style/Widget.AgendaTech.MonthDay.Dots" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_month_day_5"
+        style="@style/Widget.AgendaTech.MonthDay">
+
+        <TextView
+            android:id="@+id/widget_month_number_5"
+            style="@style/Widget.AgendaTech.MonthDay.Number" />
+
+        <ImageView
+            android:id="@+id/widget_month_dots_5"
+            style="@style/Widget.AgendaTech.MonthDay.Dots" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_month_day_6"
+        style="@style/Widget.AgendaTech.MonthDay">
+
+        <TextView
+            android:id="@+id/widget_month_number_6"
+            style="@style/Widget.AgendaTech.MonthDay.Number" />
+
+        <ImageView
+            android:id="@+id/widget_month_dots_6"
+            style="@style/Widget.AgendaTech.MonthDay.Dots" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_month_day_7"
+        style="@style/Widget.AgendaTech.MonthDay">
+
+        <TextView
+            android:id="@+id/widget_month_number_7"
+            style="@style/Widget.AgendaTech.MonthDay.Number" />
+
+        <ImageView
+            android:id="@+id/widget_month_dots_7"
+            style="@style/Widget.AgendaTech.MonthDay.Dots" />
+    </LinearLayout>
+</LinearLayout>

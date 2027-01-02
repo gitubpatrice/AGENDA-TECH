@@ -18,6 +18,7 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ### Changed
 
+- **Each widget shows what it looks like in the phone's list of widgets**, where all of them were the app's icon.
 - **The day and week views open where there is something to see**: today on the current hour, another day or a
   week on its first event. They opened on midnight, an evening appointment out of sight.
 - **"Today" looks like a button** in the month, week and day views, instead of plain blue text between the
@@ -38,7 +39,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 - **A file that holds one occurrence of a series no longer overwrites the whole series.** "The meeting of the
   11th moves to the 12th", sent by mail, turned the series of the agenda into that single event. The
   occurrence now joins its series, with its reminders, and takes the place of that one date. The export
-  writes `RECURRENCE-ID` too, so a changed occurrence comes back as one.
+  writes `RECURRENCE-ID` too, so an occurrence changed here or elsewhere comes back as one. Except for a series
+  copied from the phone's calendar, which no file can name: the occurrence is added beside it.
 - **An occurrence deleted from an all-day series in the phone's calendar** is now deleted from the imported
   one too.
 - **An imported event deleted in the app no longer comes back at the next import** from the device calendar

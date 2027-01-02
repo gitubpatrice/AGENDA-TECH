@@ -92,6 +92,23 @@ fun Event.toIcsEvent(): IcsEvent {
 }
 
 /**
+ * These events as one file holds them: a changed occurrence goes by the identifier of its series, which is how
+ * iCalendar ties the two (`RECURRENCE-ID`). On its own row it has another, or none: two rows sharing one would
+ * fight over it at the next import. Written with that one, it arrived elsewhere as an event of its own.
+ *
+ * Not under a series copied from the phone's calendar: no import recognises its identifier
+ * (`IcsImportPlanner.uidsRecognised`), and the occurrence would come back as a copy too.
+ */
+fun List<Event>.toIcsEvents(): List<IcsEvent> {
+    val uidOfSeries = filter { it.isRecurring && it.sourceUid?.startsWith(ICS_SOURCE_PREFIX) == true }
+        .associate { it.id to it.toIcsEvent().uid }
+    return map { event ->
+        val own = event.toIcsEvent()
+        event.recurrenceParentId?.let(uidOfSeries::get)?.let { own.copy(uid = it) } ?: own
+    }
+}
+
+/**
  * This row, rewritten with what [file] says about it — and only that.
  *
  * A re-import updates the event the agenda already holds. Its calendar, its colour, the place details

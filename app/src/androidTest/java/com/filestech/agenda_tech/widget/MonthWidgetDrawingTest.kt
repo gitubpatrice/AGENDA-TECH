@@ -6,6 +6,7 @@ import android.os.Parcel
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.RemoteViews
 import android.widget.TextView
 import androidx.compose.ui.unit.DpSize
@@ -52,7 +53,13 @@ class MonthWidgetDrawingTest {
         },
     )
 
-    private fun remoteViews(context: Context, language: String, size: DpSize): RemoteViews = runBlocking {
+    private fun remoteViews(
+        context: Context,
+        language: String,
+        size: DpSize,
+        today: LocalDate = this.today,
+        events: Map<LocalDate, Int> = this.events,
+    ): RemoteViews = runBlocking {
         Drawn(monthWidgetData(today, DayOfWeek.MONDAY, events, Locale.forLanguageTag(language))).compose(context, size = size)
     }
 
@@ -71,12 +78,15 @@ class MonthWidgetDrawingTest {
         return drawn
     }
 
-    private fun textsOf(view: View): List<TextView> = when {
+    private fun shownIn(view: View): List<View> = when {
         view.visibility != View.VISIBLE -> emptyList()
-        view is TextView -> listOf(view)
-        view is ViewGroup -> (0 until view.childCount).flatMap { textsOf(view.getChildAt(it)) }
-        else -> emptyList()
+        view is ViewGroup -> listOf(view) + (0 until view.childCount).flatMap { shownIn(view.getChildAt(it)) }
+        else -> listOf(view)
     }
+
+    /** Glance has images of its own, for the backgrounds. */
+    private fun dotsIn(shown: List<View>): List<ImageView> = shown.filterIsInstance<ImageView>()
+        .filter { it.drawable != null && app.resources.getResourceEntryName(it.id).startsWith("widget_month_dots") }
 
     private fun assertWhole(text: TextView, where: String) {
         val said = "\"${text.text}\" in $where"
@@ -84,7 +94,11 @@ class MonthWidgetDrawingTest {
         assertWithMessage("$said: on one line, to its end").that(layout.getLineEnd(0)).isEqualTo(text.text.length)
         assertWithMessage("$said: width").that(layout.getLineWidth(0)).isAtMost(text.width + 1f)
         assertWithMessage("$said: height").that(layout.getLineBottom(0)).isAtMost(text.height + 1)
-        var child: View = text
+        assertInside(text, said)
+    }
+
+    private fun assertInside(view: View, said: String) {
+        var child = view
         while (child.parent is View) {
             val parent = child.parent as View
             assertWithMessage("$said: bottom").that(child.bottom).isAtMost(parent.height + 1)
@@ -99,7 +113,8 @@ class MonthWidgetDrawingTest {
             SIZES.forEach { size ->
                 listOf(1f, 2f).forEach { scale ->
                     val context = contextOf(language, scale)
-                    val texts = textsOf(draw(context, remoteViews(context, language, size), size))
+                    val shown = shownIn(draw(context, remoteViews(context, language, size), size))
+                    val texts = shown.filterIsInstance<TextView>()
                     val where = "$language, $size, text x$scale"
 
                     // The title, seven weekdays, and every day of the month.
@@ -107,9 +122,45 @@ class MonthWidgetDrawingTest {
                     assertWithMessage(where).that(texts.takeLast(31).map { it.text.toString() })
                         .isEqualTo((1..31).map(Int::toString))
                     texts.forEach { assertWhole(it, where) }
+
+                    val dots = dotsIn(shown)
+                    assertWithMessage("dots, $where").that(dots).hasSize(events.size)
+                    dots.forEach { assertInside(it, "dots, $where") }
                 }
             }
         }
+    }
+
+    @Test
+    fun everyDayIsTappedAndSaysWhatItHolds() {
+        val context = contextOf("en", 1f)
+        val days = shownIn(draw(context, remoteViews(context, "en", SIZES.first()), SIZES.first()))
+            .filter { it.hasOnClickListeners() && it.contentDescription != null }
+            .map { it.contentDescription.toString() }
+
+        assertThat(days).hasSize(31)
+        assertThat(days.first()).isEqualTo("Saturday, August 1, 2026")
+        assertThat(days.takeLast(3).map { it.substringAfterLast(", ") }).isEqualTo(listOf("9 events", "2 events", "1 event"))
+    }
+
+    /** From Android 12 the launcher writes the new drawing over the one it holds: two months of five weeks. */
+    @Test
+    fun aDrawingLeavesNothingOfTheOneBefore() {
+        val context = contextOf("en", 1f)
+        val size = SIZES.first()
+        val first = LocalDate.of(2026, 9, 3)
+        val before = remoteViews(context, "en", size, first, mapOf(first to 1, first.plusDays(1) to 2))
+        val next = LocalDate.of(2026, 10, 1).let { remoteViews(context, "en", size, it, mapOf(it.plusDays(9) to 3)) }
+
+        fun looks(host: View): List<String> {
+            val shown = shownIn(host)
+            return shown.filterIsInstance<TextView>().map { "${it.text} ${it.currentTextColor}" } +
+                dotsIn(shown).map { "dots of " + (it.parent as View).contentDescription }
+        }
+        val host = draw(context, before, size) as ViewGroup
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { next.reapply(context, host.getChildAt(0)) }
+
+        assertThat(looks(host)).isEqualTo(looks(draw(context, next, size)))
     }
 
     /** Every binder call of the process shares one megabyte; a widget over it is a grey rectangle. */
@@ -119,7 +170,7 @@ class MonthWidgetDrawingTest {
         try {
             remoteViews(app, "en", SIZES.first()).writeToParcel(parcel, 0)
             // On Android 8 to 11 two of them travel together, upright and on its side.
-            assertThat(parcel.dataSize() * 2).isLessThan(300_000)
+            assertThat(parcel.dataSize() * 2).isLessThan(100_000)
         } finally {
             parcel.recycle()
         }
