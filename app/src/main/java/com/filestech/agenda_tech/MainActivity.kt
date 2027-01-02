@@ -4,16 +4,21 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.res.Configuration
+import android.content.res.Resources
+import android.graphics.Color
 import android.os.Bundle
 import android.os.PowerManager
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -183,6 +188,35 @@ class MainActivity : FragmentActivity() {
      */
     private var startupFailure by mutableStateOf(false)
 
+    /**
+     * Whether the theme on screen is the dark one; `null` until the first composition, when only the
+     * phone's theme is known. Read by [drawSystemBars].
+     */
+    private var darkThemeShown: Boolean? = null
+
+    /**
+     * Draws behind the status and navigation bars, with icons that stand out on the theme the APP
+     * shows. Left to its default, `enableEdgeToEdge` looks at the PHONE's theme: with the app dark and
+     * the phone light, the clock and the notification icons came out dark on a dark screen.
+     *
+     * The answer is read from [darkThemeShown] each time, never captured. `enableEdgeToEdge` applies
+     * the styles of its FIRST call again at every configuration change, and a later call does not
+     * replace them: with the defaults in [onCreate], the phone turning dark or light while the app was
+     * open undid the correction (measured on Android 14, androidx.activity 1.13.0).
+     */
+    private fun drawSystemBars() {
+        val isDark = { resources: Resources -> darkThemeShown ?: resources.configuration.isNight() }
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT, isDark),
+            // The library's own default scrims, which it keeps private.
+            navigationBarStyle = SystemBarStyle.auto(
+                Color.argb(0xe6, 0xFF, 0xFF, 0xFF),
+                Color.argb(0x80, 0x1b, 0x1b, 0x1b),
+                isDark,
+            ),
+        )
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // A startup failure lifts the splash by itself: the lock is not the way to do it (see the
         // failure branch below).
@@ -195,7 +229,7 @@ class MainActivity : FragmentActivity() {
         // Before the first field exists: the selection toolbar's "Translate" would hand the selected
         // text of an event to another app. See `keepSelectedTextInApp`.
         keepSelectedTextInApp()
-        enableEdgeToEdge()
+        drawSystemBars()
 
         // The splash stays up while the lock state is UNKNOWN, so this whole chain runs before any UI
         // is shown — without blocking the Main thread on Keystore/disk.
@@ -282,6 +316,12 @@ class MainActivity : FragmentActivity() {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
                 ThemeMode.DARK -> true
+            }
+
+            DisposableEffect(useDarkTheme) {
+                darkThemeShown = useDarkTheme
+                drawSystemBars()
+                onDispose {}
             }
 
             // LOCK-2 — keep FLAG_SECURE forced whenever the lock is active or unresolved, regardless
@@ -575,3 +615,6 @@ class MainActivity : FragmentActivity() {
         }
     }
 }
+
+private fun Configuration.isNight(): Boolean =
+    uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
