@@ -1,7 +1,7 @@
 package com.filestech.agenda_tech.domain.usecase
 
 import com.filestech.agenda_tech.domain.ics.IcsCodec
-import com.filestech.agenda_tech.domain.ics.toIcsEvent
+import com.filestech.agenda_tech.domain.ics.toIcsEvents
 import com.filestech.agenda_tech.domain.repository.EventRepository
 import javax.inject.Inject
 
@@ -13,7 +13,7 @@ class ExportEventsUseCase @Inject constructor(
         // By id: rows sharing a UID then leave in the order the import pairs them back with
         // (ImportEventsUseCase, first free row by id). By start time, two of them could swap rows.
         val events = eventRepository.withIcsIdentities(eventRepository.getAll().sortedBy { it.id })
-        val ics = IcsCodec.encode(events.map { it.toIcsEvent() }, nowUtcMillis)
+        val ics = IcsCodec.encode(events.toIcsEvents(), nowUtcMillis)
         return Result(ics = ics, eventCount = events.size)
     }
 

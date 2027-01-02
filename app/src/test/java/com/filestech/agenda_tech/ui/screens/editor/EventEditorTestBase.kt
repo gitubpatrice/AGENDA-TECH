@@ -78,9 +78,10 @@ internal abstract class EventEditorTestBase {
     protected fun viewModel(
         eventId: Long? = null,
         occurrenceStart: Long? = null,
-        draft: EventDraft? = null,
+        draft: EventDraft.Raw? = null,
+        saved: SavedStateHandle? = null,
+        requests: IncomingRequests = IncomingRequests(),
     ): EventEditorViewModel {
-        val requests = IncomingRequests()
         draft?.let { requests.offer(IncomingRequest.NewEvent(it)) }
         val request = requests.pending.value?.also(requests::onOpened)
         val args = buildMap<String, Any> {
@@ -101,7 +102,7 @@ internal abstract class EventEditorTestBase {
             settingsRepository = settingsRepo,
             expander = RecurrenceExpander(),
             incomingRequests = requests,
-            savedStateHandle = SavedStateHandle(args),
+            savedStateHandle = saved ?: SavedStateHandle(args),
         )
     }
 

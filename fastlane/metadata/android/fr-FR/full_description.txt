@@ -17,7 +17,7 @@ Il existe pour que votre agenda n'ait à vivre nulle part ailleurs que sur votre
 <li>Import / export .ics (RFC 5545) via le sélecteur de fichiers système, ou ouvert depuis un courriel : vous voyez les événements avant de les ajouter</li>
 <li>« Ajouter au calendrier » dans une autre application ouvre un événement déjà rempli</li>
 <li>Verrou optionnel par code PIN et biométrie</li>
-<li>Deux widgets d'écran d'accueil (événements à venir, date du jour), thème sombre, en français, anglais, allemand, italien, espagnol, portugais du Brésil, néerlandais et polonais</li>
+<li>Trois widgets d'écran d'accueil (événements à venir, mois, date du jour), thème sombre, en français, anglais, allemand, italien, espagnol, portugais du Brésil, néerlandais et polonais</li>
 </ul>
 
 <b>Confidentialité</b>

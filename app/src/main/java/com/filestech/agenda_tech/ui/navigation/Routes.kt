@@ -28,6 +28,11 @@ object Routes {
     private const val INCOMING_FILE = "incoming_file"
     const val INCOMING_FILE_PATTERN = "$INCOMING_FILE/{$ARG_REQUEST}"
 
+    /** The day view; on today unless a date is given. */
+    const val DAY_PATTERN = "$DAY?$ARG_DATE={$ARG_DATE}"
+
+    fun day(dateEpochDay: Long): String = "$DAY?$ARG_DATE=$dateEpochDay"
+
     /** Full pattern (optional args) registered by the NavHost. */
     const val EDITOR_PATTERN =
         "$EDITOR?$ARG_EVENT_ID={$ARG_EVENT_ID}&$ARG_DATE={$ARG_DATE}&$ARG_OCCURRENCE_START={$ARG_OCCURRENCE_START}" +

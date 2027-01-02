@@ -1,5 +1,6 @@
 package com.filestech.agenda_tech.ui.screens.timeline
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.filestech.agenda_tech.core.time.FakeDeviceZone
 import com.filestech.agenda_tech.domain.model.Calendar
@@ -77,7 +78,7 @@ class TimelineFollowsPhoneTest {
             endUtcMillis = start + 3_600_000,
             timeZoneId = paris.id,
         )
-        val vm = DayViewModel(occurrences, ObserveHolidaysUseCase(FakeSettingsRepository()), calendarRepo, deviceZone)
+        val vm = DayViewModel(occurrences, ObserveHolidaysUseCase(FakeSettingsRepository()), calendarRepo, deviceZone, SavedStateHandle())
 
         vm.uiState.test {
             testScheduler.advanceUntilIdle()

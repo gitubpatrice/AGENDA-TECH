@@ -56,6 +56,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Replaces: %1$s</string>
     <string name="incoming_file_repeats">Repeating event</string>
+    <string name="incoming_file_other_dates">repeats on other dates</string>
     <string name="incoming_file_empty">This file has no event to add.</string>
     <string name="incoming_file_add">Add to the agenda</string>
     <string name="incoming_file_update">Update the agenda</string>
@@ -264,6 +265,7 @@
     <!-- Home-screen widget -->
     <string name="widget_description">Today\'s date and upcoming events</string>
     <string name="widget_icon_description">Compact date icon: weekday, day and month</string>
+    <string name="widget_month_description">The month, with a dot for each event, up to three</string>
     <string name="widget_no_events">No upcoming events</string>
 
     <!-- Settings -->
@@ -441,7 +443,7 @@
     <string name="about_feat_import_label">Import / export</string>
     <string name="about_feat_import_desc">Copy the events already on this phone (Google, Exchange…) or exchange .ics files, which also open from a mail or another app — all offline.</string>
     <string name="about_feat_widgets_label">Home-screen widgets</string>
-    <string name="about_feat_widgets_desc">Upcoming events, and a compact date icon.</string>
+    <string name="about_feat_widgets_desc">Upcoming events, the month, and a compact date icon.</string>
     <string name="about_feat_lock_label">PIN / biometric lock</string>
     <string name="about_feat_lock_desc">Optional lock on the whole app, with brute-force protection.</string>
     <string name="about_feat_encryption_label">Encrypted storage</string>

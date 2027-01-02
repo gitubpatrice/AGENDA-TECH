@@ -153,6 +153,32 @@ class IcsRoundTripTest {
         assertThat(override.recurrenceParentId).isEqualTo(masterId)
         assertThat(override.originalStartUtcMillis).isEqualTo(occurrence)
         assertThat(events.rows.getValue(masterId).recurrence?.exDatesUtcMillis).containsExactly(occurrence)
+
+        // On another phone, where the agenda holds nothing: still one series and its changed date, not two events.
+        val exported = export(NOW).ics
+        events.rows.clear()
+        import(exported, ZONE)
+        val series = events.rows.values.single { it.isRecurring }
+        val moved = events.rows.values.single { !it.isRecurring }
+        assertThat(moved.title).isEqualTo("Sport déplacé")
+        assertThat(moved.recurrenceParentId).isEqualTo(series.id)
+        assertThat(moved.originalStartUtcMillis).isEqualTo(occurrence)
+    }
+
+    /** No import recognises the series by its device identifier; the occurrence keeps one it is recognised by. */
+    @Test
+    fun `a date moved in a series copied from the phone's calendar is not added twice`() = runTest {
+        val masterId = events.upsert(event("Sport", recurrence = RecurrenceRule(freq = RecurrenceFreq.WEEKLY)).copy(sourceUid = "2:5"))
+        val occurrence = START + 7 * 24 * HOUR
+        events.upsertOverrideAtomic(
+            event("Sport déplacé", start = occurrence + 2 * HOUR).copy(recurrenceParentId = masterId, originalStartUtcMillis = occurrence),
+            masterId = masterId,
+            originalStartUtcMillis = occurrence,
+        )
+
+        roundTrip()
+
+        assertThat(events.rows.values.filter { it.title == "Sport déplacé" }).hasSize(1)
     }
 
     @Test

@@ -7,8 +7,10 @@ import com.filestech.agenda_tech.domain.ics.toEvent
 import com.filestech.agenda_tech.domain.ics.updatedFrom
 import com.filestech.agenda_tech.domain.model.Event
 import com.filestech.agenda_tech.domain.model.ImportBatch
+import com.filestech.agenda_tech.domain.recurrence.occurrenceStartNamed
 import com.filestech.agenda_tech.domain.share.EventShare
 import com.filestech.agenda_tech.domain.share.ShareSource
+import java.time.ZoneId
 
 /**
  * Decides, for each event of an `.ics` file, which row of the agenda it updates — none for a new one — and
@@ -34,6 +36,8 @@ internal class IcsImportPlanner(
     private val files: List<IcsEvent>,
     rows: List<Event>,
     private val targetCalendarId: Long,
+    /** The phone's zone, in which the decoder counted the dates of the file's all-day events. */
+    private val fileZone: ZoneId,
 ) {
     /** [items] are what the user is shown; [batch] is the same events, with what ties them together. */
     data class Plan(val items: List<ImportEventsUseCase.Item>, val batch: ImportBatch)
@@ -41,6 +45,8 @@ internal class IcsImportPlanner(
     private val rowsByUid: Map<String, List<Event>> = HashMap<String, MutableList<Event>>().apply {
         rows.sortedBy { it.id }.forEach { row -> uidsRecognised(row).forEach { getOrPut(it) { mutableListOf() } += row } }
     }
+
+    private val rowsById: Map<Long, Event> = rows.associateBy { it.id }
 
     /** The occurrences changed in this app included: those have no identifier a file could name. */
     private val changedOccurrences: Map<Pair<Long?, Long?>, Event> =
@@ -72,16 +78,20 @@ internal class IcsImportPlanner(
                 event = if (series == null) {
                     written
                 } else {
-                    written.copy(recurrenceParentId = series.row?.id, originalStartUtcMillis = file.replacesUtcMillis)
+                    // A series the file holds is written in the file's zone; one it does not keeps its own.
+                    written.copy(
+                        recurrenceParentId = series.row?.id,
+                        originalStartUtcMillis = file.replacedIn(series.row.takeIf { series.indexInFile == null }),
+                    )
                 },
                 before = row?.let { ShareSource(it, it.startUtcMillis, it.endUtcMillis) }
-                    ?: series?.row?.occurrenceAt(file.replacesUtcMillis!!),
+                    ?: series?.row?.let { it.occurrenceAt(file.replacedIn(it)!!) },
             )
             when {
                 series == null -> Unit
                 // The file's own rule leaves the date out already; a series it does not hold has to be told.
                 series.indexInFile == null ->
-                    excluded.getOrPut(series.row!!.id) { mutableListOf() } += file.replacesUtcMillis!!
+                    excluded.getOrPut(series.row!!.id) { mutableListOf() } += file.replacedIn(series.row)!!
                 series.row == null -> seriesPlace[items.lastIndex] = series.indexInFile
             }
         }
@@ -98,11 +108,13 @@ internal class IcsImportPlanner(
     /** From the surest link to the weakest; each pass only looks at what the ones before left alone. */
     private fun pair() {
         claim({ it.repeats && !it.isOccurrence }) { _, row -> row.isRecurring }
-        claim({ it.isOccurrence }) { file, row -> row.originalStartUtcMillis == file.replacesUtcMillis }
+        claim({ it.isOccurrence }) { file, row ->
+            row.originalStartUtcMillis == file.replacedIn(row.recurrenceParentId?.let(rowsById::get))
+        }
         files.forEachIndexed { index, file ->
             if (rowOf[index] == null && file.isOccurrence) {
                 rowsOf(file).filter { it.isRecurring }
-                    .firstNotNullOfOrNull { changedOccurrences[it.id to file.replacesUtcMillis] }
+                    .firstNotNullOfOrNull { changedOccurrences[it.id to file.replacedIn(it)] }
                     ?.takeIf { claimed.add(it.id) }
                     ?.let { rowOf[index] = it }
             }
@@ -150,6 +162,10 @@ internal class IcsImportPlanner(
         } else {
             ShareSource(this, startUtcMillis, startUtcMillis + (endUtcMillis - this.startUtcMillis))
         }
+
+    /** The date this occurrence stands for, as [series] of the agenda names its own; as the file does without one. */
+    private fun IcsEvent.replacedIn(series: Event?): Long? =
+        replacesUtcMillis?.let { series?.occurrenceStartNamed(it, fileZone) ?: it }
 
     private val IcsEvent.repeats: Boolean get() = recurrence != null || firstDateOnly
     private val IcsEvent.isOccurrence: Boolean get() = replacesUtcMillis != null

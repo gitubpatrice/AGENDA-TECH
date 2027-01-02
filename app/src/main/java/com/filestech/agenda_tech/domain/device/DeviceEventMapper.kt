@@ -9,6 +9,7 @@ import com.filestech.agenda_tech.domain.ics.RfcDuration
 import com.filestech.agenda_tech.domain.model.CalendarColor
 import com.filestech.agenda_tech.domain.model.DeviceEvent
 import com.filestech.agenda_tech.domain.model.Event
+import com.filestech.agenda_tech.domain.recurrence.occurrenceStartNamed
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -101,12 +102,7 @@ object DeviceEventMapper {
      * names no occurrence at all, and the one deleted in the phone's calendar stays.
      */
     fun occurrenceStart(instanceTimeUtcMillis: Long, series: Event): Long =
-        if (!series.allDay) {
-            instanceTimeUtcMillis
-        } else {
-            Instant.ofEpochMilli(instanceTimeUtcMillis).atZone(ZoneOffset.UTC).toLocalDate()
-                .atStartOfDay(ZoneId.of(series.timeZoneId)).toInstant().toEpochMilli()
-        }
+        series.occurrenceStartNamed(instanceTimeUtcMillis, namedIn = ZoneOffset.UTC)
 
     /**
      * Fallback uid for an event with no sync id (local calendar, or created while offline and not yet

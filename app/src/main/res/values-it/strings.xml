@@ -54,6 +54,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Sostituisce: %1$s</string>
     <string name="incoming_file_repeats">Evento ricorrente</string>
+    <string name="incoming_file_other_dates">si ripete in altre date</string>
     <string name="incoming_file_empty">Questo file non contiene eventi da aggiungere.</string>
     <string name="incoming_file_add">Aggiungi all\'agenda</string>
     <string name="incoming_file_update">Aggiorna l\'agenda</string>
@@ -268,6 +269,7 @@
     <!-- Home-screen widget -->
     <string name="widget_description">La data di oggi e gli eventi in programma</string>
     <string name="widget_icon_description">Icona compatta della data: giorno della settimana, giorno e mese</string>
+    <string name="widget_month_description">Il mese, con un punto per evento, fino a tre</string>
     <string name="widget_no_events">Nessun evento in programma</string>
 
     <!-- Settings -->
@@ -441,7 +443,7 @@
     <string name="about_feat_import_label">Importazione / esportazione</string>
     <string name="about_feat_import_desc">Copi gli eventi già presenti su questo telefono (Google, Exchange…) o scambi file .ics, che si aprono anche da un\'e-mail o da un\'altra app — tutto offline.</string>
     <string name="about_feat_widgets_label">Widget per la schermata Home</string>
-    <string name="about_feat_widgets_desc">Eventi in programma e un\'icona compatta della data.</string>
+    <string name="about_feat_widgets_desc">Eventi in programma, il mese e un\'icona compatta della data.</string>
     <string name="about_feat_lock_label">Blocco con PIN / biometria</string>
     <string name="about_feat_lock_desc">Blocco facoltativo dell\'intera app, con protezione dai tentativi ripetuti.</string>
     <string name="about_feat_encryption_label">Archiviazione cifrata</string>

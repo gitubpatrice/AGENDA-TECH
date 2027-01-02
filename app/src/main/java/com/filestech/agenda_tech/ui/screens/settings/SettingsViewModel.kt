@@ -177,7 +177,9 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setThemeMode(value: ThemeMode) = update { it.copy(themeMode = value) }
-    fun setWeekStart(value: WeekStart) = update { it.copy(weekStart = value) }
+
+    /** Redrawn at once too: the month widget lays its weeks out from that day. */
+    fun setWeekStart(value: WeekStart) = updateThenRefreshWidget { it.copy(weekStart = value) }
     fun setShowWeekNumbers(value: Boolean) = update { it.copy(showWeekNumbers = value) }
 
     /** The region chosen stays only if it is one of [value]'s: choosing the same country again keeps it. */

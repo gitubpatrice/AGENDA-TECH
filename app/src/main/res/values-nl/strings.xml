@@ -54,6 +54,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Vervangt: %1$s</string>
     <string name="incoming_file_repeats">Terugkerende afspraak</string>
+    <string name="incoming_file_other_dates">herhaalt zich op andere data</string>
     <string name="incoming_file_empty">Dit bestand bevat geen afspraak om toe te voegen.</string>
     <string name="incoming_file_add">Aan de agenda toevoegen</string>
     <string name="incoming_file_update">Agenda bijwerken</string>
@@ -260,6 +261,7 @@
     <!-- Home-screen widget -->
     <string name="widget_description">De datum van vandaag en komende afspraken</string>
     <string name="widget_icon_description">Compact datumicoon: weekdag, dag en maand</string>
+    <string name="widget_month_description">De maand, met een stip per afspraak, hoogstens drie</string>
     <string name="widget_no_events">Geen komende afspraken</string>
 
     <!-- Settings -->
@@ -434,7 +436,7 @@
     <string name="about_feat_import_label">Importeren / exporteren</string>
     <string name="about_feat_import_desc">Kopieer de afspraken die al op deze telefoon staan (Google, Exchange…) of wissel .ics-bestanden uit, die je ook vanuit een e-mail of een andere app opent — alles offline.</string>
     <string name="about_feat_widgets_label">Widgets voor het startscherm</string>
-    <string name="about_feat_widgets_desc">Komende afspraken, en een compact datumicoon.</string>
+    <string name="about_feat_widgets_desc">Komende afspraken, de maand en een compact datumicoon.</string>
     <string name="about_feat_lock_label">Vergrendeling met pincode / biometrie</string>
     <string name="about_feat_lock_desc">Optionele vergrendeling van de hele app, met bescherming tegen brute-force-aanvallen.</string>
     <string name="about_feat_encryption_label">Versleutelde opslag</string>

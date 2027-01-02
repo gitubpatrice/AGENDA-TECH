@@ -1,7 +1,7 @@
 package com.filestech.agenda_tech.domain.share
 
 import com.filestech.agenda_tech.domain.ics.IcsCodec
-import com.filestech.agenda_tech.domain.ics.toIcsEvent
+import com.filestech.agenda_tech.domain.ics.toIcsEvents
 import com.filestech.agenda_tech.domain.location.GeoLink
 import com.filestech.agenda_tech.domain.location.PlaceLabel
 import com.filestech.agenda_tech.domain.model.Event
@@ -56,8 +56,10 @@ object EventShare {
      * The event as an `.ics` document. A series travels whole — its rule, its cancelled dates, and its
      * moved occurrences given in [overrides] — as the agenda's own export writes it.
      */
-    fun ics(event: Event, overrides: List<Event>, nowUtcMillis: Long): String =
-        IcsCodec.encode((listOf(event) + overrides).map { it.toIcsEvent().copy(location = place(it)) }, nowUtcMillis)
+    fun ics(event: Event, overrides: List<Event>, nowUtcMillis: Long): String {
+        val events = listOf(event) + overrides
+        return IcsCodec.encode(events.toIcsEvents().zip(events) { file, row -> file.copy(location = place(row)) }, nowUtcMillis)
+    }
 
     /**
      * A file name for the `.ics`, from the title: letters, digits, spaces, `-` and `_` only — no `/`, no

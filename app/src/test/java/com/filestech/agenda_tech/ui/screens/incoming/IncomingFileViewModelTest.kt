@@ -28,7 +28,6 @@ import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.LocalDate
 import java.time.ZoneId
 
 /** A file another app opens here: shown first, written only on the user's word. */
@@ -216,7 +215,6 @@ class IncomingFileViewModelTest {
     fun `a screen whose request is gone closes instead of waiting`() = runTest(dispatcher) {
         assertThat(viewModel(id = 12).state.value).isEqualTo(UiState.Gone)
 
-        val draft = EventDraft.of(EventDraft.Raw(), ZoneId.of("UTC"), LocalDate.of(2027, 1, 10))
-        assertThat(open(IncomingRequest.NewEvent(draft)).state.value).isEqualTo(UiState.Gone)
+        assertThat(open(IncomingRequest.NewEvent(EventDraft.Raw())).state.value).isEqualTo(UiState.Gone)
     }
 }

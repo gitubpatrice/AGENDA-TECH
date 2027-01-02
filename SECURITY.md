@@ -186,6 +186,9 @@ shows only when: the time of each event, under the heading of its day ("Today", 
 since the 1.6.0 — never what it is. **When the app lock is on, titles are hidden in the widget whatever that setting
 says (LOCK-3)** — turning the lock on therefore never leaves a readable title on the home screen.
 
+The **month widget** (1.7.0) never shows a title: up to three dots say that a day holds events, lock or not.
+A tap on a day opens it in the app, behind the PIN.
+
 ### Reminder notification and app lock — accepted asymmetry (F9)
 
 The app lock hides titles in the **widget**, but **not** in the **reminder notification**, which keeps
@@ -259,13 +262,14 @@ apply to it as to the other two.
     rights, its private files included; so would its own `FileProvider`, under any user prefix (`0@…`).
   - The file is read **after unlocking**, once, up to 5 MiB, and the text shown is the very text imported:
     the other app cannot serve one file to the preview and another to the import.
-  - Texts go through the same anti-Bidi cleaning and length cap as any import; a date outside
-    1900–2100 is ignored, and a rule the app cannot reproduce is dropped and said. Extras that cannot be
+  - Texts go through the same anti-Bidi cleaning and length cap as any import, and a rule the app cannot
+    reproduce is dropped and said; "add to calendar" also ignores a date outside 1900–2100. Extras that cannot be
     unpacked drop the request, and the activity's intent is replaced before anything else can read it.
   - **An event of the agenda is never replaced unseen**: the file chooses the identifier it names, so the
-    preview shows what each event would take the place of, and writes that plan or none — if the agenda
-    changed in between, it is shown again. A single occurrence can no longer overwrite its series.
+    preview shows what each event would take the place of, a series that changes dates included, and writes that
+    plan or none — if the agenda changed in between, it is shown again. A single occurrence can no longer overwrite its series.
   - A source that never answers, or never ends, is given two minutes, on threads the database does not need.
+  - The month widget opens a day by an intent of its own. Sent by another app, it shows a day, and nothing more.
   - Such an intent **locks** the app if it arrives while a picker is open, like any other entry from
     outside. The app answers nothing to the sender.
 - **A cap on the NUMBER of events (audit S12, v0.5.5).** The import caps were all in **bytes** —

@@ -73,6 +73,18 @@ class ImportEventsUseCase @Inject constructor(
      */
     data class Item(val event: Event, val before: ShareSource?) {
         val isUnchanged: Boolean get() = before?.event == event
+
+        /**
+         * A series that stays one, on other dates: a new rule, a new end, dates left out. Its title and first date
+         * may be the same, and nothing else would tell that the ones to come go away.
+         */
+        val repeatsDifferently: Boolean
+            get() {
+                val rule = before?.event?.takeIf { it.id == event.id }?.recurrence ?: return false
+                val newRule = event.recurrence ?: return false
+                return rule.copy(exDatesUtcMillis = rule.exDatesUtcMillis.sorted()) !=
+                    newRule.copy(exDatesUtcMillis = newRule.exDatesUtcMillis.sorted())
+            }
     }
 
     /** What the user agreed to is no longer what would be written: the agenda changed since. [current] is. */
@@ -125,7 +137,7 @@ class ImportEventsUseCase @Inject constructor(
         // answered to, a re-import added a copy, and each round trip one more. The index now holds every
         // calendar and every spelling the export writes; the update keeps the row's
         // calendar and what the file does not carry ([updatedFrom]).
-        val plan = IcsImportPlanner(parsed, eventRepository.getAll(), target.id).plan()
+        val plan = IcsImportPlanner(parsed, eventRepository.getAll(), target.id, zone).plan()
         return Preview(
             calendar = target,
             items = plan.items,

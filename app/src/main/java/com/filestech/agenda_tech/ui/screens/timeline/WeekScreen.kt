@@ -78,6 +78,7 @@ fun WeekScreen(
     // The first day of the week follows the phone's own locale (see WeekViewModel.systemLocale), not the app's language.
     val systemLocale = rememberSystemLocale()
     LaunchedEffect(systemLocale) { viewModel.onSystemLocaleChange(systemLocale) }
+    val hours = rememberHoursScroll(state.days)
     val addTargetDate = state.days.firstOrNull { it.isToday }?.date ?: state.weekStart
     // Folded at first, so a busy week keeps its hours in view; kept from one week to the next.
     var allDayExpanded by rememberSaveable { mutableStateOf(false) }
@@ -129,7 +130,7 @@ fun WeekScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
+                        .verticalScroll(hours),
                 ) {
                     HourGutter()
                     state.days.forEach { day ->

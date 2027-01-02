@@ -16,7 +16,7 @@ Powstał po to, by twój kalendarz nie musiał istnieć nigdzie poza twoim telef
 <li>Import z kalendarza urządzenia – kopiuje to, co aplikacje kalendarza zsynchronizowały już na telefonie, korzystając wyłącznie z uprawnienia do odczytu i bez sieci</li>
 <li>Import / eksport .ics (RFC 5545) przez systemowy wybór plików lub z e-maila, z podglądem</li>
 <li>Opcjonalna blokada kodem PIN i biometrią</li>
-<li>Dwa widżety na ekran główny (nadchodzące wydarzenia, dzisiejsza data), ciemny motyw, po polsku, angielsku, francusku, niemiecku, włosku, hiszpańsku, portugalsku (Brazylia) i niderlandzku</li>
+<li>Trzy widżety na ekran główny (nadchodzące wydarzenia, miesiąc, dzisiejsza data), ciemny motyw, po polsku, angielsku, francusku, niemiecku, włosku, hiszpańsku, portugalsku (Brazylia) i niderlandzku</li>
 </ul>
 
 <b>Prywatność</b>

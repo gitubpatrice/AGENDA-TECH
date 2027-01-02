@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inflated by the launcher: nothing here may come from the app's theme. -->
+<resources>
+
+    <style name="Widget.AgendaTech.MonthText" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+
+    <!-- What is tapped, and read aloud: its description says the date and what the day holds. -->
+    <style name="Widget.AgendaTech.MonthDay" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- Its background, a disc drawn or not, is what gives it its size. -->
+    <style name="Widget.AgendaTech.MonthDay.Number" parent="Widget.AgendaTech.MonthText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.AgendaTech.MonthDay.Dots" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">4dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+</resources>

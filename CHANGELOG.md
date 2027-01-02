@@ -13,15 +13,21 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 - **"Add to calendar" in another app fills in a new event** here: title, place, dates, repetition, notes. It is
   saved only by you. No new permission for either, and still no Internet access.
 
+- **A month widget**: the days of the month, today marked, and up to three dots under a day that holds events.
+  A tap on a day opens it. It shows no title, and follows the first day of the week of the settings.
+
 ### Changed
 
+- **Each widget shows what it looks like in the phone's list of widgets**, where all of them were the app's icon.
+- **The day and week views open where there is something to see**: today on the current hour, another day or a
+  week on its first event. They opened on midnight, an evening appointment out of sight.
 - **"Today" looks like a button** in the month, week and day views, instead of plain blue text between the
   arrows (#111, suggested by Zokii0).
 - **Text fields are outlined visibly in the dark theme**: 4.1:1 against the page instead of 1.55:1, the cause
   behind #108. The line between two weeks, in the month shown one row per day, takes the same grey.
 - **Date and time buttons, and the choices drawn as chips**, are outlined like the text fields, in both
   themes: 4.1:1 instead of 1.2:1 in the dark one. The choice made is ringed in blue.
-- The store listing says what the two widgets show: upcoming events, and today's date the size of an icon.
+- The store listing says what the widgets show: upcoming events, the month, and today's date the size of an icon.
 
 ### Fixed
 
@@ -33,7 +39,8 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 - **A file that holds one occurrence of a series no longer overwrites the whole series.** "The meeting of the
   11th moves to the 12th", sent by mail, turned the series of the agenda into that single event. The
   occurrence now joins its series, with its reminders, and takes the place of that one date. The export
-  writes `RECURRENCE-ID` too, so a changed occurrence comes back as one.
+  writes `RECURRENCE-ID` too, so an occurrence changed here or elsewhere comes back as one. Except for a series
+  copied from the phone's calendar, which no file can name: the occurrence is added beside it.
 - **An occurrence deleted from an all-day series in the phone's calendar** is now deleted from the imported
   one too.
 - **An imported event deleted in the app no longer comes back at the next import** from the device calendar

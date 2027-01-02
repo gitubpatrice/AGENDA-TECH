@@ -1,11 +1,13 @@
 package com.filestech.agenda_tech.ui.screens.timeline
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.filestech.agenda_tech.core.time.DeviceZone
 import com.filestech.agenda_tech.domain.repository.CalendarRepository
 import com.filestech.agenda_tech.domain.usecase.ObserveHolidaysUseCase
 import com.filestech.agenda_tech.domain.usecase.ObserveOccurrencesInRangeUseCase
+import com.filestech.agenda_tech.ui.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +28,7 @@ class DayViewModel @Inject constructor(
     private val observeHolidays: ObserveHolidaysUseCase,
     calendarRepository: CalendarRepository,
     private val deviceZone: DeviceZone,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
     /**
@@ -33,7 +36,11 @@ class DayViewModel @Inject constructor(
      * open screen kept the zone it was opened in after a journey.
      */
     private val zone: ZoneId get() = deviceZone.zone.value
-    private val displayedDate = MutableStateFlow(LocalDate.now(zone))
+
+    /** The day the view was opened on — from the month widget — or today. */
+    private val displayedDate = MutableStateFlow(
+        savedStateHandle.get<Long>(Routes.ARG_DATE)?.takeIf { it != NO_DATE }?.let(LocalDate::ofEpochDay) ?: LocalDate.now(zone),
+    )
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val window = combine(displayedDate, deviceZone.zone) { date, now -> date to now }
@@ -67,7 +74,7 @@ class DayViewModel @Inject constructor(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
         initialValue = DayUiState(
-            TimelineBuilder.build(emptyList(), LocalDate.now(zone), zone, LocalDate.now(zone), System.currentTimeMillis()),
+            TimelineBuilder.build(emptyList(), displayedDate.value, zone, LocalDate.now(zone), System.currentTimeMillis()),
         ),
     )
 
@@ -75,7 +82,10 @@ class DayViewModel @Inject constructor(
     fun onNextDay() { displayedDate.value = displayedDate.value.plusDays(1) }
     fun onToday() { displayedDate.value = LocalDate.now(zone) }
 
-    private companion object {
-        const val STOP_TIMEOUT_MS = 5_000L
+    companion object {
+        /** In the route, for "no date given". */
+        const val NO_DATE = Long.MIN_VALUE
+
+        private const val STOP_TIMEOUT_MS = 5_000L
     }
 }

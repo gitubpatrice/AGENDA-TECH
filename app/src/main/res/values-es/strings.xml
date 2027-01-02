@@ -54,6 +54,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Sustituye a: %1$s</string>
     <string name="incoming_file_repeats">Evento periódico</string>
+    <string name="incoming_file_other_dates">se repite en otras fechas</string>
     <string name="incoming_file_empty">Este archivo no contiene ningún evento que añadir.</string>
     <string name="incoming_file_add">Añadir a la agenda</string>
     <string name="incoming_file_update">Actualizar la agenda</string>
@@ -267,6 +268,7 @@
     <!-- Home-screen widget -->
     <string name="widget_description">La fecha de hoy y los próximos eventos</string>
     <string name="widget_icon_description">Icono compacto de la fecha: día de la semana, día y mes</string>
+    <string name="widget_month_description">El mes, con un punto por evento, hasta tres</string>
     <string name="widget_no_events">No hay eventos próximos</string>
 
     <!-- Settings -->
@@ -440,7 +442,7 @@
     <string name="about_feat_import_label">Importar / exportar</string>
     <string name="about_feat_import_desc">Copie los eventos que ya están en este teléfono (Google, Exchange…) o intercambie archivos .ics, que también se abren desde un correo u otra app — todo sin conexión.</string>
     <string name="about_feat_widgets_label">Widgets de pantalla de inicio</string>
-    <string name="about_feat_widgets_desc">Próximos eventos y un icono compacto de la fecha.</string>
+    <string name="about_feat_widgets_desc">Próximos eventos, el mes y un icono compacto de la fecha.</string>
     <string name="about_feat_lock_label">Bloqueo con PIN / biometría</string>
     <string name="about_feat_lock_desc">Bloqueo opcional de toda la app, con protección contra intentos repetidos.</string>
     <string name="about_feat_encryption_label">Almacenamiento cifrado</string>

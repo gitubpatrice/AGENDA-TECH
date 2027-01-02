@@ -61,6 +61,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Zastępuje: %1$s</string>
     <string name="incoming_file_repeats">Wydarzenie cykliczne</string>
+    <string name="incoming_file_other_dates">powtarza się w innych dniach</string>
     <string name="incoming_file_empty">Ten plik nie zawiera wydarzeń do dodania.</string>
     <string name="incoming_file_add">Dodaj do terminarza</string>
     <string name="incoming_file_update">Zaktualizuj terminarz</string>
@@ -287,6 +288,7 @@
     <!-- Home-screen widget -->
     <string name="widget_description">Dzisiejsza data i nadchodzące wydarzenia</string>
     <string name="widget_icon_description">Mała ikona z datą: dzień tygodnia, dzień i miesiąc</string>
+    <string name="widget_month_description">Miesiąc z kropką za każde wydarzenie, najwyżej trzy</string>
     <string name="widget_no_events">Brak nadchodzących wydarzeń</string>
 
     <!-- Settings -->
@@ -464,7 +466,7 @@
     <string name="about_feat_import_label">Import / eksport</string>
     <string name="about_feat_import_desc">Kopiuj wydarzenia, które są już na tym telefonie (Google, Exchange…), albo wymieniaj pliki .ics, które otworzysz też z e-maila lub innej aplikacji – wszystko offline.</string>
     <string name="about_feat_widgets_label">Widżety na ekran główny</string>
-    <string name="about_feat_widgets_desc">Nadchodzące wydarzenia i mała ikona z datą.</string>
+    <string name="about_feat_widgets_desc">Nadchodzące wydarzenia, miesiąc i mała ikona z datą.</string>
     <string name="about_feat_lock_label">Blokada: PIN / biometria</string>
     <string name="about_feat_lock_desc">Opcjonalna blokada całej aplikacji, z ochroną przed odgadywaniem kodu.</string>
     <string name="about_feat_encryption_label">Szyfrowane dane</string>

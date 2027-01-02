@@ -52,6 +52,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Remplace : %1$s</string>
     <string name="incoming_file_repeats">Événement récurrent</string>
+    <string name="incoming_file_other_dates">se répète à d\'autres dates</string>
     <string name="incoming_file_empty">Ce fichier ne contient aucun événement à ajouter.</string>
     <string name="incoming_file_add">Ajouter à l’agenda</string>
     <string name="incoming_file_update">Mettre à jour l’agenda</string>
@@ -270,6 +271,7 @@
     <!-- Widget écran d'accueil -->
     <string name="widget_description">Date du jour et prochains événements</string>
     <string name="widget_icon_description">Icône date compacte : jour, quantième et mois</string>
+    <string name="widget_month_description">Le mois, avec un point par événement, trois au plus</string>
     <string name="widget_no_events">Aucun événement à venir</string>
 
     <!-- Réglages -->
@@ -443,7 +445,7 @@
     <string name="about_feat_import_label">Import / export</string>
     <string name="about_feat_import_desc">Copiez les événements déjà sur ce téléphone (Google, Exchange…) ou échangez des fichiers .ics, qui s’ouvrent aussi depuis un courriel ou une autre application — le tout hors ligne.</string>
     <string name="about_feat_widgets_label">Widgets écran d\'accueil</string>
-    <string name="about_feat_widgets_desc">Vos prochains événements, et une icône date compacte.</string>
+    <string name="about_feat_widgets_desc">Vos prochains événements, le mois, et une icône date compacte.</string>
     <string name="about_feat_lock_label">Verrou PIN / biométrie</string>
     <string name="about_feat_lock_desc">Verrouillage optionnel de toute l\'app, avec protection anti-force-brute.</string>
     <string name="about_feat_encryption_label">Stockage chiffré</string>

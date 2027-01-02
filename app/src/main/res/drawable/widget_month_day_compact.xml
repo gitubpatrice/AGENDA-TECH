@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Any other day of the month widget: the room of today's disc, so that every number and its dots line up. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="22dp" android:height="22dp" />
+    <solid android:color="#00FFFFFF" />
+</shape>

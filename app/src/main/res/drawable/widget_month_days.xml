@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Days of the month widget: the blue of the logo's checkerboard, rounded at the bottom only. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:bottomLeftRadius="13dp" android:bottomRightRadius="13dp" />
+    <solid android:color="@color/widget_background" />
+</shape>

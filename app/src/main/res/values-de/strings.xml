@@ -50,6 +50,7 @@
     <!-- %1$s: the event or the date of the agenda it takes the place of: title, day and hours -->
     <string name="incoming_file_replaces">Ersetzt: %1$s</string>
     <string name="incoming_file_repeats">Wiederkehrender Termin</string>
+    <string name="incoming_file_other_dates">wiederholt sich an anderen Tagen</string>
     <string name="incoming_file_empty">Diese Datei enthält keinen Termin zum Hinzufügen.</string>
     <string name="incoming_file_add">Zur Agenda hinzufügen</string>
     <string name="incoming_file_update">Agenda aktualisieren</string>
@@ -253,6 +254,7 @@
     <!-- Home-screen widget -->
     <string name="widget_description">Heutiges Datum und anstehende Termine</string>
     <string name="widget_icon_description">Kompaktes Datumssymbol: Wochentag, Tag und Monat</string>
+    <string name="widget_month_description">Der Monat mit einem Punkt je Termin, höchstens drei</string>
     <string name="widget_no_events">Keine anstehenden Termine</string>
 
     <!-- Settings -->
@@ -425,7 +427,7 @@
     <string name="about_feat_import_label">Import / Export</string>
     <string name="about_feat_import_desc">Die Termine übernehmen, die schon auf diesem Telefon sind (Google, Exchange…), oder .ics-Dateien austauschen, die sich auch aus einer E-Mail oder einer anderen App öffnen lassen — alles offline.</string>
     <string name="about_feat_widgets_label">Widgets für den Startbildschirm</string>
-    <string name="about_feat_widgets_desc">Anstehende Termine und ein kompaktes Datumssymbol.</string>
+    <string name="about_feat_widgets_desc">Anstehende Termine, der Monat und ein kompaktes Datumssymbol.</string>
     <string name="about_feat_lock_label">Sperre per PIN / Biometrie</string>
     <string name="about_feat_lock_desc">Optionale Sperre der ganzen App, mit Schutz gegen Durchprobieren.</string>
     <string name="about_feat_encryption_label">Verschlüsselte Speicherung</string>

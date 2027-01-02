@@ -69,6 +69,14 @@ fun EventOccurrence.shownEndUtcMillis(deviceZone: ZoneId): Long {
     return maxOf(dayAfter, firstDate.plusDays(1)).startIn(deviceZone)
 }
 
+/**
+ * The start of the occurrence of this series that a calendar elsewhere names by [instantUtcMillis]. For an
+ * all-day series that instant is a midnight of [namedIn]; the series counts its dates in its own zone, and
+ * taken as it comes the instant would name no occurrence at all.
+ */
+fun Event.occurrenceStartNamed(instantUtcMillis: Long, namedIn: ZoneId): Long =
+    if (!allDay) instantUtcMillis else dateAt(instantUtcMillis, namedIn).startIn(dateZone(namedIn))
+
 private fun dateAt(utcMillis: Long, zone: ZoneId): LocalDate =
     Instant.ofEpochMilli(utcMillis).atZone(zone).toLocalDate()
 

@@ -16,7 +16,7 @@ Seu propósito é manter seu calendário exclusivamente no celular. Afinal, ele 
 <li>Importação do calendário do dispositivo — copia, em modo somente leitura e sem acesso à internet, os dados já sincronizados pelos aplicativos de calendário do celular</li>
 <li>Importação e exportação de arquivos .ics (RFC 5545) pelo seletor de arquivos do sistema, ou abertos a partir de um e-mail, com prévia</li>
 <li>Bloqueio opcional por PIN ou biometria</li>
-<li>Dois widgets para a tela inicial (próximos eventos, data de hoje), tema escuro e suporte a inglês, francês, alemão, italiano, espanhol, português brasileiro, holandês e polonês</li>
+<li>Três widgets para a tela inicial (próximos eventos, mês, data de hoje), tema escuro e suporte a inglês, francês, alemão, italiano, espanhol, português brasileiro, holandês e polonês</li>
 </ul>
 
 <b>Privacidade</b>

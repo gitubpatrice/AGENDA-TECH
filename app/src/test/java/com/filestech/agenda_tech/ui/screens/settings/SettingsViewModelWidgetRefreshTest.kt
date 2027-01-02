@@ -1,6 +1,7 @@
 package com.filestech.agenda_tech.ui.screens.settings
 
 import com.filestech.agenda_tech.domain.repository.LockRepository
+import com.filestech.agenda_tech.domain.settings.WeekStart
 import com.filestech.agenda_tech.domain.usecase.FakeSettingsRepository
 import com.filestech.agenda_tech.security.AppLockManager
 import com.filestech.agenda_tech.security.BiometricGate
@@ -121,6 +122,16 @@ class SettingsViewModelWidgetRefreshTest {
         val vm = viewModel()
 
         vm.setWidgetHideTitles(true)
+        testScheduler.advanceUntilIdle()
+
+        verify(exactly = 1) { agendaChanged.onAgendaChanged(rearmReminders = false) }
+    }
+
+    @Test
+    fun `changing the first day of the week redraws the month widget immediately`() = runTest(dispatcher) {
+        val vm = viewModel()
+
+        vm.setWeekStart(WeekStart.SUNDAY)
         testScheduler.advanceUntilIdle()
 
         verify(exactly = 1) { agendaChanged.onAgendaChanged(rearmReminders = false) }
